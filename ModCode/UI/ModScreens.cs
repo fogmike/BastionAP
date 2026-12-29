@@ -43,17 +43,4 @@ namespace BastionAP
 			get { return "Archipelago"; }
 		}
 	}
-
-	// Nothing in here yet.
-	internal sealed class GameplayOptionsScreen : ApScreen
-	{
-		public GameplayOptionsScreen(ScreenManager screenManager) : base(screenManager)
-		{
-		}
-
-		protected override string Heading
-		{
-			get { return "Gameplay"; }
-		}
-	}
 }

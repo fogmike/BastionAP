@@ -58,6 +58,9 @@ namespace BastionAP
 		// Runs on the game thread after every frame. __0 is the game's clock.
 		private static void OnUpdate(GameTime __0)
 		{
+			// Every frame, so that a save just loaded or started matches the No-Sweat setting before anything can happen in it.
+			Log.Guard("Applying No-Sweat", NoSweat.Update);
+
 			// While a package is loading, keep it moving every frame.
 			if (Packages.Busy)
 			{

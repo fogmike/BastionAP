@@ -3,13 +3,14 @@ using System.IO;
 
 namespace BastionAP
 {
-	// The connection details, kept in BastionAP.cfg as "name=value" lines. They are set from the Connection screen.
+	// The mod's own settings, kept in BastionAP.cfg as "name=value" lines. They are set from the Archipelago Mod menus.
 	internal sealed class Settings
 	{
 		public string Host = "localhost";
 		public string Port = "38281";
 		public string Slot = "";
 		public string Password = "";
+		public bool NoSweat;
 
 		private static string FilePath
 		{
@@ -22,7 +23,7 @@ namespace BastionAP
 			return (Settings)MemberwiseClone();
 		}
 
-		// The saved details, or the defaults for anything not saved yet.
+		// The saved settings, or the defaults for anything not saved yet.
 		public static Settings Load()
 		{
 			var settings = new Settings();
@@ -42,6 +43,7 @@ namespace BastionAP
 						case "port": settings.Port = value.Trim(); break;
 						case "slot": settings.Slot = value.Trim(); break;
 						case "password": settings.Password = value; break;
+						case "nosweat": settings.NoSweat = value.Trim().Equals("true", StringComparison.OrdinalIgnoreCase); break;
 					}
 				}
 			}
@@ -58,7 +60,8 @@ namespace BastionAP
 			{
 				File.WriteAllLines(FilePath, new[]
 				{
-					"host=" + Host, "port=" + Port, "slot=" + Slot, "password=" + Password
+					"host=" + Host, "port=" + Port, "slot=" + Slot, "password=" + Password,
+					"nosweat=" + (NoSweat ? "true" : "false")
 				});
 			}
 			catch (Exception ex)
