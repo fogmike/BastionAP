@@ -44,6 +44,8 @@ namespace BastionAP
 			Shop.Apply();
 			// Hijack game handling of conversations to inject our own bonus one that supplies starting items.
 			StartingItems.Apply();
+			// Trim the Story menu to only offer continuing or starting an Archipelago run.
+			Menu.Apply();
 
 			// Hijack the game's normal update every tick, and once its own code finishes, run our own constant code.
 			Game.Patch(Game.Method(Game.Find("GSGE.App"), "Update"), typeof(Mod), postfix: nameof(OnUpdate));
