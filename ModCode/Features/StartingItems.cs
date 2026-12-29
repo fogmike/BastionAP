@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Reflection;
+using Archipelago.MultiClient.Net.Enums;
 using GSGE;
+using GSGE.Code.GUI;
 using GSGE.Code.Things;
 using HarmonyLib;
 using Supergiant.MonoGame.Audio;
@@ -16,7 +18,8 @@ namespace BastionAP
 		private const string Title = "The Archipelago";
 		private const string Description = "Rucks heard that you come from a strange land. He has a few things to get you started.";
 		private const string Narration = "1-1Narration3";
-		private const string Icon = "GUI\\Icons\\Icon_MonumentPiece01";
+		private const string Icon = "GUI\\Icons\\Icon_MonumentPiece01";     // only seen if our own icon can't be loaded
+		private const float IconWidth = 75f;        // about the size of the other topics' icons
 
 		// Only Rucks in the Bastion has this topic, so it identifies him.
 		private const string RucksTopic = "Narrator_CitySeal";
@@ -26,6 +29,7 @@ namespace BastionAP
 
 		// The parts of the game's data and sound systems that it keeps private.
 		private static FieldInfo conversations, texts, audioManager, audioEngine, waveBanks;
+		private static FieldInfo topicIcon;         // and of one entry in the list of topics
 		private static AudioEngine loadedFor;
 		private static WaveBank narration;
 
@@ -37,6 +41,11 @@ namespace BastionAP
 			audioEngine = Game.Field(typeof(AudioManager), "audioEngine");
 			waveBanks = Game.Field(typeof(AudioEngine), "Wavebanks");
 
+			// The game keeps the class for an entry in the list of topics private, so find it by name.
+			Type entry = AccessTools.Inner(typeof(ConversationInventoryScreen), "ConversationComponent");
+			topicIcon = Game.Field(entry, "Icon");
+			Game.Patch(Game.Constructor(entry), typeof(StartingItems), postfix: nameof(AfterTopicEntry));
+
 			// The game releases its own sounds when the sound system shuts down, so release ours just before.
 			Game.Patch(Game.Method(typeof(AudioManager), "Dispose", new[] { typeof(bool) }), typeof(StartingItems),
 				prefix: nameof(BeforeSoundShutdown));
@@ -46,6 +55,25 @@ namespace BastionAP
 				prefix: nameof(BeforeTopics));
 			Game.Patch(Game.Method(typeof(Interact), nameof(Interact.getAvailableConversations)), typeof(StartingItems),
 				prefix: nameof(BeforeTopics));
+		}
+
+		// Runs when an entry in the list of topics is made. __0 is the topic's name.
+		private static void AfterTopicEntry(GUIComponent __instance, string __0)
+		{
+			if (__0 != Topic) return;
+			try
+			{
+				// Ours isn't one of the game's pictures, so it can't be named in the topic's data.
+				TextureHandle? picture = ItemStyle.Icon(ItemFlags.Advancement);
+				if (picture == null) return;
+				var icon = (GUIComponentImage)topicIcon.GetValue(__instance);
+				icon.setTexture(picture.Value);
+				icon.setScale(IconWidth / picture.Value.Width);
+			}
+			catch (Exception ex)
+			{
+				Log.Write("Starting items icon FAILED: " + ex);
+			}
 		}
 
 		// Runs before the game looks at a speaker's topics.
