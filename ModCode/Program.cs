@@ -44,7 +44,7 @@ namespace BastionAP
 
 				// The Mod holds all the stuff that patches or supplements the vanilla game code. It doesn't directly interact with the AP server.
 				Mod.Apply();
-				// The network code runs on a separate thread for performance/non-blocking reasons. Thread safety is needed in Log calls given they share the same log file.
+				// The network code runs on a separate thread for performance/non-blocking reasons. It waits until the player connects from the menu. Thread safety is needed in Log calls given they share the same log file.
 				ApClient.Start();
 
 				object[] parameters = entry.GetParameters().Length == 0

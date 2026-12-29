@@ -11,7 +11,16 @@ using Newtonsoft.Json.Linq;
 
 namespace BastionAP
 {
+	internal enum ConnectionState
+	{
+		Disconnected,
+		Connecting,
+		Connected,
+	}
+
 	// Everything that talks to the Archipelago server. Knows nothing about Bastion's code.
+	//
+	// A connection is only made when the player asks for one (see the Connection screen), and is not retried if it fails or drops.
 	//
 	// A "run" is one seed and slot. For each one, the items received and the locations completed are kept on disk, so the game carries on without a connection and anything the server has not heard about is sent later.
 	internal static class ApClient
@@ -34,11 +43,14 @@ namespace BastionAP
 		public static Func<long[]> ReadSaveLocations;       // locations made before it had a run
 		public static Action<long> WriteSaveLocation;
 
+		// The name of our game, as the APWorld declares it.
+		private const string GameName = "Bastion";
+
 		// The APWorld versions this build works with. Any with this major.minor version is compatible (e.g. 0.1.2, 0.1.3, 0.1.4 all match against "0.1").
 		// Later, when connecting, a mismatched version will cause a connection to be refused.
 		private const string ApWorldVersion = "0.1";
 
-		private const int RetrySeconds = 10, PingSeconds = 10, PingTimeoutSeconds = 5;
+		private const int PingSeconds = 10, PingTimeoutSeconds = 5;
 
 		private static readonly object Gate = new object();
 		private static readonly Dictionary<string, Run> Runs = new Dictionary<string, Run>();
@@ -48,15 +60,66 @@ namespace BastionAP
 		private static volatile ArchipelagoSession session;
 		private static volatile string liveRun;
 
-		private static string lastProblem, reportedMismatch;
+		// What the game thread is asking of the connection thread. Only touch these while holding Gate.
+		private static Settings wanted;          // connect using these
+		private static bool disconnectWanted;
 
-		// Initialization of the dedicated separate network thread.
+		private static volatile ConnectionState state = ConnectionState.Disconnected;
+		private static volatile string problem;
+
+		private static string lastFailure, reportedMismatch;
+
+		// ---- What the menus can ask. All are safe to call from the game thread, and return straight away. ----
+
+		public static ConnectionState State
+		{
+			get { return state; }
+		}
+
+		// Why the last connection attempt failed or ended, or null if there is nothing to report.
+		public static string Problem
+		{
+			get { return problem; }
+		}
+
+		// The seed and slot connected to, or null if not connected.
+		public static string LiveRun
+		{
+			get { return liveRun; }
+		}
+
+		// True if the loaded save belongs to a different run from the one connected to.
+		public static bool SaveIsForAnotherRun
+		{
+			get
+			{
+				string live = liveRun, run = SavedRun();
+				return live != null && run != null && run != live;
+			}
+		}
+
+		public static void Connect(Settings settings)
+		{
+			lock (Gate)
+			{
+				if (state != ConnectionState.Disconnected) return;
+				wanted = settings.Copy();
+				problem = null;
+				state = ConnectionState.Connecting;
+			}
+			Wake.Set();
+		}
+
+		public static void Disconnect()
+		{
+			lock (Gate) disconnectWanted = true;
+			Wake.Set();
+		}
+
+		// Initialization of the dedicated separate network thread. It waits until asked to connect.
 		public static void Start()
 		{
-			// Read configuration settings (e.g. host, port...) from disk. 
-			Dictionary<string, string> settings = LoadSettings();
-			// Construct a new thread and begin running it.
-			var thread = new Thread(() => Work(settings)) { IsBackground = true, Name = "BastionAPClient" };
+			var thread = new Thread(Work) { IsBackground = true, Name = "BastionAPClient" };
 			thread.Start();
 		}
 
@@ -177,8 +240,8 @@ namespace BastionAP
 			return run;
 		}
 
-		// The connection thread: keeps a connection up and sends what the server is missing.
-		private static void Work(Dictionary<string, string> settings)
+		// The connection thread: connects and disconnects when asked, and sends what the server is missing.
+		private static void Work()
 		{
 			var sent = new HashSet<long>();   // sent on the present connection
 			bool goalSent = false;
@@ -187,79 +250,136 @@ namespace BastionAP
 			{
 				try
 				{
-					ArchipelagoSession current = session;
-					bool lost = current != null && !current.Socket.Connected;
-					if (current != null && !lost && DateTime.UtcNow >= nextPing)
+					Settings connectTo;
+					bool disconnect;
+					lock (Gate)
 					{
-						nextPing = DateTime.UtcNow.AddSeconds(PingSeconds);
-						lost = !Answers(current);
-					}
-					if (lost)
-					{
-						Log.Write("Connection lost. Retrying every " + RetrySeconds + " seconds.");
-						session = null;
-						liveRun = null;
-						current.Socket.DisconnectAsync();
-						current = null;
+						connectTo = wanted;
+						disconnect = disconnectWanted;
+						wanted = null;
+						disconnectWanted = false;
 					}
 
-					if (current == null)
+					if (disconnect && session != null)
+					{
+						// Send anything still waiting before closing.
+						SendPendingLocations(session, liveRun, sent);
+						Close();
+						Log.Write("Disconnected.");
+					}
+
+					if (connectTo != null)
 					{
 						sent.Clear();
 						goalSent = false;
-						Connect(settings);
+						nextPing = DateTime.MinValue;
+						TryConnect(connectTo);
 					}
 
-					current = session;
-					string run = liveRun;
-					if (current != null && run != null)
+					ArchipelagoSession current = session;
+					if (current != null)
 					{
-						CopyItems(run);
-						SendPendingLocations(current, run, sent);
-						if (!goalSent) goalSent = SendGoal(current, run);
+						bool lost = !current.Socket.Connected;
+						if (!lost && DateTime.UtcNow >= nextPing)
+						{
+							nextPing = DateTime.UtcNow.AddSeconds(PingSeconds);
+							lost = !Answers(current);
+						}
+
+						if (lost)
+						{
+							Close();
+							Fail("Connection lost.");
+						}
+						else
+						{
+							CopyItems(liveRun);
+							SendPendingLocations(current, liveRun, sent);
+							if (!goalSent) goalSent = SendGoal(current, liveRun);
+						}
 					}
+					lastFailure = null;
 				}
 				catch (Exception ex)
 				{
-					Report("Connection FAILED: " + ex.Message);
+					// Logged once, as the same error could otherwise repeat every couple of seconds.
+					if (ex.Message != lastFailure) Log.Write("Connection thread FAILED: " + ex);
+					lastFailure = ex.Message;
+					if (session == null && state == ConnectionState.Connecting)
+						Fail("Could not connect: " + ex.Message);
 				}
 
-				Wake.WaitOne(TimeSpan.FromSeconds(session == null ? RetrySeconds : 2));
+				// While connected, look around every couple of seconds. Otherwise sleep until asked for something.
+				Wake.WaitOne(session == null ? Timeout.Infinite : 2000);
 			}
 		}
 
-		private static void Connect(Dictionary<string, string> settings)
+		private static void TryConnect(Settings settings)
 		{
-			string host = settings["host"];
-			int port = int.Parse(settings["port"]);
-			string password = settings["password"].Length == 0 ? null : settings["password"];
+			int port;
+			if (!int.TryParse(settings.Port, out port) || port < 1 || port > 65535)
+			{
+				Fail("The port must be a number from 1 to 65535.");
+				return;
+			}
+			if (settings.Host.Length == 0 || settings.Slot.Length == 0)
+			{
+				Fail("Enter a host and a slot name first.");
+				return;
+			}
 
-			ArchipelagoSession attempt = ArchipelagoSessionFactory.CreateSession(host, port);
+			string password = settings.Password.Length == 0 ? null : settings.Password;
+			ArchipelagoSession attempt;
+			try
+			{
+				attempt = ArchipelagoSessionFactory.CreateSession(settings.Host, port);
+			}
+			catch (UriFormatException)
+			{
+				Fail("\"" + settings.Host + "\" is not a valid host name.");
+				return;
+			}
 			LoginResult result = attempt.TryConnectAndLogin(
-				settings["game"], settings["slot"], ItemsHandlingFlags.AllItems, password: password);
+				GameName, settings.Slot, ItemsHandlingFlags.AllItems, password: password);
 
 			if (!result.Successful)
 			{
-				Report("Could not connect to " + host + ":" + port + " as " + settings["slot"] + ": " +
-					string.Join("; ", ((LoginFailure)result).Errors));
 				attempt.Socket.DisconnectAsync();
+				Fail("Could not connect to " + settings.Host + ":" + port + " as " + settings.Slot + ": " +
+					string.Join("; ", ((LoginFailure)result).Errors));
 				return;
 			}
 
 			string mismatch = Mismatch(((LoginSuccessful)result).SlotData);
 			if (mismatch != null)
 			{
-				Report("NOT CONNECTED, version mismatch: " + mismatch +
-					" Nothing will be exchanged with this server.");
 				attempt.Socket.DisconnectAsync();
+				Fail("Version mismatch: " + mismatch);
 				return;
 			}
 
-			string run = Clean(attempt.RoomState.Seed) + "_" + Clean(settings["slot"]);
+			string run = Clean(attempt.RoomState.Seed) + "_" + Clean(settings.Slot);
 			session = attempt;
 			liveRun = run;
-			lastProblem = null;
+			state = ConnectionState.Connected;
 			Log.Write("Connected to " + run);
+		}
+
+		private static void Close()
+		{
+			ArchipelagoSession current = session;
+			session = null;
+			liveRun = null;
+			state = ConnectionState.Disconnected;
+			if (current != null) current.Socket.DisconnectAsync();
+		}
+
+		// Records why there is no connection, for the Connection screen and the log.
+		private static void Fail(string why)
+		{
+			Log.Write(why);
+			problem = why;
+			state = ConnectionState.Disconnected;
 		}
 
 		// Why this mod cannot play the generated game, or null if it can.
@@ -344,13 +464,6 @@ namespace BastionAP
 			return true;
 		}
 
-		// Logs a connection problem once, not on every retry.
-		private static void Report(string problem)
-		{
-			if (problem != lastProblem) Log.Write(problem);
-			lastProblem = problem;
-		}
-
 		private static string FileFor(string run)
 		{
 			return Path.Combine(Paths.ModFolder, "BastionAP.saves", run + ".json");
@@ -410,31 +523,6 @@ namespace BastionAP
 		private static string Clean(string text)
 		{
 			return new string(text.Select(c => char.IsLetterOrDigit(c) ? c : '-').ToArray());
-		}
-
-		private static Dictionary<string, string> LoadSettings()
-		{
-			string path = Path.Combine(Paths.ModFolder, "BastionAP.cfg");
-			if (!File.Exists(path))
-			{
-				File.WriteAllLines(path, new[]
-				{
-					"host=localhost", "port=38281", "slot=Player1", "password=", "game=Bastion"
-				});
-			}
-
-			var settings = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
-			{
-				{ "host", "localhost" }, { "port", "38281" }, { "slot", "Player1" },
-				{ "password", "" }, { "game", "Bastion" }
-			};
-
-			foreach (string line in File.ReadAllLines(path))
-			{
-				int split = line.IndexOf('=');
-				if (split > 0) settings[line.Substring(0, split).Trim()] = line.Substring(split + 1).Trim();
-			}
-			return settings;
 		}
 	}
 }

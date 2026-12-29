@@ -47,6 +47,8 @@ namespace BastionAP
 			StartingItems.Apply();
 			// Trim the Story menu to only offer continuing or starting an Archipelago run.
 			Menu.Apply();
+			// Add the Archipelago Mod menu to the main menu and the pause menu.
+			ModMenu.Apply();
 
 			// Hijack the game's normal update every tick, and once its own code finishes, run our own constant code.
 			Game.Patch(Game.Method(typeof(App), "Update"), typeof(Mod), postfix: nameof(OnUpdate));
