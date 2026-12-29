@@ -14,6 +14,9 @@ namespace BastionAP
 			{
 				string folder = AppDomain.CurrentDomain.BaseDirectory;
 				Directory.SetCurrentDirectory(folder);
+				// Tells Steam which game this is, as we aren't launched from the Steam library.
+				string appIdFile = Path.Combine(folder, "steam_appid.txt");
+				if (!File.Exists(appIdFile)) File.WriteAllText(appIdFile, "107100");
 				// Wipe the old log whenever the game is freshly started.
 				Log.Clear();
 	
