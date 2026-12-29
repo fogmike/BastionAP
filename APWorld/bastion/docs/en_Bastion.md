@@ -42,6 +42,7 @@ The following things are Items - these are found in your or other worlds, and un
 The following things are not (currently) randomised:
 
 - Anything to do with the Dream levels, other than initially unlocking them based on Mementos. 
+- Anything to do with Score Attack Mode, which is disabled.
 - XP and Levelling Up. 
 - Obtaining Fragments from enemies and levels.
 - Enemies. 
