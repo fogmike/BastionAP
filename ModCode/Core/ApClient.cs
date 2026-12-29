@@ -6,6 +6,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Archipelago.MultiClient.Net;
 using Archipelago.MultiClient.Net.Enums;
+using Archipelago.MultiClient.Net.Models;
 using Archipelago.MultiClient.Net.Packets;
 using Newtonsoft.Json.Linq;
 
@@ -35,6 +36,20 @@ namespace BastionAP
 			public HashSet<long> Locations = new HashSet<long>();
 			// Whether we have goaled our game.
 			public bool Goal;
+			// What is at each of our locations, as the server told us on connecting. Each is ready to use as a notice.
+			public Dictionary<long, Notice> Contents = new Dictionary<long, Notice>();
+			// Things the player has not been told about yet, oldest first.
+			public List<Notice> Notices = new List<Notice>();
+
+			// Records a completed location, and queues a notice the first time.
+			public bool Complete(long locationId)
+			{
+				if (!Locations.Add(locationId)) return false;
+
+				Notice notice;
+				if (Contents.TryGetValue(locationId, out notice)) Notices.Add(notice);
+				return true;
+			}
 		}
 
 		// Supplied by the game side, so that the run is remembered inside each save.
@@ -50,7 +65,7 @@ namespace BastionAP
 		// Later, when connecting, a mismatched version will cause a connection to be refused.
 		private const string ApWorldVersion = "0.1";
 
-		private const int PingSeconds = 10, PingTimeoutSeconds = 5;
+		private const int PingSeconds = 10, PingTimeoutSeconds = 5, ScoutTimeoutSeconds = 5;
 		// Longer than the library's own limits, so those normally apply first.
 		private const int AttemptSeconds = 12;
 
@@ -68,6 +83,9 @@ namespace BastionAP
 
 		private static volatile ConnectionState state = ConnectionState.Disconnected;
 		private static volatile string problem;
+
+		// The Problem when a working connection drops, rather than an attempt failing.
+		public const string ConnectionLost = "Connection lost.";
 
 		private static string lastFailure, reportedMismatch;
 
@@ -97,6 +115,26 @@ namespace BastionAP
 			{
 				string live = liveRun, run = SavedRun();
 				return live != null && run != null && run != live;
+			}
+		}
+
+		// The oldest things still to be shown for the current save's run, up to "most". "run" says whose they are.
+		public static Notice[] PendingNotices(int most, out string run)
+		{
+			run = SavedRun() ?? liveRun;
+			if (run == null) return new Notice[0];
+			lock (Gate) return Load(run).Notices.Take(most).ToArray();
+		}
+
+		// Call once the oldest has been shown, so that it is not shown again.
+		public static void DismissNotice(string run)
+		{
+			lock (Gate)
+			{
+				Run record = Load(run);
+				if (record.Notices.Count == 0) return;
+				record.Notices.RemoveAt(0);
+				Save(run, record);
 			}
 		}
 
@@ -187,7 +225,7 @@ namespace BastionAP
 			lock (Gate)
 			{
 				Run record = Load(run);
-				if (record.Locations.Add(locationId)) Save(run, record);
+				if (record.Complete(locationId)) Save(run, record);
 			}
 			if (session == null) Log.Write("Not connected: location will be sent once connected.");
 			Wake.Set();
@@ -234,7 +272,7 @@ namespace BastionAP
 			lock (Gate)
 			{
 				Run record = Load(run);
-				foreach (long id in carried) record.Locations.Add(id);
+				foreach (long id in carried) record.Complete(id);
 				Save(run, record);
 			}
 			Log.Write("This save now belongs to " + run);
@@ -291,7 +329,7 @@ namespace BastionAP
 						if (lost)
 						{
 							Close();
-							Fail("Connection lost.");
+							Fail(ConnectionLost);
 						}
 						else
 						{
@@ -368,6 +406,8 @@ namespace BastionAP
 			}
 
 			string run = Clean(attempt.Session.RoomState.Seed) + "_" + Clean(settings.Slot);
+			// Before the game can complete anything, so that there is something to say about it.
+			Scout(attempt.Session, run);
 			session = attempt.Session;
 			liveRun = run;
 			state = ConnectionState.Connected;
@@ -492,13 +532,59 @@ namespace BastionAP
 			ArchipelagoSession current = session;
 			if (current == null || run != liveRun) return;
 
-			long[] items = current.Items.AllItemsReceived.Select(item => (long)item.ItemId).ToArray();
+			ItemInfo[] items = current.Items.AllItemsReceived.ToArray();
+			int me = current.ConnectionInfo.Slot;
 			lock (Gate)
 			{
 				Run record = Load(run);
 				if (items.Length <= record.Items.Count) return;
-				record.Items = items.ToList();
+
+				foreach (ItemInfo item in items.Skip(record.Items.Count))
+				{
+					// Our own item from our own location was announced when the location was completed.
+					int sender = item.Player.Slot;
+					if (sender == me && record.Contents.ContainsKey(item.LocationId) && record.Locations.Contains(item.LocationId))
+						continue;
+
+					// Slot 0 is the server itself: items made by /send, and starting inventory.
+					string from = sender == 0 ? "Server" : sender == me ? null : item.Player.Alias ?? item.Player.Name;
+					record.Notices.Add(new Notice(NoticeKind.Received, item.ItemDisplayName, item.Flags, from));
+				}
+				record.Items = items.Select(item => (long)item.ItemId).ToList();
 				Save(run, record);
+			}
+		}
+
+		// Asks the server what is at each of our locations. This does not create hints.
+		private static void Scout(ArchipelagoSession current, string run)
+		{
+			try
+			{
+				long[] ids = current.Locations.AllLocations.ToArray();
+				Task<Dictionary<long, ScoutedItemInfo>> scouting = current.Locations.ScoutLocationsAsync(false, ids);
+				if (!scouting.Wait(TimeSpan.FromSeconds(ScoutTimeoutSeconds)))
+				{
+					Log.Write("The server did not say what is at our locations.");
+					return;
+				}
+
+				int me = current.ConnectionInfo.Slot;
+				lock (Gate)
+				{
+					Run record = Load(run);
+					foreach (KeyValuePair<long, ScoutedItemInfo> found in scouting.Result)
+					{
+						ScoutedItemInfo item = found.Value;
+						bool mine = item.Player.Slot == me;
+						record.Contents[found.Key] = new Notice(mine ? NoticeKind.Found : NoticeKind.Sent,
+							item.ItemDisplayName, item.Flags, mine ? null : item.Player.Alias ?? item.Player.Name);
+					}
+					Save(run, record);
+				}
+			}
+			catch (Exception ex)
+			{
+				Log.Write("Looking up our locations FAILED: " + ex);
 			}
 		}
 
@@ -549,6 +635,13 @@ namespace BastionAP
 					record.Items = root["items"].Select(id => (long)id).ToList();
 					record.Locations = new HashSet<long>(root["locations"].Select(id => (long)id));
 					record.Goal = (bool?)root["goal"] ?? false;
+					// Records from before there were notifications have neither of these.
+					var contents = root["contents"] as JObject;
+					if (contents != null)
+						foreach (JProperty entry in contents.Properties())
+							record.Contents[long.Parse(entry.Name)] = Notice.FromJson(entry.Value);
+					var notices = root["notices"] as JArray;
+					if (notices != null) record.Notices = notices.Select(Notice.FromJson).ToList();
 				}
 			}
 			catch (Exception ex)
@@ -572,6 +665,8 @@ namespace BastionAP
 					{ "items", new JArray(record.Items.Cast<object>().ToArray()) },
 					{ "locations", new JArray(record.Locations.Cast<object>().ToArray()) },
 					{ "goal", record.Goal },
+					{ "notices", new JArray(record.Notices.Select(notice => notice.ToJson()).ToArray()) },
+					{ "contents", new JObject(record.Contents.Select(entry => new JProperty(entry.Key.ToString(), entry.Value.ToJson())).ToArray()) },
 				};
 				File.WriteAllText(path + ".new", root.ToString());
 				if (File.Exists(path)) File.Replace(path + ".new", path, null);

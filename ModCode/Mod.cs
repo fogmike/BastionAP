@@ -49,6 +49,8 @@ namespace BastionAP
 			Menu.Apply();
 			// Add the Archipelago Mod menu to the main menu and the pause menu.
 			ModMenu.Apply();
+			// Draw pop-up messages over the game.
+			Notifications.Apply();
 
 			// Hijack the game's normal update every tick, and once its own code finishes, run our own constant code.
 			Game.Patch(Game.Method(typeof(App), "Update"), typeof(Mod), postfix: nameof(OnUpdate));

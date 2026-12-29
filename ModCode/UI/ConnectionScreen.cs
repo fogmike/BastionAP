@@ -147,7 +147,7 @@ namespace BastionAP
 		}
 
 		// The game crashes on drawing a character its font lacks, so swap those for "?".
-		private static string Printable(string text, string fontName)
+		internal static string Printable(string text, string fontName)
 		{
 			var known = AssetManager.getFont(fontName).Characters;
 			return new string(text.Select(c => c == '\n' || known.Contains(c) ? c : '?').ToArray());
