@@ -31,5 +31,5 @@ def set_all_location_rules(world: BastionWorld) -> None:
             location_object = world.get_location(location)
             world.set_rule(location_object, And(*rules))
     
-def set_completion_condition(world: ManicMinersWorld) -> None:
+def set_completion_condition(world: BastionWorld) -> None:
     world.set_completion_rule(CanReachRegion("The Monument"))
