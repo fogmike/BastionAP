@@ -51,6 +51,8 @@ namespace BastionAP
 		private const string ApWorldVersion = "0.1";
 
 		private const int PingSeconds = 10, PingTimeoutSeconds = 5;
+		// Longer than the library's own limits, so those normally apply first.
+		private const int AttemptSeconds = 12;
 
 		private static readonly object Gate = new object();
 		private static readonly Dictionary<string, Run> Runs = new Dictionary<string, Run>();
@@ -328,41 +330,103 @@ namespace BastionAP
 				return;
 			}
 
-			string password = settings.Password.Length == 0 ? null : settings.Password;
-			ArchipelagoSession attempt;
-			try
+			string address = settings.Host + ":" + port + " as " + settings.Slot;
+			Log.Write("Connecting to " + address + "...");
+
+			Attempt attempt = Attempt.Start(settings, port);
+			if (!attempt.Finished(AttemptSeconds))
 			{
-				attempt = ArchipelagoSessionFactory.CreateSession(settings.Host, port);
+				Log.Write("Gave up waiting while " + attempt.Stage + ".");
+				Fail("Could not connect to " + address + ": Connection timed out.");
+				return;
 			}
-			catch (UriFormatException)
+			if (attempt.Error is UriFormatException)
 			{
 				Fail("\"" + settings.Host + "\" is not a valid host name.");
 				return;
 			}
-			LoginResult result = attempt.TryConnectAndLogin(
-				GameName, settings.Slot, ItemsHandlingFlags.AllItems, password: password);
+			if (attempt.Error != null)
+			{
+				Log.Write("Connection attempt FAILED: " + attempt.Error);
+				Fail("Could not connect to " + address + ": " + attempt.Error.Message);
+				return;
+			}
 
+			LoginResult result = attempt.Result;
 			if (!result.Successful)
 			{
-				attempt.Socket.DisconnectAsync();
-				Fail("Could not connect to " + settings.Host + ":" + port + " as " + settings.Slot + ": " +
-					string.Join("; ", ((LoginFailure)result).Errors));
+				Fail("Could not connect to " + address + ": " + string.Join("; ", ((LoginFailure)result).Errors));
 				return;
 			}
 
 			string mismatch = Mismatch(((LoginSuccessful)result).SlotData);
 			if (mismatch != null)
 			{
-				attempt.Socket.DisconnectAsync();
+				attempt.Session.Socket.DisconnectAsync();
 				Fail("Version mismatch: " + mismatch);
 				return;
 			}
 
-			string run = Clean(attempt.RoomState.Seed) + "_" + Clean(settings.Slot);
-			session = attempt;
+			string run = Clean(attempt.Session.RoomState.Seed) + "_" + Clean(settings.Slot);
+			session = attempt.Session;
 			liveRun = run;
 			state = ConnectionState.Connected;
 			Log.Write("Connected to " + run);
+		}
+
+		// One try at connecting and logging in, on a thread of its own so that we can stop waiting for it. The library has
+		// its own time limit, but on Windows an attempt has been seen to never come back, leaving the menus on "Connecting...".
+		private sealed class Attempt
+		{
+			private readonly object gate = new object();
+			private Thread thread;
+			private bool abandoned;
+
+			public ArchipelagoSession Session;
+			public LoginResult Result;
+			public Exception Error;
+			public volatile string Stage = "starting";
+
+			public static Attempt Start(Settings settings, int port)
+			{
+				var attempt = new Attempt();
+				attempt.thread = new Thread(() => attempt.Run(settings, port)) { IsBackground = true, Name = "BastionAPConnect" };
+				attempt.thread.Start();
+				return attempt;
+			}
+
+			// False if it did not finish in time. After that, anything it goes on to connect is closed again.
+			public bool Finished(int seconds)
+			{
+				if (thread.Join(TimeSpan.FromSeconds(seconds))) return true;
+				lock (gate) abandoned = true;
+				return false;
+			}
+
+			private void Run(Settings settings, int port)
+			{
+				try
+				{
+					Stage = "setting up the session";
+					Session = ArchipelagoSessionFactory.CreateSession(settings.Host, port);
+
+					Stage = "opening the connection and logging in";
+					Result = Session.TryConnectAndLogin(GameName, settings.Slot, ItemsHandlingFlags.AllItems,
+						password: settings.Password.Length == 0 ? null : settings.Password);
+
+					bool unwanted;
+					lock (gate) unwanted = abandoned || !Result.Successful;
+					if (unwanted)
+					{
+						Stage = "closing the failed connection";
+						Session.Socket.DisconnectAsync();
+					}
+				}
+				catch (Exception ex)
+				{
+					Error = ex;
+				}
+			}
 		}
 
 		private static void Close()
