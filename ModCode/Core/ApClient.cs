@@ -118,6 +118,18 @@ namespace BastionAP
 			}
 		}
 
+		// What is at one of our locations in the current save's run, or null if we have never been told.
+		public static Notice ContentsOf(long locationId)
+		{
+			string run = SavedRun() ?? liveRun;
+			if (run == null) return null;
+			lock (Gate)
+			{
+				Notice notice;
+				return Load(run).Contents.TryGetValue(locationId, out notice) ? notice : null;
+			}
+		}
+
 		// The oldest things still to be shown for the current save's run, up to "most". "run" says whose they are.
 		public static Notice[] PendingNotices(int most, out string run)
 		{

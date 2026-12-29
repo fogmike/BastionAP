@@ -4,17 +4,24 @@ using System.Reflection;
 using GSGE;
 using GSGE.Code.GUI;
 using HarmonyLib;
+using Microsoft.Xna.Framework;
 using static GSGE.ProgressManager;
 
 namespace BastionAP
 {
-	// Turns the Lost-and-Found into Archipelago locations. Each one is listed under the thing it replaces, which gives it the game's own price and, for now, icon.
+	// Turns the Lost-and-Found into Archipelago locations. Each entry shows the item that is really there,
+	// but is stocked as the thing it replaces, which gives it the game's own price.
 	internal static class Shop
 	{
 		private const string UpgradedRegion = "The True Lost-and-Found";
 
+		// The widest a name may be before it is shrunk to fit, for a 1920 by 1080 screen.
+		private const float MostEntryWidth = 420f, MostTitleWidth = 460f;
+		private const float IconWidth = 82f;        // about the size of the game's own icons in the list
+
 		// The parts of the shop screen that the game keeps private.
 		private static FieldInfo pane, nameText, description, typeText, watermark;
+		private static FieldInfo entryIcon;     // and of one entry in its list
 
 		public static void Apply()
 		{
@@ -25,8 +32,14 @@ namespace BastionAP
 			typeText = Game.Field(screen, "m_typeText");
 			watermark = Game.Field(screen, "m_watermarkIcon");
 			
+			// The game keeps its shop entry class private, so find it by name.
+			Type entry = AccessTools.Inner(screen, "ItemComponent");
+			entryIcon = Game.Field(entry, "Icon");
+
 			// When the shop is opened, run our own code before and after. 
-			Game.Patch(Game.Constructor(screen), typeof(Shop), prefix: nameof(BeforeShop), postfix: nameof(AfterShop), finalizer: nameof(RestoreFlags));
+			Game.Patch(Game.Constructor(screen), typeof(Shop), prefix: nameof(BeforeShop), finalizer: nameof(RestoreFlags));
+			// When each entry in its list is made, change how it looks.
+			Game.Patch(Game.Constructor(entry), typeof(Shop), postfix: nameof(AfterEntry));
 			// When a shop entry is selected, run our own code after. 
 			Game.Patch(Game.Method(screen, "updateSelected"), typeof(Shop), postfix: nameof(AfterSelected));
 			// When something is bought, run our own code first. 
@@ -87,28 +100,60 @@ namespace BastionAP
 			}
 		}
 
-		// Renames each entry from the thing it replaces to its location name.
-		private static void AfterShop(ItemPurchaseScreen __instance)
+		// Shows the item and its icon in place of the thing being replaced. __instance is the new entry, and __0 its code name.
+		private static void AfterEntry(GUIComponent __instance, string __0)
 		{
 			try
 			{
-				var list = (GUIComponentVerticalScrollPane)pane.GetValue(__instance);
-				foreach (GUIComponent entry in list.getItems())
-				{
-					ApData.ShopSlot slot = SlotOf(entry);
-					if (slot == null) continue;
+				ApData.ShopSlot slot;
+				if (!ApData.ShopSlots.TryGetValue(__0, out slot)) return;
 
-					string name = slot.Name.Substring(slot.Name.IndexOf(':') + 1).Trim();
-					if (slot.Region == UpgradedRegion) name = "True " + name;
-					// The game keeps its shop entry class private, so reach its label by name.
-					var label = (GUIComponentText)AccessTools.Property(entry.GetType(), "NameText").GetValue(entry, null);
-					label.setText(name);
+				// The game's name for the label is also private.
+				var label = (GUIComponentText)AccessTools.Property(__instance.GetType(), "NameText").GetValue(__instance, null);
+				Notice there = ApClient.ContentsOf(slot.Id);
+				if (there == null)
+				{
+					// We have not been told what is here, so name the location.
+					SetToFit(label, LocationName(slot), Fonts.MEDIUM_LETTERS, MostEntryWidth);
+					return;
 				}
+
+				SetToFit(label, there.Item, Fonts.MEDIUM_LETTERS, MostEntryWidth);
+				Colour(label, there, 1.5f);
+
+				TextureHandle? picture = ItemStyle.Icon(there.Flags);
+				if (picture == null) return;
+				var icon = (GUIComponentImage)entryIcon.GetValue(__instance);
+				icon.setTexture(picture.Value);
+				icon.setScale(IconWidth / picture.Value.Width);
 			}
 			catch (Exception ex)
 			{
-				Log.Write("Shop labels FAILED: " + ex);
+				Log.Write("Shop entry FAILED: " + ex);
 			}
+		}
+
+		private static string LocationName(ApData.ShopSlot slot)
+		{
+			string name = slot.Name.Substring(slot.Name.IndexOf(':') + 1).Trim();
+			return slot.Region == UpgradedRegion ? "True " + name : name;
+		}
+
+		// Sets a line of text, shrinking it if it is too long for its place.
+		private static void SetToFit(GUIComponentText label, string text, string font, float most)
+		{
+			// Names from other games may use characters the game's fonts lack, and it crashes on those.
+			label.setText(ConnectionScreen.Printable(text, font));
+			float width = label.getSize().X;
+			label.ScaleModifier = width > most ? most / width : 1f;
+		}
+
+		// The item's colour, with a dark edge so that it can be read on a pale background.
+		private static void Colour(GUIComponentText label, Notice there, float edge)
+		{
+			label.setTextColor(ItemStyle.Colour(there.Flags));
+			label.setOutlineColor(Color.Black);
+			label.OutlineThickness = edge;
 		}
 
 		// Helper function to return any flags concealed by Hide().
@@ -130,14 +175,41 @@ namespace BastionAP
 				ApData.ShopSlot slot = SlotOf(entry);
 				if (slot == null) return;
 
-				((GUIComponentText)nameText.GetValue(__instance)).setText("Archipelago");
-				((GUIComponentText)typeText.GetValue(__instance)).setText("-Location-");
+				var title = (GUIComponentText)nameText.GetValue(__instance);
+				var subtitle = (GUIComponentText)typeText.GetValue(__instance);
+				var picture = (GUIComponentImage)watermark.GetValue(__instance);
+				Notice there = ApClient.ContentsOf(slot.Id);
+				TextureHandle? icon = null;
+				string details = slot.Name;
+				if (there == null)
+				{
+					title.setText("Archipelago");
+					subtitle.setText("-Location-");
+				}
+				else
+				{
+					SetToFit(title, there.Item, Fonts.MEDIUM_LETTERS, MostTitleWidth);
+					Colour(title, there, 2f);
+					// Player is null when the item is our own.
+					string owner = there.Player == null ? "-For You-" : "-For " + there.Player + "-";
+					SetToFit(subtitle, owner, Fonts.SMALL_LETTERS, MostTitleWidth);
+					icon = ItemStyle.Icon(there.Flags);
+					// The box starts a new line at a \n standing on its own.
+					details = "Type: " + ItemStyle.ClassOf(there.Flags) + @" \n " + slot.Name;
+				}
 
 				var box = (GUIComponentTextBox)description.GetValue(__instance);
 				box.setStatSource((UpgradeData)null);
-				box.setText(slot.Name);
+				box.setText(details);
 
-				((GUIComponentImage)watermark.GetValue(__instance)).hide();
+				// The large faded picture behind the description.
+				if (icon == null)
+				{
+					picture.hide();
+					return;
+				}
+				picture.setTexture(icon.Value);
+				picture.show();
 			}
 			catch (Exception ex)
 			{

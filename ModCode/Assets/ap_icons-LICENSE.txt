@@ -1,0 +1,7 @@
+Icons: ap_progression.png, ap_useful.png, ap_filler.png, ap_trap.png
+
+These are based on the Archipelago logo, (c) 2022 by Krista Corkos and Christopher Wilson, which is licensed under
+Creative Commons Attribution-NonCommercial 4.0 International:
+http://creativecommons.org/licenses/by-nc/4.0/
+
+The logo has been modified for this mod. The modified icons are shared under the same licence.

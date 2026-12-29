@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Archipelago.MultiClient.Net.Enums;
 using GSGE;
 using GSGE.Code.GUI;
 using GSGE.Code.Players;
@@ -29,12 +28,6 @@ namespace BastionAP
 		private const float PanelOpacity = 0.82f;
 		private static readonly Color Plain = Color.White;
 		private static readonly Color Warning = new Color(255, 190, 70);
-
-		// The usual Archipelago colours for items.
-		private static readonly Color Filler = new Color(0x00, 0xEE, 0xEE);
-		private static readonly Color Useful = new Color(0x6D, 0x8B, 0xE8);
-		private static readonly Color Progression = new Color(0xAF, 0x99, 0xEF);
-		private static readonly Color Trap = new Color(0xFA, 0x80, 0x72);
 
 		// Part of a message, in one colour.
 		private struct Span
@@ -146,7 +139,7 @@ namespace BastionAP
 
 		private static Span[] Words(Notice notice)
 		{
-			var item = new Span(notice.Item, ColourFor(notice.Flags));
+			var item = new Span(notice.Item, ItemStyle.Colour(notice.Flags));
 			switch (notice.Kind)
 			{
 				case NoticeKind.Sent:
@@ -158,14 +151,6 @@ namespace BastionAP
 						? new[] { new Span("Received ", Plain), item }
 						: new[] { new Span("Received ", Plain), item, new Span(" from " + notice.Player, Plain) };
 			}
-		}
-
-		private static Color ColourFor(ItemFlags flags)
-		{
-			if ((flags & ItemFlags.Advancement) != 0) return Progression;
-			if ((flags & ItemFlags.NeverExclude) != 0) return Useful;
-			if ((flags & ItemFlags.Trap) != 0) return Trap;
-			return Filler;
 		}
 
 		// ---- Drawing. ----

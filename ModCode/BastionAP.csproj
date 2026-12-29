@@ -10,10 +10,14 @@
     <PackageReference Include="Lib.Harmony" Version="2.*" />
     <PackageReference Include="Archipelago.MultiClient.Net" Version="6.7.0" />
 	<None Include="..\APWorld\bastion\apdata.json" Link="apdata.json" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Our icons and their licence, copied next to apdata.json. -->
+    <None Update="Assets\*" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <!-- The game's own code. "Private" false means compile against it, but never copy it into our output. -->
   <ItemGroup>
+    <!-- Part of Windows' .NET Framework, used to read our PNG icons. -->
+    <Reference Include="System.Drawing" />
     <Reference Include="Bastion">
       <HintPath>$(BastionDir)\Bastion.exe</HintPath>
       <Private>false</Private>
@@ -33,7 +37,7 @@
   <!-- After each build, lays out the files as a player needs them, in Releases\Game. -->
   <Target Name="LayOutRelease" AfterTargets="Build">
     <ItemGroup>
-      <ModFiles Include="$(OutDir)*.dll;$(OutDir)apdata.json" />
+      <ModFiles Include="$(OutDir)*.dll;$(OutDir)apdata.json;$(OutDir)ap_*" />
     </ItemGroup>
     <Copy SourceFiles="$(OutDir)BastionAP.exe" DestinationFolder="Releases\Game" />
     <Copy SourceFiles="@(ModFiles)" DestinationFolder="Releases\Game\BastionAP" />
