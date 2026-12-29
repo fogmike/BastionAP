@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using GSGE;
 
 namespace BastionAP
 {
@@ -50,7 +51,7 @@ namespace BastionAP
 		public static void Apply()
 		{
 			// Harmony patch at the point of the game's own code where it's about to read the level scripts, where we jump in first.
-			Game.Patch(Game.Method(Game.Find("GSGE.ScriptManager"), "parseScripts"), typeof(BastionScripts),
+			Game.Patch(Game.Method(typeof(ScriptManager), nameof(ScriptManager.parseScripts)), typeof(BastionScripts),
 				prefix: nameof(BeforeParse));
 		}
 

@@ -1,7 +1,10 @@
 using System;
 using System.Linq;
 using System.Reflection;
+using GSGE;
+using GSGE.Code.Things;
 using HarmonyLib;
+using static GSGE.ProgressManager;
 
 namespace BastionAP
 {
@@ -20,36 +23,17 @@ namespace BastionAP
 			"WeaponRack", "UpgradeRack", "WeaponStore", "EnemyUpgradeStructure", "ItemPurchaseStructure", "QuestProgressStructure",
 		};
 
-		private static MethodInfo getPlant, isBuildPlot;
-		private static PropertyInfo upgradeAvailable, interactData, spendGoalPiece;
-		private static string onPlayer, banked;
 		private static int coresReceived, shardsReceived;
 
 		private enum Piece { None, Core, Shard }
 
 		public static void Apply()
 		{
-			Type progress = Game.Find("GSGE.ProgressManager");
-			// Name of the game's internal counter for whether the player is holding something that can be banked (is only ever 1 or 0 rather than a true count of how many pieces).
-			onPlayer = (string)Game.Field(progress, "GOAL_PIECES_ON_PLAYER").GetValue(null);
-			// Name of the game's internal counter for the total number of Cores/Shards used. 
-			banked = (string)Game.Field(progress, "GOAL_PIECES_BANKED").GetValue(null);
-
-			upgradeAvailable = Game.Property(Game.Find("GSGE.Code.Things.GeneratorManager"), "UpgradeAvailable");
-
-			Type interact = Game.Find("GSGE.Code.Things.Interact");
-			interactData = Game.Property(interact, "Data");
-			spendGoalPiece = Game.Property(interactData.PropertyType, "SpendGoalPiece");
-
-			Type generator = Game.Find("GSGE.Code.Things.Generator");
-			getPlant = Game.Method(generator, "getPlant");
-			isBuildPlot = Game.Method(generator, "isBuildPlot");
-
 			// Patch the game's general Use method - which is every interaction ever, but our code contains a check it's the Monument.
-			Game.Patch(Game.Method(interact, "use"), typeof(Monument), prefix: nameof(BeforeUse), postfix: nameof(AfterUse));
+			Game.Patch(Game.Method(typeof(Interact), nameof(Interact.use)), typeof(Monument), prefix: nameof(BeforeUse), postfix: nameof(AfterUse));
 			// Identify only the Generator's own onUsed, not one it inherits.
-			MethodInfo plotUsed = AccessTools.DeclaredMethod(generator, "onUsed");
-			if (plotUsed == null) throw new MissingMethodException(generator.FullName, "onUsed");
+			MethodInfo plotUsed = AccessTools.DeclaredMethod(typeof(Generator), nameof(Generator.onUsed));
+			if (plotUsed == null) throw new MissingMethodException(typeof(Generator).FullName, "onUsed");
 			// Patch the specific onUsed method, which covers using an empty foundation for a building.
 			Game.Patch(plotUsed, typeof(Monument), prefix: nameof(BeforePlotUsed), finalizer: nameof(AfterPlotUsed));
 		}
@@ -70,11 +54,13 @@ namespace BastionAP
 		// Method that tells the game whether there is something to put in the Monument, and whether a building is waiting to be upgraded.
 		private static void Refresh()
 		{
+			// GOAL_PIECES_ON_PLAYER is the game's counter for whether the player is holding something that can be banked (only ever 1 or 0, rather than a true count of pieces).
+			// GOAL_PIECES_BANKED, used further down, is its counter for the total number of Cores/Shards used.
 			int carried = NextPiece() == Piece.None ? 0 : 1;
-			if (Game.Counter("GENERAL", onPlayer) != carried)
-				Game.SetCounter("GENERAL", onPlayer, carried);
+			if (ProgressManager.getCounterValue(CounterSet.GENERAL, ProgressManager.GOAL_PIECES_ON_PLAYER) != carried)
+				ProgressManager.setCounter(CounterSet.GENERAL, ProgressManager.GOAL_PIECES_ON_PLAYER, carried);
 
-			upgradeAvailable.SetValue(null, Math.Min(ShardsBanked(), Structures.Length) > Ranked(2), null);
+			GeneratorManager.UpgradeAvailable = Math.Min(ShardsBanked(), Structures.Length) > Ranked(2);
 		}
 
 		// Helper method to return what piece, if any, is available to put into the Monument.
@@ -99,14 +85,13 @@ namespace BastionAP
 
 		// Before putting a piece into the Monument, identify what it should be. 
 		// The game's 'use' here is just going to spend the item, not actually trigger much else yet, so it's correct to always let the vanilla method fire.
-		private static void BeforeUse(object __instance, out Piece __state)
+		private static void BeforeUse(Interact __instance, out Piece __state)
 		{
 			__state = Piece.None;
 			try
 			{
-				object data = interactData.GetValue(__instance, null);
 				// Check that this is indeed a Monument use, and that it's about to spend a core/shard.
-				if ((bool)spendGoalPiece.GetValue(data, null)) __state = NextPiece();
+				if (__instance.Data.SpendGoalPiece) __state = NextPiece();
 			}
 			catch (Exception ex)
 			{
@@ -124,14 +109,14 @@ namespace BastionAP
 				if (__state == Piece.Core)
 				{
 					// The script watches this counter and opens the next foundation.
-					Game.ChangeCounter("GLOBAL_SCRIPTS", "NumGlobalCoresBanked", 1);
+					ProgressManager.changeCounter(CounterSet.GLOBAL_SCRIPTS, "NumGlobalCoresBanked", 1);
 					Log.Write("Core banked: " + CoresBanked());
 				}
 				else
 				{
 					// Shard scenes are numbered 8 to 14 in the script.
 					int shard = ShardsBanked();
-					Game.SetFlag("LOCAL_SCRIPTS", "BankSequence" + (7 + shard).ToString("00"));
+					ProgressManager.setFlag(FlagSet.LOCAL_SCRIPTS, "BankSequence" + (7 + shard).ToString("00"));
 					Log.Write("Shard banked: " + shard);
 				}
 				Refresh();
@@ -143,15 +128,15 @@ namespace BastionAP
 		}
 
 		// While an upgrade is waiting, the game originally ignores empty foundations. Let them be built on.
-		private static void BeforePlotUsed(object __instance, out bool __state)
+		private static void BeforePlotUsed(Generator __instance, out bool __state)
 		{
 			__state = false;
 			try
 			{
-				if (!(bool)upgradeAvailable.GetValue(null, null)) return;
-				if (!(bool)isBuildPlot.Invoke(__instance, null) || getPlant.Invoke(__instance, null) != null) return;
+				if (!GeneratorManager.UpgradeAvailable) return;
+				if (!__instance.isBuildPlot() || __instance.getPlant() != null) return;
 
-				upgradeAvailable.SetValue(null, false, null);
+				GeneratorManager.UpgradeAvailable = false;
 				__state = true;
 			}
 			catch (Exception ex)
@@ -162,25 +147,25 @@ namespace BastionAP
 
 		private static void AfterPlotUsed(bool __state)
 		{
-			if (__state) upgradeAvailable.SetValue(null, true, null);
+			if (__state) GeneratorManager.UpgradeAvailable = true;
 		}
 		
 		// Helper methods to count the number of Cores and Shards banked.
 		// Cores we count ourselves.
 		public static int CoresBanked()
 		{
-			return Game.Counter("GLOBAL_SCRIPTS", "NumGlobalCoresBanked");
+			return ProgressManager.getCounterValue(CounterSet.GLOBAL_SCRIPTS, "NumGlobalCoresBanked");
 		}
 		// Shards have to be calculated based on what the game thinks for the total, minus the number of them that we've tracked were cores.
 		private static int ShardsBanked()
 		{
-			return Math.Max(0, Game.Counter("GENERAL", banked) - CoresBanked());
+			return Math.Max(0, ProgressManager.getCounterValue(CounterSet.GENERAL, ProgressManager.GOAL_PIECES_BANKED) - CoresBanked());
 		}
 
 		// Helper method to count how many buildings are at least this rank (1 = built, 2 = upgraded).
 		private static int Ranked(int rank)
 		{
-			return Structures.Count(name => Game.Counter("STRUCTURE_RANKS", name) >= rank);
+			return Structures.Count(name => ProgressManager.getCounterValue(CounterSet.STRUCTURE_RANKS, name) >= rank);
 		}
 
 	}

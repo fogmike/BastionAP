@@ -1,5 +1,8 @@
 using System;
-using System.Reflection;
+using GSGE;
+using GSGE.Code.Players;
+using GSGE.Code.Things;
+using Microsoft.Xna.Framework;
 
 namespace BastionAP
 {
@@ -8,17 +11,15 @@ namespace BastionAP
 	{
 		private static DateTime nextTick = DateTime.MinValue;
 
-		public static void Apply(Assembly game)
+		public static void Apply()
 		{
 			// These come first, as the features rely on them.
-			// Load all of Bastion's own relevant data/methods/et cetera.
-			Game.Load(game);
+			// Get hold of the private parts of Bastion that are shared between features.
+			Game.Load();
 			// Load all of our own injected data, e.g. what AP items/locations exist and their IDs.
 			ApData.Load();
 			// Register some helper code to interact with Bastion's own save data.
 			SaveLink.Apply();
-			// Prepare some of our own additions to game loading, so we can load animation packages on demand as we need. 
-			Packages.Apply();
 			
 			// Hijack game handling of item pickups to send AP locations instead of receiving vanilla items. 
 			Pickups.Apply();
@@ -48,12 +49,12 @@ namespace BastionAP
 			Menu.Apply();
 
 			// Hijack the game's normal update every tick, and once its own code finishes, run our own constant code.
-			Game.Patch(Game.Method(Game.Find("GSGE.App"), "Update"), typeof(Mod), postfix: nameof(OnUpdate));
+			Game.Patch(Game.Method(typeof(App), "Update"), typeof(Mod), postfix: nameof(OnUpdate));
 			Log.Write("Game hooks installed.");
 		}
 
 		// Runs on the game thread after every frame. __0 is the game's clock.
-		private static void OnUpdate(object __0)
+		private static void OnUpdate(GameTime __0)
 		{
 			// While a package is loading, keep it moving every frame.
 			if (Packages.Busy)
@@ -87,7 +88,7 @@ namespace BastionAP
 			}
 	
 			// Don't do anything on screens without a player, like the main menu.
-			object unit = Game.Player();
+			PlayerUnit unit = PlayerManager.getFirstPlayerUnit();
 			if (unit == null) return;
 
 			Log.Guard("Linking the save", ApClient.SyncSave);

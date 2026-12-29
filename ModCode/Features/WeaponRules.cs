@@ -1,48 +1,51 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Reflection;
+using GSGE;
+using GSGE.Code.Combat;
+using GSGE.Code.GUI;
+using GSGE.Code.Players;
+using GSGE.Code.Things;
+using GSGE.Code.Things.Units;
 using HarmonyLib;
+using static GSGE.ProgressManager;
 
 namespace BastionAP
 {
 	// Stops the game handing out weapons that did not come from Archipelago.
 	internal static class WeaponRules
 	{
-		private static MethodInfo arsenalWeapon;
 		private static bool openingArsenal;
 
 		public static void Apply()
 		{
 			// Identify when the game is opening an Arsenal and do work before/after.
-			Game.Patch(Game.Constructor(Game.Find("GSGE.Code.GUI.WeaponInventoryScreen")), typeof(WeaponRules),
+			Game.Patch(Game.Constructor(typeof(WeaponInventoryScreen)), typeof(WeaponRules),
 				prefix: nameof(BeforeArsenal), finalizer: nameof(AfterArsenal));
 			// Identify when the game is unlocking weapons, and do work before. 
-			Game.Patch(Game.Method(Game.Find("GSGE.Code.Players.PlayerTechManager"), "unlockWeapon"),
+			Game.Patch(Game.Method(typeof(PlayerTechManager), nameof(PlayerTechManager.unlockWeapon)),
 				typeof(WeaponRules), prefix: nameof(BeforeUnlock));
 
 			// Every attack (including shield and roll and all skills) goes through this overload. Do work before it fires. 
-			Type arsenal = Game.Find("GSGE.Code.Things.Units.WeaponArsenal");
-			Type slotType = Game.Find("GSGE.Code.Combat.Weapon+SlotType");
-			arsenalWeapon = Game.Method(arsenal, "getEquippedWeapon", new[] { slotType });
-			Game.Patch(Game.Method(arsenal, "fireWeapon", new[] { slotType, typeof(bool), typeof(double) }),
+			Type[] overload = { typeof(Weapon.SlotType), typeof(bool), typeof(double) };
+			Game.Patch(Game.Method(typeof(WeaponArsenal), "fireWeapon", overload),
 				typeof(WeaponRules), prefix: nameof(BeforeFire));
 		}
 
 		// Stops the player rolling until Roll has been received. __0 is the weapon slot.
-		private static bool BeforeFire(object __instance, object __0, ref object __result)
+		private static bool BeforeFire(WeaponArsenal __instance, Weapon.SlotType __0, ref Weapon __result)
 		{
 			try
 			{
 				// Don't block anything that isn't using the MOVE slot, e.g. using a weapon/skill/shield/tonic. 
-				if (__0.ToString() != "MOVE") return true;
-				object weapon = arsenalWeapon.Invoke(__instance, new[] { __0 });
+				if (__0 != Weapon.SlotType.MOVE) return true;
+				Weapon weapon = __instance.getEquippedWeapon(__0);
 				// And don't block anything that isn't Roll, e.g. Jump from Hop_Scotch. 
-				if (weapon == null || Game.NameOf(weapon) != "Roll") return true;
+				if (weapon == null || weapon.getName() != "Roll") return true;
 
 				// Enemies use this method too, so only hold back the player.
-				object owner = Traverse.Create(__instance).Field("m_owner").GetValue();
-				if (!Traverse.Create(owner).Method("isPlayerControlled").GetValue<bool>()) return true;
+				var owner = Traverse.Create(__instance).Field("m_owner").GetValue<Unit>();
+				if (!owner.isPlayerControlled()) return true;
 				
 				// Don't block the player from rolling if they've been sent Roll. 
 				if (!RollWithheld()) return true;
@@ -84,7 +87,7 @@ namespace BastionAP
 		// Method (called by the EverySecond loop) that takes away any weapon or skill the player holds without having received it, such as one lent by a Proving Ground. 
 		// Removing the unlock flag alone is not enough: a weapon still equipped is saved, and the game unlocks it again when the next map loads it.
 		// The handling of then restoring a previous loadout, after removing the borrowed weapon, is instead covered by the Loadout class. 
-		public static void TakeBackUnreceived(object unit, long[] received)
+		public static void TakeBackUnreceived(PlayerUnit unit, long[] received)
 		{
 			// Find everything we should have. 
 			var owned = new HashSet<string>(ApData.Known(received)
@@ -97,16 +100,16 @@ namespace BastionAP
 				// If we have it, all good. 
 				if (owned.Contains(name)) continue;
 				// If not, but the game also thinks we don't have it, all good. 
-				if (!Game.HasFlag("WEAPONS_UNLOCKED", name)) continue;
+				if (!ProgressManager.hasFlag(FlagSet.WEAPONS_UNLOCKED, name)) continue;
 
 				// Otherwise (i.e. we don't have it but the game thinks we do), we need to remove it.
 				// First de-equip the weapon.
-				object held = Game.HeldWeapon(unit, name);
-				if (held != null) Game.DropWeapon(unit, held);
+				Weapon held = unit.getWeapon(name);
+				if (held != null) unit.dropWeapon(held);
 				// Dropping it moves it from the loadout to the store, so then empty the store.
-				Game.RetrieveWeapon(name);
+				PlayerTechManager.retrieveWeapon(name);
 				// Finally clear the game's unlock flag.
-				Game.RemoveFlag("WEAPONS_UNLOCKED", name);
+				ProgressManager.removeFlag(FlagSet.WEAPONS_UNLOCKED, name);
 				Log.Write("Took back a weapon that was not received: " + name);
 			}
 		}

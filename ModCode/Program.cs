@@ -38,11 +38,12 @@ namespace BastionAP
 				Log.Clear();
 	
 				// Find the vanilla game.
-				Assembly game = Assembly.LoadFrom(Path.Combine(folder, "Bastion.exe"));
+				// Loaded by name, so that it is the same copy of the game our own code is compiled against.
+				Assembly game = Assembly.Load("Bastion");
 				MethodInfo entry = game.EntryPoint;
 
 				// The Mod holds all the stuff that patches or supplements the vanilla game code. It doesn't directly interact with the AP server.
-				Mod.Apply(game);
+				Mod.Apply();
 				// The network code runs on a separate thread for performance/non-blocking reasons. Thread safety is needed in Log calls given they share the same log file.
 				ApClient.Start();
 

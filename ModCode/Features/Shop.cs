@@ -1,8 +1,10 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Reflection;
+using GSGE;
+using GSGE.Code.GUI;
 using HarmonyLib;
+using static GSGE.ProgressManager;
 
 namespace BastionAP
 {
@@ -11,18 +13,17 @@ namespace BastionAP
 	{
 		private const string UpgradedRegion = "The True Lost-and-Found";
 
-		private static Type statType;
+		// The parts of the shop screen that the game keeps private.
 		private static FieldInfo pane, nameText, description, typeText, watermark;
 
 		public static void Apply()
 		{
-			Type screen = Game.Find("GSGE.Code.GUI.ItemPurchaseScreen");
+			Type screen = typeof(ItemPurchaseScreen);
 			pane = Game.Field(screen, "m_weaponPane");
 			nameText = Game.Field(screen, "m_nameText");
 			description = Game.Field(screen, "m_description");
 			typeText = Game.Field(screen, "m_typeText");
 			watermark = Game.Field(screen, "m_watermarkIcon");
-			statType = Game.Find("GSGE.UpgradeData");
 			
 			// When the shop is opened, run our own code before and after. 
 			Game.Patch(Game.Constructor(screen), typeof(Shop), prefix: nameof(BeforeShop), postfix: nameof(AfterShop), finalizer: nameof(RestoreFlags));
@@ -40,11 +41,11 @@ namespace BastionAP
 			try
 			{
 				// Wipe vanilla shop stock. 
-				foreach (string set in new[] { "STORE_WEAPONS", "STORE_SEEDS", "STORE_UPGRADES" })
-					Game.ClearCounters(set);
+				foreach (CounterSet set in new[] { CounterSet.STORE_WEAPONS, CounterSet.STORE_SEEDS, CounterSet.STORE_UPGRADES })
+					ProgressManager.clearCounterSet(set);
 
 				// Check if the Lost-and-Found has been upgraded.
-				bool upgraded = Game.Counter("STRUCTURE_RANKS", "ItemPurchaseStructure") >= 2;
+				bool upgraded = ProgressManager.getCounterValue(CounterSet.STRUCTURE_RANKS, "ItemPurchaseStructure") >= 2;
 
 				// Check what items we've received (used for calculating the logic rules).
 				long[] received = ApClient.ReceivedItems();
@@ -65,17 +66,17 @@ namespace BastionAP
 						continue;
 					}
 
-					string stock = StoreSet(slot.CodeName);
+					CounterSet? stock = StoreSet(slot.CodeName);
 					if (stock == null)
 					{
 						Log.Write("Shop: no item in apdata.json has the code name " + slot.CodeName);
 						continue;
 					}
-					Game.SetCounter(stock, slot.CodeName, 1);
+					ProgressManager.setCounter(stock.Value, slot.CodeName, 1);
 
 					// The shop leaves out things already owned, so hide that while it is built, to show the slots associated with items you might have received elsewhere.
-					Hide("WEAPONS_UNLOCKED", slot.CodeName, __state);
-					Hide("UPGRADES_UNLOCKED", slot.CodeName, __state);
+					Hide(FlagSet.WEAPONS_UNLOCKED, slot.CodeName, __state);
+					Hide(FlagSet.UPGRADES_UNLOCKED, slot.CodeName, __state);
 				}
 
 				Log.Write("Shop opened with " + locked + " entries still locked.");
@@ -87,20 +88,21 @@ namespace BastionAP
 		}
 
 		// Renames each entry from the thing it replaces to its location name.
-		private static void AfterShop(object __instance)
+		private static void AfterShop(ItemPurchaseScreen __instance)
 		{
 			try
 			{
-				object list = pane.GetValue(__instance);
-				var entries = (IEnumerable)AccessTools.Method(list.GetType(), "getItems").Invoke(list, null);
-				foreach (object entry in entries)
+				var list = (GUIComponentVerticalScrollPane)pane.GetValue(__instance);
+				foreach (GUIComponent entry in list.getItems())
 				{
 					ApData.ShopSlot slot = SlotOf(entry);
 					if (slot == null) continue;
 
 					string name = slot.Name.Substring(slot.Name.IndexOf(':') + 1).Trim();
 					if (slot.Region == UpgradedRegion) name = "True " + name;
-					SetText(AccessTools.Property(entry.GetType(), "NameText").GetValue(entry, null), name);
+					// The game keeps its shop entry class private, so reach its label by name.
+					var label = (GUIComponentText)AccessTools.Property(entry.GetType(), "NameText").GetValue(entry, null);
+					label.setText(name);
 				}
 			}
 			catch (Exception ex)
@@ -118,26 +120,24 @@ namespace BastionAP
 		}
 
 		// The game rewrites the side panel every frame, so write over it each time.
-		private static void AfterSelected(object __instance)
+		private static void AfterSelected(ItemPurchaseScreen __instance)
 		{
 			try
 			{
-				object list = pane.GetValue(__instance);
-				object entry = AccessTools.Method(list.GetType(), "getSelected").Invoke(list, null);
+				var list = (GUIComponentVerticalScrollPane)pane.GetValue(__instance);
+				GUIComponent entry = list.getSelected();
 				if (entry == null) return;
 				ApData.ShopSlot slot = SlotOf(entry);
 				if (slot == null) return;
 
-				SetText(nameText.GetValue(__instance), "Archipelago");
-				SetText(typeText.GetValue(__instance), "-Location-");
+				((GUIComponentText)nameText.GetValue(__instance)).setText("Archipelago");
+				((GUIComponentText)typeText.GetValue(__instance)).setText("-Location-");
 
-				object box = description.GetValue(__instance);
-				AccessTools.Method(box.GetType(), "setStatSource", new[] { statType })
-					.Invoke(box, new object[] { null });
-				SetText(box, slot.Name);
+				var box = (GUIComponentTextBox)description.GetValue(__instance);
+				box.setStatSource((UpgradeData)null);
+				box.setText(slot.Name);
 
-				object icon = watermark.GetValue(__instance);
-				AccessTools.Method(icon.GetType(), "hide", Type.EmptyTypes).Invoke(icon, null);
+				((GUIComponentImage)watermark.GetValue(__instance)).hide();
 			}
 			catch (Exception ex)
 			{
@@ -159,7 +159,7 @@ namespace BastionAP
 			return false;
 		}
 
-		private static ApData.ShopSlot SlotOf(object entry)
+		private static ApData.ShopSlot SlotOf(GUIComponent entry)
 		{
 			PropertyInfo property = AccessTools.Property(entry.GetType(), "Name");
 			if (property == null) return null;
@@ -169,27 +169,20 @@ namespace BastionAP
 			return slot;
 		}
 
-		// Which of the shop's three lists a thing belongs on.
-		private static string StoreSet(string codeName)
+		// Which of the shop's three lists a thing belongs on, or null if it isn't one the shop can stock.
+		private static CounterSet? StoreSet(string codeName)
 		{
-			if (ApData.AnyItem(codeName, item => item.Kind == ItemKind.SecretSkill)) return "STORE_WEAPONS";
-			if (ApData.AnyItem(codeName, item => item.Kind == ItemKind.UpgradeComponent)) return "STORE_SEEDS";
-			if (ApData.AnyItem(codeName, item => item.IsSpiritOrIdol)) return "STORE_UPGRADES";
+			if (ApData.AnyItem(codeName, item => item.Kind == ItemKind.SecretSkill)) return CounterSet.STORE_WEAPONS;
+			if (ApData.AnyItem(codeName, item => item.Kind == ItemKind.UpgradeComponent)) return CounterSet.STORE_SEEDS;
+			if (ApData.AnyItem(codeName, item => item.IsSpiritOrIdol)) return CounterSet.STORE_UPGRADES;
 			return null;
 		}
 
 		// Edits the game's flag list directly, so that no scripts react to the fact that flags are temporarily going away.
-		private static void Hide(string set, string name, List<KeyValuePair<HashSet<string>, string>> hidden)
+		private static void Hide(FlagSet set, string name, List<KeyValuePair<HashSet<string>, string>> hidden)
 		{
 			HashSet<string> flags = Game.Flags(set);
 			if (flags != null && flags.Remove(name)) hidden.Add(new KeyValuePair<HashSet<string>, string>(flags, name));
 		}
-
-		private static void SetText(object component, string text)
-		{
-			AccessTools.Method(component.GetType(), "setText", new[] { typeof(string) })
-				.Invoke(component, new object[] { text });
-		}
-
 	}
 }

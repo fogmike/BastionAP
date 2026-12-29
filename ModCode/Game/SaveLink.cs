@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using GSGE;
+using static GSGE.ProgressManager;
 
 namespace BastionAP
 {
@@ -9,20 +11,20 @@ namespace BastionAP
 	{
 		private const string RunPrefix = "AP_Run_", LocationPrefix = "AP_Location_";
 
-		private const string FlagSet = "GLOBAL_SCRIPTS";
+		private const FlagSet Set = FlagSet.GLOBAL_SCRIPTS;
 
 		public static void Apply()
 		{
 			ApClient.ReadSaveRun = () => Flags(RunPrefix).FirstOrDefault();
-			ApClient.WriteSaveRun = run => Game.SetFlag(FlagSet, RunPrefix + run);
+			ApClient.WriteSaveRun = run => ProgressManager.setFlag(Set, RunPrefix + run);
 			ApClient.ReadSaveLocations = () => Flags(LocationPrefix).Select(long.Parse).ToArray();
-			ApClient.WriteSaveLocation = id => Game.SetFlag(FlagSet, LocationPrefix + id);
+			ApClient.WriteSaveLocation = id => ProgressManager.setFlag(Set, LocationPrefix + id);
 		}
 
 		// The rest of each flag starting with the prefix.
 		private static IEnumerable<string> Flags(string prefix)
 		{
-			HashSet<string> flags = Game.Flags(FlagSet);
+			HashSet<string> flags = Game.Flags(Set);
 			if (flags == null) return new string[0];
 
 			return flags

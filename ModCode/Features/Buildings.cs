@@ -1,3 +1,5 @@
+using GSGE.Code.Players;
+
 namespace BastionAP
 {
 	// Ensure that Building plans come only from Archipelago. 
@@ -11,7 +13,7 @@ namespace BastionAP
 		public static void Apply()
 		{
 			// Hook into the game's code for picking up building plans, and run some of our own code first.
-			Game.Patch(Game.PickUpSchematicMethod, typeof(Buildings), prefix: nameof(BeforePickUp));
+			Game.Patch(Game.Method(typeof(PlayerTechManager), nameof(PlayerTechManager.pickupSchematic)), typeof(Buildings), prefix: nameof(BeforePickUp));
 		}
 
 		// Helper function to actually award a Building, that can be called when we receive the relevant AP item.
@@ -20,7 +22,7 @@ namespace BastionAP
 			giving = true;
 			try
 			{
-				Game.PickUpSchematic(codeName);
+				PlayerTechManager.pickupSchematic(codeName);
 			}
 			finally
 			{

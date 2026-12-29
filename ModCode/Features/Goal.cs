@@ -1,5 +1,9 @@
 using System;
 using System.Reflection;
+using GSGE;
+using GSGE.Code.GUI;
+using GSGE.Code.Players;
+using GSGE.Code.Things;
 using HarmonyLib;
 
 namespace BastionAP
@@ -20,16 +24,16 @@ namespace BastionAP
 		public static void Apply()
 		{
 			// After running the game's code about whether or not certain conversations are available, run our own extra bit of code to enforce certain endgame conversations regardless of if the game would have had them available. 
-			Game.Patch(Game.Method(Game.Find("GSGE.Code.Things.Interact"), "isAvailable"), typeof(Goal),
+			Game.Patch(Game.Method(typeof(Interact), "isAvailable"), typeof(Goal),
 				postfix: nameof(AfterIsAvailable));
 
 			// The game calls this from the conversation that ends the story.
-			Game.Patch(Game.Method(Game.Find("GSGE.Code.Players.ProgressHelper"), "unlockNewGamePlus"),
+			Game.Patch(Game.Method(typeof(ProgressHelper), nameof(ProgressHelper.unlockNewGamePlus)),
 				typeof(Goal), postfix: nameof(AfterEnding));
 
 			// A second catch, in case the first is missed: the end credits running.
 			// Only the credits screen's own Update, not one it inherits. Otherwise it would apply to the main-menu-accessible credits screen too, allowing for a very easy goal!
-			MethodInfo credits = AccessTools.DeclaredMethod(Game.Find("GSGE.Code.GUI.EndCreditsScreen"), "Update");
+			MethodInfo credits = AccessTools.DeclaredMethod(typeof(EndCreditsScreen), nameof(EndCreditsScreen.Update));
 			if (credits == null) throw new MissingMethodException("EndCreditsScreen", "Update");
 			Game.Patch(credits, typeof(Goal), postfix: nameof(AfterCredits));
 		}
@@ -37,18 +41,13 @@ namespace BastionAP
 		// The game locks the two endings, and the topics about them, behind mementos that are Archipelago items here. 
 		// However we want to unlock the conversations regardless - reaching the final map is enough for us. 
 		// __0 is the conversation.
-		private static void AfterIsAvailable(object __instance, object __0, ref bool __result)
+		private static void AfterIsAvailable(Interact __instance, ConversationData __0, ref bool __result)
 		{
 			if (__result) return;
 			try
 			{
-				Traverse conversation = Traverse.Create(__0);
-				string name = conversation.Field("m_name").GetValue<string>()
-					?? conversation.Property("m_name").GetValue<string>();
-
-				object data = Traverse.Create(__instance).Property("Data").GetValue();
-				bool endingChoice = Traverse.Create(data).Property("UseChoiceScreen").GetValue<bool>();
-				if (!endingChoice && Array.IndexOf(EndingTopics, name) < 0) return;
+				bool endingChoice = __instance.Data.UseChoiceScreen;
+				if (!endingChoice && Array.IndexOf(EndingTopics, __0.m_name) < 0) return;
 
 				__result = true;
 			}

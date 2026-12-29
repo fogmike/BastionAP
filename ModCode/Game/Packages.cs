@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
-using System.Reflection;
+using GSGE;
+using Microsoft.Xna.Framework;
 
 namespace BastionAP
 {
@@ -8,9 +9,6 @@ namespace BastionAP
 	// Vanilla does this anyway, but expects a certain ordering (e.g. when a given weapon might be available) that we can sequence-break when receiving Items from AP. 
 	internal static class Packages
 	{
-		private static PropertyInfo assetManager;
-		private static object weaponContent;
-		private static MethodInfo startLoading, isLoading, updateAssets;
 		private static string loading;
 		private static readonly HashSet<string> Loaded = new HashSet<string>();
 	
@@ -18,12 +16,6 @@ namespace BastionAP
 		public static bool Busy
 		{
 			get { return loading != null; }
-		}
-
-		public static void Apply()
-		{
-			assetManager = Game.Property(Game.Find("GSGE.AssetManager"), "Instance");
-			weaponContent = Enum.Parse(Game.Find("GSGE.CMID"), "WEAPON_LOADOUT");
 		}
 
 		// A map change can unload packages, so they are requested again if needed.
@@ -39,31 +31,19 @@ namespace BastionAP
 			if (Loaded.Contains(name)) return true;
 			if (Busy) return false;
 
-			object assets = assetManager.GetValue(null, null);
-			if (startLoading == null)
-			{
-				// The object doing the loading only exists once the game is running.
-				Type type = assets.GetType();
-				startLoading = Game.Method(type, "startLoadingPackage",
-					new[] { typeof(string), weaponContent.GetType(), typeof(bool) });
-				isLoading = Game.Method(type, "isLoadingAnyPackage");
-				updateAssets = Game.Method(type, "update");
-			}
-
-			startLoading.Invoke(assets, new[] { name, weaponContent, true });
+			AssetManager.Instance.startLoadingPackage(name, CMID.WEAPON_LOADOUT, true);
 			loading = name;
 			Log.Write("Loading package " + name);
 			return false;
 		}
 
 		// Call every frame while Busy. Returns true once the package has finished.
-		public static bool Continue(object gameTime)
+		public static bool Continue(GameTime gameTime)
 		{
 			try
 			{
-				object assets = assetManager.GetValue(null, null);
-				updateAssets.Invoke(assets, new[] { gameTime, null });
-				if ((bool)isLoading.Invoke(assets, null)) return false;
+				AssetManager.Instance.update(gameTime, null);
+				if (AssetManager.Instance.isLoadingAnyPackage()) return false;
 				Log.Write("Loaded package " + loading);
 			}
 			catch (Exception ex)

@@ -1,8 +1,10 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Reflection;
+using GSGE;
+using GSGE.Code.Things;
 using HarmonyLib;
+using Supergiant.MonoGame.Audio;
 
 namespace BastionAP
 {
@@ -22,40 +24,30 @@ namespace BastionAP
 		// The narration line belongs to the opening level, whose sounds the Bastion does not normally load.
 		private const string NarrationBank = "Content\\Audio\\ProtoIntro01WaveBank.xwb";
 
-		private static Type conversationType, textType;
+		// The parts of the game's data and sound systems that it keeps private.
 		private static FieldInfo conversations, texts, audioManager, audioEngine;
-		private static PropertyInfo interactData;
-		private static ConstructorInfo waveBank;
-		private static object loadedFor;
+		private static AudioEngine loadedFor;
 
 		public static void Apply()
 		{
-			Type interact = Game.Find("GSGE.Code.Things.Interact");
-			Type data = Game.Find("GSGE.GameDataManager");
-			Type audio = Game.Find("GSGE.AudioManager");
-			conversationType = Game.Find("GSGE.ConversationData");
-			textType = Game.Find("GSGE.TextData");
-
-			conversations = Game.Field(data, "m_conversationData");
-			texts = Game.Field(data, "m_textData");
-			interactData = Game.Property(interact, "Data");
-			audioManager = Game.Field(audio, "audioManager");
-			audioEngine = Game.Field(audio, "audioEngine");
+			conversations = Game.Field(typeof(GameDataManager), "m_conversationData");
+			texts = Game.Field(typeof(GameDataManager), "m_textData");
+			audioManager = Game.Field(typeof(AudioManager), "audioManager");
+			audioEngine = Game.Field(typeof(AudioManager), "audioEngine");
 
 			// Patch methods the game calls when loading conversation topics, to run some extra code of our own beforehand to inject the bonus topic.
-			Game.Patch(Game.Method(interact, "checkNextConversation"), typeof(StartingItems),
+			Game.Patch(Game.Method(typeof(Interact), nameof(Interact.checkNextConversation)), typeof(StartingItems),
 				prefix: nameof(BeforeTopics));
-			Game.Patch(Game.Method(interact, "getAvailableConversations"), typeof(StartingItems),
+			Game.Patch(Game.Method(typeof(Interact), nameof(Interact.getAvailableConversations)), typeof(StartingItems),
 				prefix: nameof(BeforeTopics));
 		}
 
 		// Runs before the game looks at a speaker's topics.
-		private static void BeforeTopics(object __instance)
+		private static void BeforeTopics(Interact __instance)
 		{
 			try
 			{
-				object data = interactData.GetValue(__instance, null);
-				var topics = (List<string>)AccessTools.Property(data.GetType(), "Conversations").GetValue(data, null);
+				List<string> topics = __instance.Data.Conversations;
 				if (!topics.Contains(RucksTopic)) return;
 
 				Register();
@@ -72,23 +64,22 @@ namespace BastionAP
 		// The game reloads its data from time to time, so check on every call of BeforeTopics, to ensure we don't lose data we injected earlier.
 		private static void Register()
 		{
-			var names = (IDictionary)texts.GetValue(null);
-			if (!names.Contains(Topic))
+			var names = (Dictionary<string, TextData>)texts.GetValue(null);
+			if (!names.ContainsKey(Topic))
 			{
-				object text = Activator.CreateInstance(textType);
-				Set(text, "m_name", Topic);
+				var text = new TextData();
+				text.m_name = Topic;
 				Set(text, "DisplayName", Title);
 				Set(text, "Description", Description);
 				names[Topic] = text;
 			}
 
-			var all = (IList)conversations.GetValue(null);
-			FieldInfo name = AccessTools.Field(conversationType, "m_name");
-			foreach (object existing in all)
-				if ((string)name.GetValue(existing) == Topic) return;
+			var all = (List<ConversationData>)conversations.GetValue(null);
+			foreach (ConversationData existing in all)
+				if (existing.m_name == Topic) return;
 
-			object topic = Activator.CreateInstance(conversationType);
-			Set(topic, "m_name", Topic);
+			var topic = new ConversationData();
+			topic.m_name = Topic;
 			Set(topic, "Animation", "");
 			Set(topic, "Sound", "");
 			Set(topic, "Narration", Narration);
@@ -97,11 +88,10 @@ namespace BastionAP
 			Log.Write("Added the starting items topic for Rucks.");
 		}
 
-		private static void Set(object target, string member, object value)
+		// Sets a property that the game only lets its own classes change.
+		private static void Set(object target, string property, string value)
 		{
-			PropertyInfo property = AccessTools.Property(target.GetType(), member);
-			if (property != null) property.SetValue(target, value, null);
-			else AccessTools.Field(target.GetType(), member).SetValue(target, value);
+			AccessTools.Property(target.GetType(), property).SetValue(target, value, null);
 		}
 
 		// Loads the opening level's sounds alongside the Bastion's, once, to allow the game to access the narration line.
@@ -111,16 +101,12 @@ namespace BastionAP
 			{
 				object manager = audioManager.GetValue(null);
 				if (manager == null) return;
-				object engine = audioEngine.GetValue(manager);
+				var engine = (AudioEngine)audioEngine.GetValue(manager);
 				if (engine == null || ReferenceEquals(engine, loadedFor)) return;
 				loadedFor = engine;
 
-				if (waveBank == null)
-					waveBank = AccessTools.Constructor(
-						AccessTools.TypeByName("Supergiant.MonoGame.Audio.WaveBank"),
-						new[] { engine.GetType(), typeof(string) });
 				// The bank adds itself to the engine and loads in the background.
-				waveBank.Invoke(new[] { engine, (object)NarrationBank });
+				new WaveBank(engine, NarrationBank);
 				Log.Write("Loaded the narration for the starting items.");
 			}
 			catch (Exception ex)

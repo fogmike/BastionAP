@@ -4,3 +4,7 @@
 /ModCode/Releases/
 *.apworld
 __pycache__/
+
+# The game's own files must never be committed, wherever a copy ends up.
+Bastion.exe
+FNA.dll

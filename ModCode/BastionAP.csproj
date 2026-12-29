@@ -3,12 +3,32 @@
     <OutputType>Exe</OutputType>
     <TargetFramework>net48</TargetFramework>
     <PlatformTarget>x86</PlatformTarget>
+    <!-- Where to find the game's own files to compile against. To use your install instead: dotnet build -c Release -p:BastionDir="C:\...\Bastion" -->
+    <BastionDir Condition="'$(BastionDir)' == ''">..\BastionData</BastionDir>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Lib.Harmony" Version="2.*" />
     <PackageReference Include="Archipelago.MultiClient.Net" Version="6.7.0" />
 	<None Include="..\APWorld\bastion\apdata.json" Link="apdata.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
+
+  <!-- The game's own code. "Private" false means compile against it, but never copy it into our output. -->
+  <ItemGroup>
+    <Reference Include="Bastion">
+      <HintPath>$(BastionDir)\Bastion.exe</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="FNA">
+      <HintPath>$(BastionDir)\FNA.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!-- Stop early with a clear message if the game's files aren't there. -->
+  <Target Name="CheckForBastion" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(BastionDir)\Bastion.exe') Or !Exists('$(BastionDir)\FNA.dll')"
+           Text="Copy Bastion.exe and FNA.dll from your game folder into $(BastionDir), or set BastionDir to the game folder." />
+  </Target>
 
   <!-- After each build, lays out the files as a player needs them, in Releases\Game. -->
   <Target Name="LayOutRelease" AfterTargets="Build">
