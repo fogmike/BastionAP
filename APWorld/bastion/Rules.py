@@ -1,8 +1,9 @@
 from __future__ import annotations
 
-import json
 
 from rule_builder.rules import And,Has,HasGroup,HasGroupUnique,CanReachRegion
+
+from .Data import APDATA
 
 from typing import TYPE_CHECKING
 if TYPE_CHECKING:    
@@ -14,10 +15,7 @@ def set_all_rules(world: BastionWorld) -> None:
     set_completion_condition(world)
     
 def set_all_entrance_rules(world: BastionWorld) -> None:
-    with open("worlds/bastion/apdata.json", "r") as file:
-        apdata = json.load(file)
-    
-    for entrance in apdata["entrances"]:
+    for entrance in APDATA["entrances"]:
         entrance_object = world.get_entrance(entrance["name"])
         rules = []
         for rule in entrance["rules"]:
@@ -25,10 +23,7 @@ def set_all_entrance_rules(world: BastionWorld) -> None:
         world.set_rule(entrance_object, And(*rules))
     
 def set_all_location_rules(world: BastionWorld) -> None:
-    with open("worlds/bastion/apdata.json", "r") as file:
-        apdata = json.load(file)
-    
-    for entry in apdata["rules"]:
+    for entry in APDATA["rules"]:
         rules = []
         for rule in entry["rules"]:
             rules.append(world.rule_from_dict(rule))

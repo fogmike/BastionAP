@@ -1,8 +1,9 @@
 from __future__ import annotations
 
-import json
 
 from BaseClasses import Location
+
+from .Data import APDATA
 
 from typing import TYPE_CHECKING
 if TYPE_CHECKING:    
@@ -19,10 +20,7 @@ LOCATION_GROUPS = {
 
 }
 
-with open("worlds/bastion/apdata.json", "r") as file:
-    apdata = json.load(file)
-
-for location in apdata["locations"]:
+for location in APDATA["locations"]:
     LOCATION_NAME_TO_ID[location["name"]] = location["id"]
     for group in location["groups"]:
         if group in LOCATION_GROUPS:
@@ -35,9 +33,6 @@ def get_location_names_with_ids(location_names: list[str]) -> dict[str, int | No
 
 def create_all_locations(world: BastionWorld) -> None:
     
-    with open("worlds/bastion/apdata.json", "r") as file:
-        apdata = json.load(file)
-    
-    for location in apdata["locations"]:
+    for location in APDATA["locations"]:
         region = world.get_region(location["region"])
         region.add_locations(get_location_names_with_ids([location["name"]]), BastionLocation)

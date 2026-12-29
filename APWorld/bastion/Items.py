@@ -1,8 +1,9 @@
 from __future__ import annotations
 
-import json
 
 from BaseClasses import Item, ItemClassification
+
+from .Data import APDATA
 
 from typing import TYPE_CHECKING
 if TYPE_CHECKING:    
@@ -23,10 +24,7 @@ DEFAULT_ITEM_CLASSIFICATIONS = {
 
 }
 
-with open("worlds/bastion/apdata.json", "r") as file:
-    apdata = json.load(file)
-
-for item in apdata["items"]:
+for item in APDATA["items"]:
     ITEM_NAME_TO_ID[item["name"]] = item["id"]
     if item["default_classification"] == "progression":
         classification = ItemClassification.progression
@@ -54,10 +52,7 @@ def create_all_items(world: BastionWorld) -> None:
     
     itempool: list[Item] = []
     
-    with open("worlds/bastion/apdata.json", "r") as file:
-        apdata = json.load(file)
-    
-    for item in apdata["items"]:
+    for item in APDATA["items"]:
         if item["category"] in ["Weapon","Secret Skill","Memento","Spirit","Idol","Level","Building"]:
             itempool.append(world.create_item(item["name"]))
         elif item["category"] == "Upgrade Component":

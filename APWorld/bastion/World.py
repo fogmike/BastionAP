@@ -1,11 +1,10 @@
 import logging
 from typing import Any
-import json
-import hashlib, pkgutil
 
 from worlds.AutoWorld import World
 
 from . import Items, Locations, Regions, Rules
+from .Data import APDATA, APDATA_HASH
 from . import Options as Bastion_Options
 
 class BastionWorld(World):
@@ -18,9 +17,7 @@ class BastionWorld(World):
     location_name_to_id = Locations.LOCATION_NAME_TO_ID
     item_name_to_id = Items.ITEM_NAME_TO_ID
     
-    with open("worlds/bastion/apdata.json", "r") as file:
-        apdata = json.load(file)
-    origin_region_name = apdata["origin_region"]
+    origin_region_name = APDATA["origin_region"]
     
     logger = logging.getLogger("Bastion")
     
@@ -46,6 +43,5 @@ class BastionWorld(World):
     def fill_slot_data(self) -> dict[str, Any]:
         output = {}
         output["apworld_version"] = self.world_version.as_simple_string()
-        raw = pkgutil.get_data(__name__, "apdata.json")
-        output["apdata_hash"] = hashlib.sha256(raw.removeprefix(b"\xef\xbb\xbf").replace(b"\r", b"")).hexdigest()
+        output["apdata_hash"] = APDATA_HASH
         return output
