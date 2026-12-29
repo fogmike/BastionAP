@@ -10,7 +10,7 @@ namespace BastionAP
 		// Each button is told apart by the game's own method that it calls when pressed, which works in every language.
 		private const string Continue = "pressContinue", NewGame = "pressNewGame";
 
-		private const string ContinueTitle = "Continue Archipelago Run", NewGameTitle = "New Archipelago Run";
+		private const string ContinueTitle = "Continue AP Run", NewGameTitle = "New AP Run";
 
 		private static MethodInfo getDescription;
 
