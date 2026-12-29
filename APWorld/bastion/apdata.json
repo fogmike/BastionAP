@@ -1,0 +1,3745 @@
+{
+	"items": [
+		{
+			"id": 1,
+			"name": "Bullhead Shield",
+			"default_classification": "progression",
+			"code_name": "ShieldBash",
+			"category": "Shield",
+			"groups": []
+		},
+		{
+			"id": 2,
+			"name": "Cael Hammer",
+			"default_classification": "progression",
+			"code_name": "Hammer",
+			"category": "Weapon",
+			"groups": ["Weapons", "Melee Weapons"]
+		},
+		{
+			"id": 3,
+			"name": "Fang Repeater",
+			"default_classification": "progression",
+			"code_name": "Repeater",
+			"category": "Weapon",
+			"groups": ["Weapons", "Ranged Weapons"]
+		},
+		{
+			"id": 4,
+			"name": "Breaker's Bow",
+			"default_classification": "progression",
+			"code_name": "Longbow",
+			"category": "Weapon",
+			"groups": ["Weapons", "Ranged Weapons"]
+		},
+		{
+			"id": 5,
+			"name": "War Machete",
+			"default_classification": "progression",
+			"code_name": "Machete",
+			"category": "Weapon",
+			"groups": ["Weapons", "Melee Weapons"]
+		},
+		{
+			"id": 6,
+			"name": "Scrap Musket",
+			"default_classification": "progression",
+			"code_name": "Shotgun",
+			"category": "Weapon",
+			"groups": ["Weapons", "Ranged Weapons"]
+		},
+		{
+			"id": 7,
+			"name": "Dueling Pistols",
+			"default_classification": "progression",
+			"code_name": "Revolvers",
+			"category": "Weapon",
+			"groups": ["Weapons", "Ranged Weapons"]
+		},
+		{
+			"id": 8,
+			"name": "Brusher's Pike",
+			"default_classification": "progression",
+			"code_name": "Spear",
+			"category": "Weapon",
+			"groups": ["Weapons", "Melee Weapons", "Ranged Weapons"]
+		},
+		{
+			"id": 9,
+			"name": "Army Carbine",
+			"default_classification": "progression",
+			"code_name": "Rifle",
+			"category": "Weapon",
+			"groups": ["Weapons", "Ranged Weapons"]
+		},
+		{
+			"id": 10,
+			"name": "Flame Bellows",
+			"default_classification": "progression",
+			"code_name": "Flamethrower",
+			"category": "Weapon",
+			"groups": ["Weapons", "Melee Weapons"]
+		},
+		{
+			"id": 11,
+			"name": "Galleon Mortar",
+			"default_classification": "progression",
+			"code_name": "Mortar",
+			"category": "Weapon",
+			"groups": ["Weapons", "Ranged Weapons"]
+		},
+		{
+			"id": 12,
+			"name": "Calamity Cannon",
+			"default_classification": "progression",
+			"code_name": "Cannon",
+			"category": "Weapon",
+			"groups": ["Weapons", "Ranged Weapons"]
+		},
+		{
+			"id": 13,
+			"name": "Whirl Wind",
+			"default_classification": "useful",
+			"code_name": "Hammer_Whirlwind",
+			"category": "Secret Skill",
+			"groups": ["Secret Skills"]
+		},
+		{
+			"id": 14,
+			"name": "Stunning Wallop",
+			"default_classification": "useful",
+			"code_name": "Hammer_GroundPound",
+			"category": "Secret Skill",
+			"groups": ["Secret Skills"]
+		},
+		{
+			"id": 15,
+			"name": "Bolt Burst",
+			"default_classification": "useful",
+			"code_name": "Repeater_TwirlShot",
+			"category": "Secret Skill",
+			"groups": ["Secret Skills"]
+		},
+		{
+			"id": 16,
+			"name": "Snooze Dart",
+			"default_classification": "useful",
+			"code_name": "Repeater_TranqDart",
+			"category": "Secret Skill",
+			"groups": ["Secret Skills"]
+		},
+		{
+			"id": 17,
+			"name": "Dancing Shot",
+			"default_classification": "useful",
+			"code_name": "Longbow_BouncingShot",
+			"category": "Secret Skill",
+			"groups": ["Secret Skills"]
+		},
+		{
+			"id": 18,
+			"name": "Breaker Volley",
+			"default_classification": "useful",
+			"code_name": "Longbow_ArrowStorm",
+			"category": "Secret Skill",
+			"groups": ["Secret Skills"]
+		},
+		{
+			"id": 19,
+			"name": "Ghost Blade",
+			"default_classification": "useful",
+			"code_name": "Machete_GhostBlade",
+			"category": "Secret Skill",
+			"groups": ["Secret Skills"]
+		},
+		{
+			"id": 20,
+			"name": "Graver Slash",
+			"default_classification": "useful",
+			"code_name": "Machete_BladeStorm",
+			"category": "Secret Skill",
+			"groups": ["Secret Skills"]
+		},
+		{
+			"id": 21,
+			"name": "Scrap Salvo",
+			"default_classification": "useful",
+			"code_name": "Shotgun_FullAuto",
+			"category": "Secret Skill",
+			"groups": ["Secret Skills"]
+		},
+		{
+			"id": 22,
+			"name": "Final Warning",
+			"default_classification": "useful",
+			"code_name": "Shotgun_BulletRain",
+			"category": "Secret Skill",
+			"groups": ["Secret Skills"]
+		},
+		{
+			"id": 23,
+			"name": "Duel Decider",
+			"default_classification": "useful",
+			"code_name": "Revolvers_MagnumShot",
+			"category": "Secret Skill",
+			"groups": ["Secret Skills"]
+		},
+		{
+			"id": 24,
+			"name": "Slinger Storm",
+			"default_classification": "useful",
+			"code_name": "Revolvers_FullAuto",
+			"category": "Secret Skill",
+			"groups": ["Secret Skills"]
+		},
+		{
+			"id": 25,
+			"name": "Pike Vault",
+			"default_classification": "useful",
+			"code_name": "Spear_Jump",
+			"category": "Secret Skill",
+			"groups": ["Secret Skills"]
+		},
+		{
+			"id": 26,
+			"name": "Brusher Sweep",
+			"default_classification": "useful",
+			"code_name": "Spear_Spin",
+			"category": "Secret Skill",
+			"groups": ["Secret Skills"]
+		},
+		{
+			"id": 27,
+			"name": "Breaching Bullet",
+			"default_classification": "useful",
+			"code_name": "Rifle_StickyBomb",
+			"category": "Secret Skill",
+			"groups": ["Secret Skills"]
+		},
+		{
+			"id": 28,
+			"name": "Trigger Blitz",
+			"default_classification": "useful",
+			"code_name": "Rifle_LaserShot",
+			"category": "Secret Skill",
+			"groups": ["Secret Skills"]
+		},
+		{
+			"id": 29,
+			"name": "Burning Carousel",
+			"default_classification": "useful",
+			"code_name": "Flamethrower_Whirlwind",
+			"category": "Secret Skill",
+			"groups": ["Secret Skills"]
+		},
+		{
+			"id": 30,
+			"name": "Ring Of Fire",
+			"default_classification": "useful",
+			"code_name": "Flamethrower_Nova",
+			"category": "Secret Skill",
+			"groups": ["Secret Skills"]
+		},
+		{
+			"id": 31,
+			"name": "Turret Surprise",
+			"default_classification": "useful",
+			"code_name": "Mortar_SummonTurret",
+			"category": "Secret Skill",
+			"groups": ["Secret Skills"]
+		},
+		{
+			"id": 32,
+			"name": "Bomb Barrage",
+			"default_classification": "useful",
+			"code_name": "Mortar_MultiShot",
+			"category": "Secret Skill",
+			"groups": ["Secret Skills"]
+		},
+		{
+			"id": 33,
+			"name": "Mancer Missile",
+			"default_classification": "useful",
+			"code_name": "Cannon_Bomblettes",
+			"category": "Secret Skill",
+			"groups": ["Secret Skills"]
+		},
+		{
+			"id": 34,
+			"name": "Calamity Rockets",
+			"default_classification": "useful",
+			"code_name": "Cannon_RocketStorm",
+			"category": "Secret Skill",
+			"groups": ["Secret Skills"]
+		},
+		{
+			"id": 35,
+			"name": "Squirt Lure",
+			"default_classification": "useful",
+			"code_name": "Shield_SummonSquirt",
+			"category": "Secret Skill",
+			"groups": ["Secret Skills"]
+		},
+		{
+			"id": 36,
+			"name": "Trip Mine",
+			"default_classification": "useful",
+			"code_name": "Mine",
+			"category": "Secret Skill",
+			"groups": ["Secret Skills"]
+		},
+		{
+			"id": 37,
+			"name": "Hand Grenade",
+			"default_classification": "useful",
+			"code_name": "Grenade",
+			"category": "Secret Skill",
+			"groups": ["Secret Skills"]
+		},
+		{
+			"id": 38,
+			"name": "Gel Cannister",
+			"default_classification": "useful",
+			"code_name": "SummonPortalTurret",
+			"category": "Secret Skill",
+			"groups": ["Secret Skills"]
+		},
+		{
+			"id": 39,
+			"name": "Sneaky Decoy",
+			"default_classification": "useful",
+			"code_name": "PlayerDopplewalk",
+			"category": "Secret Skill",
+			"groups": ["Secret Skills"]
+		},
+		{
+			"id": 40,
+			"name": "Mirror Shield",
+			"default_classification": "useful",
+			"code_name": "PlayerFullDeflection",
+			"category": "Secret Skill",
+			"groups": ["Secret Skills"]
+		},
+		{
+			"id": 41,
+			"name": "Trapper Snare",
+			"default_classification": "useful",
+			"code_name": "PlayerAreaRoot",
+			"category": "Secret Skill",
+			"groups": ["Secret Skills"]
+		},
+		{
+			"id": 42,
+			"name": "City Crest",
+			"default_classification": "filler",
+			"code_name": "Souvenir_BastionExists",
+			"category": "Memento",
+			"groups": ["Mementos"]
+		},
+		{
+			"id": 43,
+			"name": "Anklegator Egg",
+			"default_classification": "filler",
+			"code_name": "Hunt01_Item",
+			"category": "Memento",
+			"groups": ["Mementos"]
+		},
+		{
+			"id": 44,
+			"name": "Crystal Barrette",
+			"default_classification": "filler",
+			"code_name": "City_Plant01",
+			"category": "Memento",
+			"groups": ["Mementos"]
+		},
+		{
+			"id": 45,
+			"name": "Ragged Hood",
+			"default_classification": "filler",
+			"code_name": "City_Plant02",
+			"category": "Memento",
+			"groups": ["Mementos"]
+		},
+		{
+			"id": 46,
+			"name": "Ancient Spices",
+			"default_classification": "filler",
+			"code_name": "City_Plant04",
+			"category": "Memento",
+			"groups": ["Mementos"]
+		},
+		{
+			"id": 47,
+			"name": "Bronze Spyglass",
+			"default_classification": "filler",
+			"code_name": "City_Plant03",
+			"category": "Memento",
+			"groups": ["Mementos"]
+		},
+		{
+			"id": 48,
+			"name": "Ura Sigil",
+			"default_classification": "filler",
+			"code_name": "Survivor01_Item",
+			"category": "Memento",
+			"groups": ["Mementos"]
+		},
+		{
+			"id": 49,
+			"name": "Plush Pyth",
+			"default_classification": "filler",
+			"code_name": "Shrine01_Item",
+			"category": "Memento",
+			"groups": ["Mementos"]
+		},
+		{
+			"id": 50,
+			"name": "Marshal's Badge",
+			"default_classification": "filler",
+			"code_name": "Siege01_Item",
+			"category": "Memento",
+			"groups": ["Mementos"]
+		},
+		{
+			"id": 51,
+			"name": "Zulf's Pipe",
+			"default_classification": "progression",
+			"code_name": "Onslaught01_Item",
+			"category": "Memento",
+			"groups": ["Mementos", "Dream Levels"]
+		},
+		{
+			"id": 52,
+			"name": "Hidebound Journal",
+			"default_classification": "filler",
+			"code_name": "Survivor02_Item",
+			"category": "Memento",
+			"groups": ["Mementos"]
+		},
+		{
+			"id": 53,
+			"name": "Fractured Monument",
+			"default_classification": "filler",
+			"code_name": "Crossroads02_Item",
+			"category": "Memento",
+			"groups": ["Mementos"]
+		},
+		{
+			"id": 54,
+			"name": "Zulf's Note",
+			"default_classification": "filler",
+			"code_name": "Platforms01_Item",
+			"category": "Memento",
+			"groups": ["Mementos"]
+		},
+		{
+			"id": 55,
+			"name": "Zia's Stockpot",
+			"default_classification": "progression",
+			"code_name": "Onslaught02_Item",
+			"category": "Memento",
+			"groups": ["Mementos", "Dream Levels"]
+		},
+		{
+			"id": 56,
+			"name": "Pecker Nest",
+			"default_classification": "filler",
+			"code_name": "Fortress01_Item",
+			"category": "Memento",
+			"groups": ["Mementos"]
+		},
+		{
+			"id": 57,
+			"name": "Fine Gramophone",
+			"default_classification": "filler",
+			"code_name": "MusicBox_Item",
+			"category": "Memento",
+			"groups": ["Mementos"]
+		},
+		{
+			"id": 58,
+			"name": "Harp Guitar",
+			"default_classification": "filler",
+			"code_name": "Attack01_Item",
+			"category": "Memento",
+			"groups": ["Mementos"]
+		},
+		{
+			"id": 59,
+			"name": "Child's Drawing",
+			"default_classification": "filler",
+			"code_name": "Rescue01_Item",
+			"category": "Memento",
+			"groups": ["Mementos"]
+		},
+		{
+			"id": 60,
+			"name": "The Kid's Bedroll",
+			"default_classification": "progression",
+			"code_name": "Onslaught03_Item",
+			"category": "Memento",
+			"groups": ["Mementos", "Dream Levels"]
+		},
+		{
+			"id": 61,
+			"name": "History Books",
+			"default_classification": "progression",
+			"code_name": "Warpstone_Onslaught04",
+			"category": "Memento",
+			"groups": ["Mementos", "Dream Levels"]
+		},
+		{
+			"id": 62,
+			"name": "Something Heavy",
+			"default_classification": "useful",
+			"code_name": "Hammer_Plant",
+			"category": "Upgrade Component",
+			"groups": ["Upgrade Components"]
+		},
+		{
+			"id": 63,
+			"name": "Something Nasty",
+			"default_classification": "useful",
+			"code_name": "Repeater_Plant",
+			"category": "Upgrade Component",
+			"groups": ["Upgrade Components"]
+		},
+		{
+			"id": 64,
+			"name": "Something Stringy",
+			"default_classification": "useful",
+			"code_name": "Longbow_Plant",
+			"category": "Upgrade Component",
+			"groups": ["Upgrade Components"]
+		},
+		{
+			"id": 65,
+			"name": "Something Sharp",
+			"default_classification": "useful",
+			"code_name": "Machete_Plant",
+			"category": "Upgrade Component",
+			"groups": ["Upgrade Components"]
+		},
+		{
+			"id": 66,
+			"name": "Something Coarse",
+			"default_classification": "useful",
+			"code_name": "Shotgun_Plant",
+			"category": "Upgrade Component",
+			"groups": ["Upgrade Components"]
+		},
+		{
+			"id": 67,
+			"name": "Something Greasy",
+			"default_classification": "useful",
+			"code_name": "Revolvers_Plant",
+			"category": "Upgrade Component",
+			"groups": ["Upgrade Components"]
+		},
+		{
+			"id": 68,
+			"name": "Something Pointy",
+			"default_classification": "useful",
+			"code_name": "Spear_Plant",
+			"category": "Upgrade Component",
+			"groups": ["Upgrade Components"]
+		},
+		{
+			"id": 69,
+			"name": "Something Fancy",
+			"default_classification": "useful",
+			"code_name": "Rifle_Plant",
+			"category": "Upgrade Component",
+			"groups": ["Upgrade Components"]
+		},
+		{
+			"id": 70,
+			"name": "Something Foul",
+			"default_classification": "useful",
+			"code_name": "Flamethrower_Plant",
+			"category": "Upgrade Component",
+			"groups": ["Upgrade Components"]
+		},
+		{
+			"id": 71,
+			"name": "Something Burnt",
+			"default_classification": "useful",
+			"code_name": "Mortar_Plant",
+			"category": "Upgrade Component",
+			"groups": ["Upgrade Components"]
+		},
+		{
+			"id": 72,
+			"name": "Something Wrong",
+			"default_classification": "useful",
+			"code_name": "Cannon_Plant",
+			"category": "Upgrade Component",
+			"groups": ["Upgrade Components"]
+		},
+		{
+			"id": 73,
+			"name": "Squirt Cider",
+			"default_classification": "useful",
+			"code_name": "PlusHealth",
+			"category": "Spirit",
+			"groups": ["Spirits"]
+		},
+		{
+			"id": 74,
+			"name": "Dreadrum",
+			"default_classification": "useful",
+			"code_name": "FullHealthCritBonus",
+			"category": "Spirit",
+			"groups": ["Spirits"]
+		},
+		{
+			"id": 75,
+			"name": "Fetching Fizz",
+			"default_classification": "useful",
+			"code_name": "MagnetismAndObstacleDamage",
+			"category": "Spirit",
+			"groups": ["Spirits"]
+		},
+		{
+			"id": 76,
+			"name": "Hop-Scotch",
+			"default_classification": "useful",
+			"code_name": "Jump",
+			"category": "Spirit",
+			"groups": ["Spirits"]
+		},
+		{
+			"id": 77,
+			"name": "Hearty Punch",
+			"default_classification": "useful",
+			"code_name": "ExtraLives",
+			"category": "Spirit",
+			"groups": ["Spirits"]
+		},
+		{
+			"id": 78,
+			"name": "Lunkhead Liqueur",
+			"default_classification": "useful",
+			"code_name": "PlusCounterDamage",
+			"category": "Spirit",
+			"groups": ["Spirits"]
+		},
+		{
+			"id": 79,
+			"name": "Bull Brandy",
+			"default_classification": "useful",
+			"code_name": "PlusArmor",
+			"category": "Spirit",
+			"groups": ["Spirits"]
+		},
+		{
+			"id": 80,
+			"name": "Bastion Bourbon",
+			"default_classification": "useful",
+			"code_name": "PotionCapacityAndPotency",
+			"category": "Spirit",
+			"groups": ["Spirits"]
+		},
+		{
+			"id": 81,
+			"name": "Doomshine",
+			"default_classification": "useful",
+			"code_name": "PlusAllCritMinusHealth",
+			"category": "Spirit",
+			"groups": ["Spirits"]
+		},
+		{
+			"id": 82,
+			"name": "Black Rye",
+			"default_classification": "useful",
+			"code_name": "SpecialWeaponAmmo",
+			"category": "Spirit",
+			"groups": ["Spirits"]
+		},
+		{
+			"id": 83,
+			"name": "Cham-Pain",
+			"default_classification": "useful",
+			"code_name": "PlusDamageConstantDegen",
+			"category": "Spirit",
+			"groups": ["Spirits"]
+		},
+		{
+			"id": 84,
+			"name": "Whale Ale",
+			"default_classification": "useful",
+			"code_name": "SpecialWeaponDamage",
+			"category": "Spirit",
+			"groups": ["Spirits"]
+		},
+		{
+			"id": 85,
+			"name": "Werewhiskey",
+			"default_classification": "useful",
+			"code_name": "LowHealthGuaranteesCrit",
+			"category": "Spirit",
+			"groups": ["Spirits"]
+		},
+		{
+			"id": 86,
+			"name": "Mender Mead",
+			"default_classification": "useful",
+			"code_name": "CounterHeal",
+			"category": "Spirit",
+			"groups": ["Spirits"]
+		},
+		{
+			"id": 87,
+			"name": "Leechade",
+			"default_classification": "useful",
+			"code_name": "LifeSteal",
+			"category": "Spirit",
+			"groups": ["Spirits"]
+		},
+		{
+			"id": 88,
+			"name": "Lifewine",
+			"default_classification": "useful",
+			"code_name": "FinalHitpointShield",
+			"category": "Spirit",
+			"groups": ["Spirits"]
+		},
+		{
+			"id": 89,
+			"name": "Graver Gimlet",
+			"default_classification": "useful",
+			"code_name": "OnKillBuff",
+			"category": "Spirit",
+			"groups": ["Spirits"]
+		},
+		{
+			"id": 90,
+			"name": "Stabsinthe",
+			"default_classification": "useful",
+			"code_name": "PlayerOnHitWeapon",
+			"category": "Spirit",
+			"groups": ["Spirits"]
+		},
+		{
+			"id": 91,
+			"name": "Cinderbrick Stout",
+			"default_classification": "useful",
+			"code_name": "StunImmunity",
+			"category": "Spirit",
+			"groups": ["Spirits"]
+		},
+		{
+			"id": 92,
+			"name": "Falling Malt",
+			"default_classification": "useful",
+			"code_name": "ImprovedTouchdown",
+			"category": "Spirit",
+			"groups": ["Spirits"]
+		},
+		{
+			"id": 93,
+			"name": "Hense",
+			"default_classification": "useful",
+			"code_name": "Enemy_Damage",
+			"category": "Idol",
+			"groups": ["Idols"]
+		},
+		{
+			"id": 94,
+			"name": "Acobi",
+			"default_classification": "useful",
+			"code_name": "Enemy_Martyrdom",
+			"category": "Idol",
+			"groups": ["Idols"]
+		},
+		{
+			"id": 95,
+			"name": "Lemaign",
+			"default_classification": "useful",
+			"code_name": "Enemy_Slow",
+			"category": "Idol",
+			"groups": ["Idols"]
+		},
+		{
+			"id": 96,
+			"name": "Pyth",
+			"default_classification": "useful",
+			"code_name": "Enemy_Speed",
+			"category": "Idol",
+			"groups": ["Idols"]
+		},
+		{
+			"id": 97,
+			"name": "Jevel",
+			"default_classification": "useful",
+			"code_name": "Enemy_Health",
+			"category": "Idol",
+			"groups": ["Idols"]
+		},
+		{
+			"id": 98,
+			"name": "Yudrig",
+			"default_classification": "useful",
+			"code_name": "Enemy_TouchWeapon",
+			"category": "Idol",
+			"groups": ["Idols"]
+		},
+		{
+			"id": 99,
+			"name": "Roathus",
+			"default_classification": "useful",
+			"code_name": "Enemy_NoAmmo",
+			"category": "Idol",
+			"groups": ["Idols"]
+		},
+		{
+			"id": 100,
+			"name": "Micia",
+			"default_classification": "useful",
+			"code_name": "Enemy_Regen",
+			"category": "Idol",
+			"groups": ["Idols"]
+		},
+		{
+			"id": 101,
+			"name": "Olak",
+			"default_classification": "useful",
+			"code_name": "Enemy_Stealth",
+			"category": "Idol",
+			"groups": ["Idols"]
+		},
+		{
+			"id": 102,
+			"name": "Garmuth",
+			"default_classification": "useful",
+			"code_name": "Enemy_Reflection",
+			"category": "Idol",
+			"groups": ["Idols"]
+		},
+		{
+			"id": 104,
+			"name": "Wharf District",
+			"default_classification": "progression",
+			"code_name": "ProtoIntro01",
+			"category": "Level",
+			"groups": ["Story Levels"]
+		},
+		{
+			"id": 105,
+			"name": "The Workmen Ward",
+			"default_classification": "progression",
+			"code_name": "Crossroads01",
+			"category": "Level",
+			"groups": ["Story Levels"]
+		},
+		{
+			"id": 106,
+			"name": "The Melting Pot",
+			"default_classification": "progression",
+			"code_name": "Holdout01",
+			"category": "Level",
+			"groups": ["Story Levels"]
+		},
+		{
+			"id": 107,
+			"name": "The Sundown Path",
+			"default_classification": "progression",
+			"code_name": "Falling01",
+			"category": "Level",
+			"groups": ["Story Levels"]
+		},
+		{
+			"id": 108,
+			"name": "The Hanging Gardens",
+			"default_classification": "progression",
+			"code_name": "Survivor01",
+			"category": "Level",
+			"groups": ["Story Levels"]
+		},
+		{
+			"id": 109,
+			"name": "Pyth Orchard",
+			"default_classification": "progression",
+			"code_name": "Shrine01",
+			"category": "Level",
+			"groups": ["Story Levels"]
+		},
+		{
+			"id": 110,
+			"name": "Cinderbrick Fort",
+			"default_classification": "progression",
+			"code_name": "Siege01",
+			"category": "Level",
+			"groups": ["Story Levels"]
+		},
+		{
+			"id": 111,
+			"name": "Langston River",
+			"default_classification": "progression",
+			"code_name": "Moving01",
+			"category": "Level",
+			"groups": ["Story Levels"]
+		},
+		{
+			"id": 112,
+			"name": "Prosper Bluff",
+			"default_classification": "progression",
+			"code_name": "Survivor02",
+			"category": "Level",
+			"groups": ["Story Levels"]
+		},
+		{
+			"id": 113,
+			"name": "The Wild Outskirts",
+			"default_classification": "progression",
+			"code_name": "Crossroads02",
+			"category": "Level",
+			"groups": ["Story Levels"]
+		},
+		{
+			"id": 114,
+			"name": "Jawson's Bog",
+			"default_classification": "progression",
+			"code_name": "Scenes02",
+			"category": "Level",
+			"groups": ["Story Levels"]
+		},
+		{
+			"id": 115,
+			"name": "Roathus Lagoon",
+			"default_classification": "progression",
+			"code_name": "Hunt01",
+			"category": "Level",
+			"groups": ["Story Levels"]
+		},
+		{
+			"id": 116,
+			"name": "Point Lemaign",
+			"default_classification": "progression",
+			"code_name": "Platforms01",
+			"category": "Level",
+			"groups": ["Story Levels"]
+		},
+		{
+			"id": 117,
+			"name": "Colford Cauldron",
+			"default_classification": "progression",
+			"code_name": "Scorched01",
+			"category": "Level",
+			"groups": ["Story Levels"]
+		},
+		{
+			"id": 118,
+			"name": "Mount Zand",
+			"default_classification": "progression",
+			"code_name": "Fortress01",
+			"category": "Level",
+			"groups": ["Story Levels"]
+		},
+		{
+			"id": 119,
+			"name": "Burstone Quarry",
+			"default_classification": "progression",
+			"code_name": "Gauntlet01",
+			"category": "Level",
+			"groups": ["Story Levels"]
+		},
+		{
+			"id": 120,
+			"name": "Urzendra Gate",
+			"default_classification": "progression",
+			"code_name": "Voyage01",
+			"category": "Level",
+			"groups": ["Story Levels"]
+		},
+		{
+			"id": 121,
+			"name": "Zulten's Hollow",
+			"default_classification": "progression",
+			"code_name": "Rescue01",
+			"category": "Level",
+			"groups": ["Story Levels"]
+		},
+		{
+			"id": 122,
+			"name": "The Tazal Terminals",
+			"default_classification": "progression",
+			"code_name": "FinalArena01",
+			"category": "Level",
+			"groups": ["Story Levels"]
+		},
+		{
+			"id": 123,
+			"name": "Breaker Barracks",
+			"default_classification": "progression",
+			"code_name": "Challenge01",
+			"category": "Level",
+			"groups": ["Proving Grounds"]
+		},
+		{
+			"id": 124,
+			"name": "Windbag Ranch",
+			"default_classification": "progression",
+			"code_name": "Challenge03",
+			"category": "Level",
+			"groups": ["Proving Grounds"]
+		},
+		{
+			"id": 125,
+			"name": "Trapper Shingle",
+			"default_classification": "progression",
+			"code_name": "Challenge06",
+			"category": "Level",
+			"groups": ["Proving Grounds"]
+		},
+		{
+			"id": 126,
+			"name": "Bullhead Court",
+			"default_classification": "progression",
+			"code_name": "Challenge02",
+			"category": "Level",
+			"groups": ["Proving Grounds"]
+		},
+		{
+			"id": 127,
+			"name": "Zulwood Grove",
+			"default_classification": "progression",
+			"code_name": "Challenge07",
+			"category": "Level",
+			"groups": ["Proving Grounds"]
+		},
+		{
+			"id": 128,
+			"name": "The Scrap Yard",
+			"default_classification": "progression",
+			"code_name": "Challenge04",
+			"category": "Level",
+			"groups": ["Proving Grounds"]
+		},
+		{
+			"id": 129,
+			"name": "Slinger Range",
+			"default_classification": "progression",
+			"code_name": "Challenge10",
+			"category": "Level",
+			"groups": ["Proving Grounds"]
+		},
+		{
+			"id": 130,
+			"name": "Camp Dauncy",
+			"default_classification": "progression",
+			"code_name": "Challenge09",
+			"category": "Level",
+			"groups": ["Proving Grounds"]
+		},
+		{
+			"id": 131,
+			"name": "Trigger Hill",
+			"default_classification": "progression",
+			"code_name": "Challenge05",
+			"category": "Level",
+			"groups": ["Proving Grounds"]
+		},
+		{
+			"id": 132,
+			"name": "Grady Incinerator",
+			"default_classification": "progression",
+			"code_name": "Challenge08",
+			"category": "Level",
+			"groups": ["Proving Grounds"]
+		},
+		{
+			"id": 133,
+			"name": "Boundless Bay",
+			"default_classification": "progression",
+			"code_name": "Challenge11",
+			"category": "Level",
+			"groups": ["Proving Grounds"]
+		},
+		{
+			"id": 134,
+			"name": "Mancer Observatory",
+			"default_classification": "progression",
+			"code_name": "Challenge12",
+			"category": "Level",
+			"groups": ["Proving Grounds"]
+		},
+		{
+			"id": 139,
+			"name": "Monument Core",
+			"default_classification": "progression",
+			"code_name": "MonumentPiece",
+			"category": "Core",
+			"groups": ["Monument Pieces"]
+		},
+		{
+			"id": 140,
+			"name": "Monument Shard",
+			"default_classification": "progression",
+			"code_name": "MonumentPiece_Upgrade",
+			"category": "Core",
+			"groups": ["Monument Pieces"]
+		},
+		{
+			"id": 141,
+			"name": "Roll",
+			"default_classification": "progression",
+			"code_name": "Roll",
+			"category": "Roll",
+			"groups": []
+		},
+		{
+			"id": 142,
+			"name": "The Arsenal",
+			"default_classification": "progression",
+			"code_name": "WeaponRack",
+			"category": "Building",
+			"groups": ["Buildings"]
+		},
+		{
+			"id": 143,
+			"name": "The Distillery",
+			"default_classification": "progression",
+			"code_name": "UpgradeRack",
+			"category": "Building",
+			"groups": ["Buildings"]
+		},
+		{
+			"id": 144,
+			"name": "The Forge",
+			"default_classification": "progression",
+			"code_name": "WeaponStore",
+			"category": "Building",
+			"groups": ["Buildings"]
+		},
+		{
+			"id": 145,
+			"name": "The Memorial",
+			"default_classification": "progression",
+			"code_name": "QuestProgressStructure",
+			"category": "Building",
+			"groups": ["Buildings"]
+		},
+		{
+			"id": 146,
+			"name": "The Lost-and-Found",
+			"default_classification": "progression",
+			"code_name": "ItemPurchaseStructure",
+			"category": "Building",
+			"groups": ["Buildings"]
+		},
+		{
+			"id": 147,
+			"name": "The Shrine",
+			"default_classification": "progression",
+			"code_name": "EnemyUpgradeStructure",
+			"category": "Building",
+			"groups": ["Buildings"]
+		},
+		{
+			"id": 1001,
+			"name": "5 Fragments",
+			"default_classification": "filler",
+			"code_name": "5",
+			"category": "Money",
+			"groups": ["Money"]
+		},
+		{
+			"id": 1002,
+			"name": "30 Fragments",
+			"default_classification": "filler",
+			"code_name": "30",
+			"category": "Money",
+			"groups": ["Money"]
+		},
+		{
+			"id": 1003,
+			"name": "100 Fragments",
+			"default_classification": "useful",
+			"code_name": "100",
+			"category": "Money",
+			"groups": ["Money"]
+		},
+		{
+			"id": 1004,
+			"name": "500 Fragments",
+			"default_classification": "useful",
+			"code_name": "500",
+			"category": "Money",
+			"groups": ["Money"]
+		}
+	],
+	"origin_region": "The Bastion",
+	"regions": [
+		{
+			"name": "The Bastion"
+		},
+		{
+			"name": "Wharf District"
+		},
+		{
+			"name": "Workmen Ward"
+		},
+		{
+			"name": "The Melting Pot"
+		},
+		{
+			"name": "The Sundown Path"
+		},
+		{
+			"name": "The Hanging Gardens"
+		},
+		{
+			"name": "Pyth Orchard"
+		},
+		{
+			"name": "Cinderbrick Fort"
+		},
+		{
+			"name": "Langston River"
+		},
+		{
+			"name": "Prosper Bluff"
+		},
+		{
+			"name": "The Wild Outskirts"
+		},
+		{
+			"name": "Jawson's Bog"
+		},
+		{
+			"name": "Roathus Lagoon"
+		},
+		{
+			"name": "Point Lemaign"
+		},
+		{
+			"name": "Colford Cauldron"
+		},
+		{
+			"name": "Mount Zand"
+		},
+		{
+			"name": "Burstone Quarry"
+		},
+		{
+			"name": "Urzendra Gate"
+		},
+		{
+			"name": "Zulten's Hollow"
+		},
+		{
+			"name": "The Tazal Terminals"
+		},
+		{
+			"name": "Breaker Barracks"
+		},
+		{
+			"name": "Windbag Ranch"
+		},
+		{
+			"name": "Trapper Shingle"
+		},
+		{
+			"name": "Bullhead Court"
+		},
+		{
+			"name": "Zulwood Grove"
+		},
+		{
+			"name": "The Scrap Yard"
+		},
+		{
+			"name": "Slinger Range"
+		},
+		{
+			"name": "Camp Dauncy"
+		},
+		{
+			"name": "Trigger Hill"
+		},
+		{
+			"name": "Grady Incinerator"
+		},
+		{
+			"name": "Boundless Bay"
+		},
+		{
+			"name": "Mancer Observatory"
+		},
+		{
+			"name": "The Kid's Dream"
+		},
+		{
+			"name": "The Singer's Dream"
+		},
+		{
+			"name": "The Survivor's Dream"
+		},
+		{
+			"name": "The Stranger's Dream"
+		},
+		{
+			"name": "The Lost-and-Found"
+		},
+		{
+			"name": "The True Lost-and-Found"
+		},
+		{
+			"name": "The True Distillery"
+		},
+		{
+			"name": "The True Shrine"
+		},
+		{
+			"name": "The True Arsenal"
+		},
+		{
+			"name": "The Broken Monument"
+		},
+		{
+			"name": "The Monument"
+		}
+	],
+	"locations": [
+		{
+			"id": 1,
+			"name": "The Bastion: Fractured Monument",
+			"region": "The Bastion",
+			"map": "ProtoTown03",
+			"code_name": "Crossroads02_Item",
+			"category": "Pickup",
+			"groups": ["The Bastion"]
+		},
+		{
+			"id": 2,
+			"name": "The Bastion: Starting Item 1",
+			"region": "The Bastion",
+			"map": "ProtoTown03",
+			"code_name": "AP_StartingItems",
+			"category": "Conversation",
+			"groups": ["The Bastion", "Starting Items"]
+		},
+		{
+			"id": 3,
+			"name": "The Bastion: Starting Item 2",
+			"region": "The Bastion",
+			"map": "ProtoTown03",
+			"code_name": "AP_StartingItems",
+			"category": "Conversation",
+			"groups": ["The Bastion", "Starting Items"]
+		},
+		{
+			"id": 4,
+			"name": "The Bastion: Starting Item 3",
+			"region": "The Bastion",
+			"map": "ProtoTown03",
+			"code_name": "AP_StartingItems",
+			"category": "Conversation",
+			"groups": ["The Bastion", "Starting Items"]
+		},
+		{
+			"id": 5,
+			"name": "The Bastion: Starting Item 4",
+			"region": "The Bastion",
+			"map": "ProtoTown03",
+			"code_name": "AP_StartingItems",
+			"category": "Conversation",
+			"groups": ["The Bastion", "Starting Items"]
+		},
+		{
+			"id": 6,
+			"name": "The Bastion: Starting Item 5",
+			"region": "The Bastion",
+			"map": "ProtoTown03",
+			"code_name": "AP_StartingItems",
+			"category": "Conversation",
+			"groups": ["The Bastion", "Starting Items"]
+		},
+		{
+			"id": 7,
+			"name": "Wharf District: Cael Hammer",
+			"region": "Wharf District",
+			"map": "ProtoIntro01",
+			"code_name": "Hammer",
+			"category": "Pickup",
+			"groups": ["Wharf District"]
+		},
+		{
+			"id": 8,
+			"name": "Wharf District: Fang Repeater",
+			"region": "Wharf District",
+			"map": "ProtoIntro01",
+			"code_name": "Repeater",
+			"category": "Pickup",
+			"groups": ["Wharf District"]
+		},
+		{
+			"id": 9,
+			"name": "Wharf District: Crystal Barrette",
+			"region": "Wharf District",
+			"map": "ProtoIntro01",
+			"code_name": "City_Plant01",
+			"category": "Pickup",
+			"groups": ["Wharf District"]
+		},
+		{
+			"id": 10,
+			"name": "Wharf District: Bullhead Shield",
+			"region": "Wharf District",
+			"map": "ProtoIntro01a",
+			"code_name": "ShieldBash",
+			"category": "Pickup",
+			"groups": ["Wharf District"]
+		},
+		{
+			"id": 11,
+			"name": "Wharf District: Breaker's Bow",
+			"region": "Wharf District",
+			"map": "ProtoIntro01b",
+			"code_name": "Longbow",
+			"category": "Pickup",
+			"groups": ["Wharf District"]
+		},
+		{
+			"id": 12,
+			"name": "Wharf District: Something Stringy",
+			"region": "Wharf District",
+			"map": "ProtoIntro01b",
+			"code_name": "Longbow_Plant",
+			"category": "Pickup",
+			"groups": ["Wharf District"]
+		},
+		{
+			"id": 13,
+			"name": "Wharf District: Whirl Wind",
+			"region": "Wharf District",
+			"map": "ProtoIntro01b",
+			"code_name": "Hammer_Whirlwind",
+			"category": "Pickup",
+			"groups": ["Wharf District"]
+		},
+		{
+			"id": 14,
+			"name": "Wharf District: Something Heavy",
+			"region": "Wharf District",
+			"map": "ProtoIntro01b",
+			"code_name": "Hammer_Plant",
+			"category": "Pickup",
+			"groups": ["Wharf District"]
+		},
+		{
+			"id": 15,
+			"name": "Wharf District: Monument Core",
+			"region": "Wharf District",
+			"map": "ProtoIntro01b",
+			"code_name": "MonumentPiece",
+			"category": "Pickup",
+			"groups": ["Wharf District"]
+		},
+		{
+			"id": 16,
+			"name": "Wharf District: Completion 1",
+			"region": "Wharf District",
+			"map": "ProtoIntro01b",
+			"code_name": "ProtoIntro01b",
+			"category": "Level",
+			"groups": ["Wharf District"]
+		},
+		{
+			"id": 17,
+			"name": "Wharf District: Completion 2",
+			"region": "Wharf District",
+			"map": "ProtoIntro01b",
+			"code_name": "ProtoIntro01b",
+			"category": "Level",
+			"groups": ["Wharf District"]
+		},
+		{
+			"id": 18,
+			"name": "Wharf District: Completion 3",
+			"region": "Wharf District",
+			"map": "ProtoIntro01b",
+			"code_name": "ProtoIntro01b",
+			"category": "Level",
+			"groups": ["Wharf District"]
+		},
+		{
+			"id": 19,
+			"name": "Workmen Ward: War Machete",
+			"region": "Workmen Ward",
+			"map": "Crossroads01",
+			"code_name": "Machete",
+			"category": "Pickup",
+			"groups": ["Workmen Ward"]
+		},
+		{
+			"id": 20,
+			"name": "Workmen Ward: Squirt Lure",
+			"region": "Workmen Ward",
+			"map": "Crossroads01",
+			"code_name": "Shield_SummonSquirt",
+			"category": "Pickup",
+			"groups": ["Workmen Ward"]
+		},
+		{
+			"id": 21,
+			"name": "Workmen Ward: Ragged Hood",
+			"region": "Workmen Ward",
+			"map": "Crossroads01",
+			"code_name": "City_Plant02",
+			"category": "Pickup",
+			"groups": ["Workmen Ward"]
+		},
+		{
+			"id": 22,
+			"name": "Workmen Ward: Monument Core",
+			"region": "Workmen Ward",
+			"map": "Crossroads01",
+			"code_name": "MonumentPiece",
+			"category": "Pickup",
+			"groups": ["Workmen Ward"]
+		},
+		{
+			"id": 23,
+			"name": "Workmen Ward: Something Sharp",
+			"region": "Workmen Ward",
+			"map": "Crossroads01",
+			"code_name": "Machete_Plant",
+			"category": "Pickup",
+			"groups": ["Workmen Ward"]
+		},
+		{
+			"id": 24,
+			"name": "Workmen Ward: Completion 1",
+			"region": "Workmen Ward",
+			"map": "Crossroads01",
+			"code_name": "Crossroads01",
+			"category": "Level",
+			"groups": ["Workmen Ward"]
+		},
+		{
+			"id": 25,
+			"name": "Workmen Ward: Completion 2",
+			"region": "Workmen Ward",
+			"map": "Crossroads01",
+			"code_name": "Crossroads01",
+			"category": "Level",
+			"groups": ["Workmen Ward"]
+		},
+		{
+			"id": 26,
+			"name": "Workmen Ward: Completion 3",
+			"region": "Workmen Ward",
+			"map": "Crossroads01",
+			"code_name": "Crossroads01",
+			"category": "Level",
+			"groups": ["Workmen Ward"]
+		},
+		{
+			"id": 27,
+			"name": "The Melting Pot: Monument Core",
+			"region": "The Melting Pot",
+			"map": "Holdout01",
+			"code_name": "MonumentPiece",
+			"category": "Pickup",
+			"groups": ["The Melting Pot"]
+		},
+		{
+			"id": 28,
+			"name": "The Melting Pot: Trip Mine",
+			"region": "The Melting Pot",
+			"map": "Holdout01",
+			"code_name": "Mine",
+			"category": "Pickup",
+			"groups": ["The Melting Pot"]
+		},
+		{
+			"id": 29,
+			"name": "The Melting Pot: Ancient Spices",
+			"region": "The Melting Pot",
+			"map": "Holdout01",
+			"code_name": "City_Plant04",
+			"category": "Pickup",
+			"groups": ["The Melting Pot"]
+		},
+		{
+			"id": 30,
+			"name": "The Melting Pot: Something Nasty",
+			"region": "The Melting Pot",
+			"map": "Holdout01",
+			"code_name": "Repeater_Plant",
+			"category": "Pickup",
+			"groups": ["The Melting Pot"]
+		},
+		{
+			"id": 31,
+			"name": "The Melting Pot: Completion 1",
+			"region": "The Melting Pot",
+			"map": "Holdout01",
+			"code_name": "Holdout01",
+			"category": "Level",
+			"groups": ["The Melting Pot"]
+		},
+		{
+			"id": 32,
+			"name": "The Melting Pot: Completion 2",
+			"region": "The Melting Pot",
+			"map": "Holdout01",
+			"code_name": "Holdout01",
+			"category": "Level",
+			"groups": ["The Melting Pot"]
+		},
+		{
+			"id": 33,
+			"name": "The Melting Pot: Completion 3",
+			"region": "The Melting Pot",
+			"map": "Holdout01",
+			"code_name": "Holdout01",
+			"category": "Level",
+			"groups": ["The Melting Pot"]
+		},
+		{
+			"id": 34,
+			"name": "The Sundown Path: Hand Grenade",
+			"region": "The Sundown Path",
+			"map": "Falling01",
+			"code_name": "Grenade",
+			"category": "Pickup",
+			"groups": ["The Sundown Path"]
+		},
+		{
+			"id": 35,
+			"name": "The Sundown Path: Bronze Spyglass",
+			"region": "The Sundown Path",
+			"map": "Falling01",
+			"code_name": "City_Plant03",
+			"category": "Pickup",
+			"groups": ["The Sundown Path"]
+		},
+		{
+			"id": 36,
+			"name": "The Sundown Path: Something Burnt",
+			"region": "The Sundown Path",
+			"map": "Falling01",
+			"code_name": "Mortar_Plant",
+			"category": "Pickup",
+			"groups": ["The Sundown Path"]
+		},
+		{
+			"id": 37,
+			"name": "The Sundown Path: Completion 1",
+			"region": "The Sundown Path",
+			"map": "Falling01",
+			"code_name": "Falling01",
+			"category": "Level",
+			"groups": ["The Sundown Path"]
+		},
+		{
+			"id": 38,
+			"name": "The Sundown Path: Completion 2",
+			"region": "The Sundown Path",
+			"map": "Falling01",
+			"code_name": "Falling01",
+			"category": "Level",
+			"groups": ["The Sundown Path"]
+		},
+		{
+			"id": 39,
+			"name": "The Sundown Path: Completion 3",
+			"region": "The Sundown Path",
+			"map": "Falling01",
+			"code_name": "Falling01",
+			"category": "Level",
+			"groups": ["The Sundown Path"]
+		},
+		{
+			"id": 40,
+			"name": "The Hanging Gardens: Ura Sigil",
+			"region": "The Hanging Gardens",
+			"map": "Survivor01",
+			"code_name": "Survivor01_Item",
+			"category": "Pickup",
+			"groups": ["The Hanging Gardens"]
+		},
+		{
+			"id": 41,
+			"name": "The Hanging Gardens: Monument Core",
+			"region": "The Hanging Gardens",
+			"map": "Survivor01",
+			"code_name": "MonumentPiece",
+			"category": "Pickup",
+			"groups": ["The Hanging Gardens"]
+		},
+		{
+			"id": 42,
+			"name": "The Hanging Gardens: Completion 1",
+			"region": "The Hanging Gardens",
+			"map": "Survivor01",
+			"code_name": "Survivor01",
+			"category": "Level",
+			"groups": ["The Hanging Gardens"]
+		},
+		{
+			"id": 43,
+			"name": "The Hanging Gardens: Completion 2",
+			"region": "The Hanging Gardens",
+			"map": "Survivor01",
+			"code_name": "Survivor01",
+			"category": "Level",
+			"groups": ["The Hanging Gardens"]
+		},
+		{
+			"id": 44,
+			"name": "The Hanging Gardens: Completion 3",
+			"region": "The Hanging Gardens",
+			"map": "Survivor01",
+			"code_name": "Survivor01",
+			"category": "Level",
+			"groups": ["The Hanging Gardens"]
+		},
+		{
+			"id": 45,
+			"name": "Pyth Orchard: Plush Pyth",
+			"region": "Pyth Orchard",
+			"map": "Shrine01",
+			"code_name": "Shrine01_Item",
+			"category": "Pickup",
+			"groups": ["Pyth Orchard"]
+		},
+		{
+			"id": 46,
+			"name": "Pyth Orchard: Something Coarse",
+			"region": "Pyth Orchard",
+			"map": "Shrine01",
+			"code_name": "Shotgun_Plant",
+			"category": "Pickup",
+			"groups": ["Pyth Orchard"]
+		},
+		{
+			"id": 47,
+			"name": "Pyth Orchard: Completion 1",
+			"region": "Pyth Orchard",
+			"map": "Shrine01",
+			"code_name": "Shrine01",
+			"category": "Level",
+			"groups": ["Pyth Orchard"]
+		},
+		{
+			"id": 48,
+			"name": "Pyth Orchard: Completion 2",
+			"region": "Pyth Orchard",
+			"map": "Shrine01",
+			"code_name": "Shrine01",
+			"category": "Level",
+			"groups": ["Pyth Orchard"]
+		},
+		{
+			"id": 49,
+			"name": "Pyth Orchard: Completion 3",
+			"region": "Pyth Orchard",
+			"map": "Shrine01",
+			"code_name": "Shrine01",
+			"category": "Level",
+			"groups": ["Pyth Orchard"]
+		},
+		{
+			"id": 50,
+			"name": "Cinderbrick Fort: Monument Core",
+			"region": "Cinderbrick Fort",
+			"map": "Siege01",
+			"code_name": "MonumentPiece",
+			"category": "Pickup",
+			"groups": ["Cinderbrick Fort"]
+		},
+		{
+			"id": 51,
+			"name": "Cinderbrick Fort: Scrap Musket",
+			"region": "Cinderbrick Fort",
+			"map": "Siege01",
+			"code_name": "Shotgun",
+			"category": "Pickup",
+			"groups": ["Cinderbrick Fort"]
+		},
+		{
+			"id": 52,
+			"name": "Cinderbrick Fort: Marshal's Badge",
+			"region": "Cinderbrick Fort",
+			"map": "Siege01",
+			"code_name": "Siege01_Item",
+			"category": "Pickup",
+			"groups": ["Cinderbrick Fort"]
+		},
+		{
+			"id": 53,
+			"name": "Cinderbrick Fort: Completion 1",
+			"region": "Cinderbrick Fort",
+			"map": "Siege01",
+			"code_name": "Siege01",
+			"category": "Level",
+			"groups": ["Cinderbrick Fort"]
+		},
+		{
+			"id": 54,
+			"name": "Cinderbrick Fort: Completion 2",
+			"region": "Cinderbrick Fort",
+			"map": "Siege01",
+			"code_name": "Siege01",
+			"category": "Level",
+			"groups": ["Cinderbrick Fort"]
+		},
+		{
+			"id": 55,
+			"name": "Cinderbrick Fort: Completion 3",
+			"region": "Cinderbrick Fort",
+			"map": "Siege01",
+			"code_name": "Siege01",
+			"category": "Level",
+			"groups": ["Cinderbrick Fort"]
+		},
+		{
+			"id": 56,
+			"name": "Langston River: Monument Core",
+			"region": "Langston River",
+			"map": "Moving01",
+			"code_name": "MonumentPiece",
+			"category": "Pickup",
+			"groups": ["Langston River"]
+		},
+		{
+			"id": 57,
+			"name": "Langston River: Completion 1",
+			"region": "Langston River",
+			"map": "Moving01",
+			"code_name": "Moving01",
+			"category": "Level",
+			"groups": ["Langston River"]
+		},
+		{
+			"id": 58,
+			"name": "Langston River: Completion 2",
+			"region": "Langston River",
+			"map": "Moving01",
+			"code_name": "Moving01",
+			"category": "Level",
+			"groups": ["Langston River"]
+		},
+		{
+			"id": 59,
+			"name": "Langston River: Completion 3",
+			"region": "Langston River",
+			"map": "Moving01",
+			"code_name": "Moving01",
+			"category": "Level",
+			"groups": ["Langston River"]
+		},
+		{
+			"id": 60,
+			"name": "Prosper Bluff: Hidebound Journal",
+			"region": "Prosper Bluff",
+			"map": "Survivor02",
+			"code_name": "Survivor02_Item",
+			"category": "Pickup",
+			"groups": ["Prosper Bluff"]
+		},
+		{
+			"id": 61,
+			"name": "Prosper Bluff: Completion 1",
+			"region": "Prosper Bluff",
+			"map": "Survivor02",
+			"code_name": "Survivor02",
+			"category": "Level",
+			"groups": ["Prosper Bluff"]
+		},
+		{
+			"id": 62,
+			"name": "Prosper Bluff: Completion 2",
+			"region": "Prosper Bluff",
+			"map": "Survivor02",
+			"code_name": "Survivor02",
+			"category": "Level",
+			"groups": ["Prosper Bluff"]
+		},
+		{
+			"id": 63,
+			"name": "Prosper Bluff: Completion 3",
+			"region": "Prosper Bluff",
+			"map": "Survivor02",
+			"code_name": "Survivor02",
+			"category": "Level",
+			"groups": ["Prosper Bluff"]
+		},
+		{
+			"id": 64,
+			"name": "The Wild Outskirts: Monument Core",
+			"region": "The Wild Outskirts",
+			"map": "Crossroads02",
+			"code_name": "MonumentPiece",
+			"category": "Pickup",
+			"groups": ["The Wild Outskirts"]
+		},
+		{
+			"id": 65,
+			"name": "The Wild Outskirts: Something Greasy",
+			"region": "The Wild Outskirts",
+			"map": "Crossroads02",
+			"code_name": "Revolvers_Plant",
+			"category": "Pickup",
+			"groups": ["The Wild Outskirts"]
+		},
+		{
+			"id": 66,
+			"name": "The Wild Outskirts: Something Foul",
+			"region": "The Wild Outskirts",
+			"map": "Crossroads02",
+			"code_name": "Flamethrower_Plant",
+			"category": "Pickup",
+			"groups": ["The Wild Outskirts"]
+		},
+		{
+			"id": 67,
+			"name": "The Wild Outskirts: Dueling Pistols",
+			"region": "The Wild Outskirts",
+			"map": "Crossroads02",
+			"code_name": "Revolvers",
+			"category": "Pickup",
+			"groups": ["The Wild Outskirts"]
+		},
+		{
+			"id": 68,
+			"name": "The Wild Outskirts: Completion 1",
+			"region": "The Wild Outskirts",
+			"map": "Crossroads02",
+			"code_name": "Crossroads02",
+			"category": "Level",
+			"groups": ["The Wild Outskirts"]
+		},
+		{
+			"id": 69,
+			"name": "The Wild Outskirts: Completion 2",
+			"region": "The Wild Outskirts",
+			"map": "Crossroads02",
+			"code_name": "Crossroads02",
+			"category": "Level",
+			"groups": ["The Wild Outskirts"]
+		},
+		{
+			"id": 70,
+			"name": "The Wild Outskirts: Completion 3",
+			"region": "The Wild Outskirts",
+			"map": "Crossroads02",
+			"code_name": "Crossroads02",
+			"category": "Level",
+			"groups": ["The Wild Outskirts"]
+		},
+		{
+			"id": 71,
+			"name": "Jawson's Bog: Monument Shard",
+			"region": "Jawson's Bog",
+			"map": "Scenes02",
+			"code_name": "MonumentPiece_Upgrade",
+			"category": "Pickup",
+			"groups": ["Jawson's Bog"]
+		},
+		{
+			"id": 72,
+			"name": "Jawson's Bog: Completion 1",
+			"region": "Jawson's Bog",
+			"map": "Scenes02",
+			"code_name": "Scenes02",
+			"category": "Level",
+			"groups": ["Jawson's Bog"]
+		},
+		{
+			"id": 73,
+			"name": "Jawson's Bog: Completion 2",
+			"region": "Jawson's Bog",
+			"map": "Scenes02",
+			"code_name": "Scenes02",
+			"category": "Level",
+			"groups": ["Jawson's Bog"]
+		},
+		{
+			"id": 74,
+			"name": "Jawson's Bog: Completion 3",
+			"region": "Jawson's Bog",
+			"map": "Scenes02",
+			"code_name": "Scenes02",
+			"category": "Level",
+			"groups": ["Jawson's Bog"]
+		},
+		{
+			"id": 75,
+			"name": "Roathus Lagoon: Brusher's Pike",
+			"region": "Roathus Lagoon",
+			"map": "Hunt01",
+			"code_name": "Spear",
+			"category": "Pickup",
+			"groups": ["Roathus Lagoon"]
+		},
+		{
+			"id": 76,
+			"name": "Roathus Lagoon: Anklegator Egg",
+			"region": "Roathus Lagoon",
+			"map": "Hunt01",
+			"code_name": "Hunt01_Item",
+			"category": "Pickup",
+			"groups": ["Roathus Lagoon"]
+		},
+		{
+			"id": 77,
+			"name": "Roathus Lagoon: Something Pointy",
+			"region": "Roathus Lagoon",
+			"map": "Hunt01",
+			"code_name": "Spear_Plant",
+			"category": "Pickup",
+			"groups": ["Roathus Lagoon"]
+		},
+		{
+			"id": 78,
+			"name": "Roathus Lagoon: Monument Shard",
+			"region": "Roathus Lagoon",
+			"map": "Hunt01",
+			"code_name": "MonumentPiece_Upgrade",
+			"category": "Pickup",
+			"groups": ["Roathus Lagoon"]
+		},
+		{
+			"id": 79,
+			"name": "Roathus Lagoon: Sneaky Decoy",
+			"region": "Roathus Lagoon",
+			"map": "Hunt01",
+			"code_name": "PlayerDopplewalk",
+			"category": "Pickup",
+			"groups": ["Roathus Lagoon"]
+		},
+		{
+			"id": 80,
+			"name": "Roathus Lagoon: Something Nasty",
+			"region": "Roathus Lagoon",
+			"map": "Hunt01",
+			"code_name": "Repeater_Plant",
+			"category": "Pickup",
+			"groups": ["Roathus Lagoon"]
+		},
+		{
+			"id": 81,
+			"name": "Roathus Lagoon: Completion 1",
+			"region": "Roathus Lagoon",
+			"map": "Hunt01",
+			"code_name": "Hunt01",
+			"category": "Level",
+			"groups": ["Roathus Lagoon"]
+		},
+		{
+			"id": 82,
+			"name": "Roathus Lagoon: Completion 2",
+			"region": "Roathus Lagoon",
+			"map": "Hunt01",
+			"code_name": "Hunt01",
+			"category": "Level",
+			"groups": ["Roathus Lagoon"]
+		},
+		{
+			"id": 83,
+			"name": "Roathus Lagoon: Completion 3",
+			"region": "Roathus Lagoon",
+			"map": "Hunt01",
+			"code_name": "Hunt01",
+			"category": "Level",
+			"groups": ["Roathus Lagoon"]
+		},
+		{
+			"id": 84,
+			"name": "Point Lemaign: Zulf's Note",
+			"region": "Point Lemaign",
+			"map": "Platforms01",
+			"code_name": "Platforms01_Item",
+			"category": "Pickup",
+			"groups": ["Point Lemaign"]
+		},
+		{
+			"id": 85,
+			"name": "Point Lemaign: Army Carbine",
+			"region": "Point Lemaign",
+			"map": "Platforms01",
+			"code_name": "Rifle",
+			"category": "Pickup",
+			"groups": ["Point Lemaign"]
+		},
+		{
+			"id": 86,
+			"name": "Point Lemaign: Something Sharp",
+			"region": "Point Lemaign",
+			"map": "Platforms01",
+			"code_name": "Machete_Plant",
+			"category": "Pickup",
+			"groups": ["Point Lemaign"]
+		},
+		{
+			"id": 87,
+			"name": "Point Lemaign: Something Fancy",
+			"region": "Point Lemaign",
+			"map": "Platforms01",
+			"code_name": "Rifle_Plant",
+			"category": "Pickup",
+			"groups": ["Point Lemaign"]
+		},
+		{
+			"id": 88,
+			"name": "Point Lemaign: Monument Shard",
+			"region": "Point Lemaign",
+			"map": "Platforms01",
+			"code_name": "MonumentPiece_Upgrade",
+			"category": "Pickup",
+			"groups": ["Point Lemaign"]
+		},
+		{
+			"id": 89,
+			"name": "Point Lemaign: Completion 1",
+			"region": "Point Lemaign",
+			"map": "Platforms01",
+			"code_name": "Platforms01",
+			"category": "Level",
+			"groups": ["Point Lemaign"]
+		},
+		{
+			"id": 90,
+			"name": "Point Lemaign: Completion 2",
+			"region": "Point Lemaign",
+			"map": "Platforms01",
+			"code_name": "Platforms01",
+			"category": "Level",
+			"groups": ["Point Lemaign"]
+		},
+		{
+			"id": 91,
+			"name": "Point Lemaign: Completion 3",
+			"region": "Point Lemaign",
+			"map": "Platforms01",
+			"code_name": "Platforms01",
+			"category": "Level",
+			"groups": ["Point Lemaign"]
+		},
+		{
+			"id": 92,
+			"name": "Colford Cauldron: Flame Bellows",
+			"region": "Colford Cauldron",
+			"map": "Scorched01",
+			"code_name": "Flamethrower",
+			"category": "Pickup",
+			"groups": ["Colford Cauldron"]
+		},
+		{
+			"id": 93,
+			"name": "Colford Cauldron: Something Heavy",
+			"region": "Colford Cauldron",
+			"map": "Scorched01",
+			"code_name": "Hammer_Plant",
+			"category": "Pickup",
+			"groups": ["Colford Cauldron"]
+		},
+		{
+			"id": 94,
+			"name": "Colford Cauldron: Monument Shard",
+			"region": "Colford Cauldron",
+			"map": "Scorched01",
+			"code_name": "MonumentPiece_Upgrade",
+			"category": "Pickup",
+			"groups": ["Colford Cauldron"]
+		},
+		{
+			"id": 95,
+			"name": "Colford Cauldron: Something Pointy",
+			"region": "Colford Cauldron",
+			"map": "Scorched01",
+			"code_name": "Spear_Plant",
+			"category": "Pickup",
+			"groups": ["Colford Cauldron"]
+		},
+		{
+			"id": 96,
+			"name": "Colford Cauldron: Pecker Nest",
+			"region": "Colford Cauldron",
+			"map": "Scorched01",
+			"code_name": "Fortress01_Item",
+			"category": "Pickup",
+			"groups": ["Colford Cauldron"]
+		},
+		{
+			"id": 97,
+			"name": "Colford Cauldron: Completion 1",
+			"region": "Colford Cauldron",
+			"map": "Scorched01",
+			"code_name": "Scorched01",
+			"category": "Level",
+			"groups": ["Colford Cauldron"]
+		},
+		{
+			"id": 98,
+			"name": "Colford Cauldron: Completion 2",
+			"region": "Colford Cauldron",
+			"map": "Scorched01",
+			"code_name": "Scorched01",
+			"category": "Level",
+			"groups": ["Colford Cauldron"]
+		},
+		{
+			"id": 99,
+			"name": "Colford Cauldron: Completion 3",
+			"region": "Colford Cauldron",
+			"map": "Scorched01",
+			"code_name": "Scorched01",
+			"category": "Level",
+			"groups": ["Colford Cauldron"]
+		},
+		{
+			"id": 100,
+			"name": "Mount Zand: Galleon Mortar",
+			"region": "Mount Zand",
+			"map": "Fortress01",
+			"code_name": "Mortar",
+			"category": "Pickup",
+			"groups": ["Mount Zand"]
+		},
+		{
+			"id": 101,
+			"name": "Mount Zand: Fine Gramophone",
+			"region": "Mount Zand",
+			"map": "Fortress01",
+			"code_name": "MusicBox_Item",
+			"category": "Pickup",
+			"groups": ["Mount Zand"]
+		},
+		{
+			"id": 102,
+			"name": "Mount Zand: Monument Shard",
+			"region": "Mount Zand",
+			"map": "Fortress01",
+			"code_name": "MonumentPiece_Upgrade",
+			"category": "Pickup",
+			"groups": ["Mount Zand"]
+		},
+		{
+			"id": 103,
+			"name": "Mount Zand: Something Greasy",
+			"region": "Mount Zand",
+			"map": "Fortress01",
+			"code_name": "Revolvers_Plant",
+			"category": "Pickup",
+			"groups": ["Mount Zand"]
+		},
+		{
+			"id": 104,
+			"name": "Mount Zand: Completion 1",
+			"region": "Mount Zand",
+			"map": "Fortress01",
+			"code_name": "Fortress01",
+			"category": "Level",
+			"groups": ["Mount Zand"]
+		},
+		{
+			"id": 105,
+			"name": "Mount Zand: Completion 2",
+			"region": "Mount Zand",
+			"map": "Fortress01",
+			"code_name": "Fortress01",
+			"category": "Level",
+			"groups": ["Mount Zand"]
+		},
+		{
+			"id": 106,
+			"name": "Mount Zand: Completion 3",
+			"region": "Mount Zand",
+			"map": "Fortress01",
+			"code_name": "Fortress01",
+			"category": "Level",
+			"groups": ["Mount Zand"]
+		},
+		{
+			"id": 107,
+			"name": "Burstone Quarry: Monument Shard",
+			"region": "Burstone Quarry",
+			"map": "Gauntlet01",
+			"code_name": "MonumentPiece_Upgrade",
+			"category": "Pickup",
+			"groups": ["Burstone Quarry"]
+		},
+		{
+			"id": 108,
+			"name": "Burstone Quarry: Something Coarse",
+			"region": "Burstone Quarry",
+			"map": "Gauntlet01",
+			"code_name": "Shotgun_Plant",
+			"category": "Pickup",
+			"groups": ["Burstone Quarry"]
+		},
+		{
+			"id": 109,
+			"name": "Burstone Quarry: Something Stringy",
+			"region": "Burstone Quarry",
+			"map": "Gauntlet01",
+			"code_name": "Longbow_Plant",
+			"category": "Pickup",
+			"groups": ["Burstone Quarry"]
+		},
+		{
+			"id": 110,
+			"name": "Burstone Quarry: Harp Guitar",
+			"region": "Burstone Quarry",
+			"map": "Attack01",
+			"code_name": "Attack01_Item",
+			"category": "Pickup",
+			"groups": ["Burstone Quarry"]
+		},
+		{
+			"id": 111,
+			"name": "Burstone Quarry: Completion 1",
+			"region": "Burstone Quarry",
+			"map": "Attack01",
+			"code_name": "Attack01",
+			"category": "Level",
+			"groups": ["Burstone Quarry"]
+		},
+		{
+			"id": 112,
+			"name": "Burstone Quarry: Completion 2",
+			"region": "Burstone Quarry",
+			"map": "Attack01",
+			"code_name": "Attack01",
+			"category": "Level",
+			"groups": ["Burstone Quarry"]
+		},
+		{
+			"id": 113,
+			"name": "Burstone Quarry: Completion 3",
+			"region": "Burstone Quarry",
+			"map": "Attack01",
+			"code_name": "Attack01",
+			"category": "Level",
+			"groups": ["Burstone Quarry"]
+		},
+		{
+			"id": 114,
+			"name": "Urzendra Gate: Something Wrong",
+			"region": "Urzendra Gate",
+			"map": "Voyage01",
+			"code_name": "Cannon_Plant",
+			"category": "Pickup",
+			"groups": ["Urzendra Gate"]
+		},
+		{
+			"id": 115,
+			"name": "Urzendra Gate: Something Fancy",
+			"region": "Urzendra Gate",
+			"map": "Voyage01",
+			"code_name": "Rifle_Plant",
+			"category": "Pickup",
+			"groups": ["Urzendra Gate"]
+		},
+		{
+			"id": 116,
+			"name": "Urzendra Gate: Completion 1",
+			"region": "Urzendra Gate",
+			"map": "Voyage01",
+			"code_name": "Voyage01",
+			"category": "Level",
+			"groups": ["Urzendra Gate"]
+		},
+		{
+			"id": 117,
+			"name": "Urzendra Gate: Completion 2",
+			"region": "Urzendra Gate",
+			"map": "Voyage01",
+			"code_name": "Voyage01",
+			"category": "Level",
+			"groups": ["Urzendra Gate"]
+		},
+		{
+			"id": 118,
+			"name": "Urzendra Gate: Completion 3",
+			"region": "Urzendra Gate",
+			"map": "Voyage01",
+			"code_name": "Voyage01",
+			"category": "Level",
+			"groups": ["Urzendra Gate"]
+		},
+		{
+			"id": 119,
+			"name": "Zulten's Hollow: Calamity Cannon",
+			"region": "Zulten's Hollow",
+			"map": "Rescue01",
+			"code_name": "Cannon",
+			"category": "Pickup",
+			"groups": ["Zulten's Hollow"]
+		},
+		{
+			"id": 120,
+			"name": "Zulten's Hollow: Something Wrong",
+			"region": "Zulten's Hollow",
+			"map": "Rescue01",
+			"code_name": "Cannon_Plant",
+			"category": "Pickup",
+			"groups": ["Zulten's Hollow"]
+		},
+		{
+			"id": 121,
+			"name": "Zulten's Hollow: Something Foul",
+			"region": "Zulten's Hollow",
+			"map": "Rescue01",
+			"code_name": "Flamethrower_Plant",
+			"category": "Pickup",
+			"groups": ["Zulten's Hollow"]
+		},
+		{
+			"id": 122,
+			"name": "Zulten's Hollow: Something Burnt",
+			"region": "Zulten's Hollow",
+			"map": "Rescue01",
+			"code_name": "Mortar_Plant",
+			"category": "Pickup",
+			"groups": ["Zulten's Hollow"]
+		},
+		{
+			"id": 123,
+			"name": "Zulten's Hollow: Child's Drawing",
+			"region": "Zulten's Hollow",
+			"map": "Rescue01",
+			"code_name": "Rescue01_Item",
+			"category": "Pickup",
+			"groups": ["Zulten's Hollow"]
+		},
+		{
+			"id": 124,
+			"name": "Zulten's Hollow: Completion 1",
+			"region": "Zulten's Hollow",
+			"map": "Rescue01",
+			"code_name": "Rescue01",
+			"category": "Level",
+			"groups": ["Zulten's Hollow"]
+		},
+		{
+			"id": 125,
+			"name": "Zulten's Hollow: Completion 2",
+			"region": "Zulten's Hollow",
+			"map": "Rescue01",
+			"code_name": "Rescue01",
+			"category": "Level",
+			"groups": ["Zulten's Hollow"]
+		},
+		{
+			"id": 126,
+			"name": "Zulten's Hollow: Completion 3",
+			"region": "Zulten's Hollow",
+			"map": "Rescue01",
+			"code_name": "Rescue01",
+			"category": "Level",
+			"groups": ["Zulten's Hollow"]
+		},
+		{
+			"id": 127,
+			"name": "The Tazal Terminals: Monument Shard",
+			"region": "The Tazal Terminals",
+			"map": "FinalZulf01",
+			"code_name": "MonumentPiece_Upgrade",
+			"category": "Pickup",
+			"groups": ["The Tazal Terminals"]
+		},
+		{
+			"id": 128,
+			"name": "The Tazal Terminals: Completion 1",
+			"region": "The Tazal Terminals",
+			"map": "FinalZulf01",
+			"code_name": "FinalZulf01",
+			"category": "Level",
+			"groups": ["The Tazal Terminals"]
+		},
+		{
+			"id": 129,
+			"name": "The Tazal Terminals: Completion 2",
+			"region": "The Tazal Terminals",
+			"map": "FinalZulf01",
+			"code_name": "FinalZulf01",
+			"category": "Level",
+			"groups": ["The Tazal Terminals"]
+		},
+		{
+			"id": 130,
+			"name": "The Tazal Terminals: Completion 3",
+			"region": "The Tazal Terminals",
+			"map": "FinalZulf01",
+			"code_name": "FinalZulf01",
+			"category": "Level",
+			"groups": ["The Tazal Terminals"]
+		},
+		{
+			"id": 131,
+			"name": "Breaker Barracks: Third Prize",
+			"region": "Breaker Barracks",
+			"map": "Challenge01",
+			"code_name": "Longbow_Plant",
+			"category": "Pickup",
+			"groups": ["Breaker Barracks", "Proving Ground Prizes", "Proving Ground Third Prizes"]
+		},
+		{
+			"id": 132,
+			"name": "Breaker Barracks: Second Prize",
+			"region": "Breaker Barracks",
+			"map": "Challenge01",
+			"code_name": "Rifle_Plant",
+			"category": "Pickup",
+			"groups": ["Breaker Barracks", "Proving Ground Prizes", "Proving Ground Second Prizes"]
+		},
+		{
+			"id": 133,
+			"name": "Breaker Barracks: First Prize",
+			"region": "Breaker Barracks",
+			"map": "Challenge01",
+			"code_name": "Longbow_ArrowStorm",
+			"category": "Pickup",
+			"groups": ["Breaker Barracks", "Proving Ground Prizes", "Proving Ground First Prizes"]
+		},
+		{
+			"id": 134,
+			"name": "Windbag Ranch: Third Prize",
+			"region": "Windbag Ranch",
+			"map": "Challenge03",
+			"code_name": "Machete_Plant",
+			"category": "Pickup",
+			"groups": ["Windbag Ranch", "Proving Ground Prizes", "Proving Ground Third Prizes"]
+		},
+		{
+			"id": 135,
+			"name": "Windbag Ranch: Second Prize",
+			"region": "Windbag Ranch",
+			"map": "Challenge03",
+			"code_name": "Spear_Plant",
+			"category": "Pickup",
+			"groups": ["Windbag Ranch", "Proving Ground Prizes", "Proving Ground Second Prizes"]
+		},
+		{
+			"id": 136,
+			"name": "Windbag Ranch: First Prize",
+			"region": "Windbag Ranch",
+			"map": "Challenge03",
+			"code_name": "Machete_GhostBlade",
+			"category": "Pickup",
+			"groups": ["Windbag Ranch", "Proving Ground Prizes", "Proving Ground First Prizes"]
+		},
+		{
+			"id": 137,
+			"name": "Trapper Shingle: Third Prize",
+			"region": "Trapper Shingle",
+			"map": "Challenge06",
+			"code_name": "Repeater_Plant",
+			"category": "Pickup",
+			"groups": ["Trapper Shingle", "Proving Ground Prizes", "Proving Ground Third Prizes"]
+		},
+		{
+			"id": 138,
+			"name": "Trapper Shingle: Second Prize",
+			"region": "Trapper Shingle",
+			"map": "Challenge06",
+			"code_name": "Revolvers_Plant",
+			"category": "Pickup",
+			"groups": ["Trapper Shingle", "Proving Ground Prizes", "Proving Ground Second Prizes"]
+		},
+		{
+			"id": 139,
+			"name": "Trapper Shingle: First Prize",
+			"region": "Trapper Shingle",
+			"map": "Challenge06",
+			"code_name": "Repeater_TranqDart",
+			"category": "Pickup",
+			"groups": ["Trapper Shingle", "Proving Ground Prizes", "Proving Ground First Prizes"]
+		},
+		{
+			"id": 140,
+			"name": "Bullhead Court: Third Prize",
+			"region": "Bullhead Court",
+			"map": "Challenge02",
+			"code_name": "FlagGlobalChallenge02_Reward01",
+			"category": "Flag",
+			"groups": ["Bullhead Court", "Proving Ground Prizes", "Proving Ground Third Prizes"]
+		},
+		{
+			"id": 141,
+			"name": "Bullhead Court: Second Prize",
+			"region": "Bullhead Court",
+			"map": "Challenge02",
+			"code_name": "FlagGlobalChallenge02_Reward02",
+			"category": "Flag",
+			"groups": ["Bullhead Court", "Proving Ground Prizes", "Proving Ground Second Prizes"]
+		},
+		{
+			"id": 142,
+			"name": "Bullhead Court: First Prize",
+			"region": "Bullhead Court",
+			"map": "Challenge02",
+			"code_name": "FlagGlobalChallenge02_Reward03",
+			"category": "Flag",
+			"groups": ["Bullhead Court", "Proving Ground Prizes", "Proving Ground First Prizes"]
+		},
+		{
+			"id": 143,
+			"name": "Zulwood Grove: Third Prize",
+			"region": "Zulwood Grove",
+			"map": "Challenge07",
+			"code_name": "Shotgun_Plant",
+			"category": "Pickup",
+			"groups": ["Zulwood Grove", "Proving Ground Prizes", "Proving Ground Third Prizes"]
+		},
+		{
+			"id": 144,
+			"name": "Zulwood Grove: Second Prize",
+			"region": "Zulwood Grove",
+			"map": "Challenge07",
+			"code_name": "Flamethrower_Plant",
+			"category": "Pickup",
+			"groups": ["Zulwood Grove", "Proving Ground Prizes", "Proving Ground Second Prizes"]
+		},
+		{
+			"id": 145,
+			"name": "Zulwood Grove: First Prize",
+			"region": "Zulwood Grove",
+			"map": "Challenge07",
+			"code_name": "Shotgun_FullAuto",
+			"category": "Pickup",
+			"groups": ["Zulwood Grove", "Proving Ground Prizes", "Proving Ground First Prizes"]
+		},
+		{
+			"id": 146,
+			"name": "The Scrap Yard: Third Prize",
+			"region": "The Scrap Yard",
+			"map": "Challenge04",
+			"code_name": "Hammer_Plant",
+			"category": "Pickup",
+			"groups": ["The Scrap Yard", "Proving Ground Prizes", "Proving Ground Third Prizes"]
+		},
+		{
+			"id": 147,
+			"name": "The Scrap Yard: Second Prize",
+			"region": "The Scrap Yard",
+			"map": "Challenge04",
+			"code_name": "Cannon_Plant",
+			"category": "Pickup",
+			"groups": ["The Scrap Yard", "Proving Ground Prizes", "Proving Ground Second Prizes"]
+		},
+		{
+			"id": 148,
+			"name": "The Scrap Yard: First Prize",
+			"region": "The Scrap Yard",
+			"map": "Challenge04",
+			"code_name": "Hammer_GroundPound",
+			"category": "Pickup",
+			"groups": ["The Scrap Yard", "Proving Ground Prizes", "Proving Ground First Prizes"]
+		},
+		{
+			"id": 149,
+			"name": "Slinger Range: Third Prize",
+			"region": "Slinger Range",
+			"map": "Challenge10",
+			"code_name": "Revolvers_Plant",
+			"category": "Pickup",
+			"groups": ["Slinger Range", "Proving Ground Prizes", "Proving Ground Third Prizes"]
+		},
+		{
+			"id": 150,
+			"name": "Slinger Range: Second Prize",
+			"region": "Slinger Range",
+			"map": "Challenge10",
+			"code_name": "Longbow_Plant",
+			"category": "Pickup",
+			"groups": ["Slinger Range", "Proving Ground Prizes", "Proving Ground Second Prizes"]
+		},
+		{
+			"id": 151,
+			"name": "Slinger Range: First Prize",
+			"region": "Slinger Range",
+			"map": "Challenge10",
+			"code_name": "Revolvers_FullAuto",
+			"category": "Pickup",
+			"groups": ["Slinger Range", "Proving Ground Prizes", "Proving Ground First Prizes"]
+		},
+		{
+			"id": 152,
+			"name": "Camp Dauncy: Third Prize",
+			"region": "Camp Dauncy",
+			"map": "Challenge09",
+			"code_name": "Spear_Plant",
+			"category": "Pickup",
+			"groups": ["Camp Dauncy", "Proving Ground Prizes", "Proving Ground Third Prizes"]
+		},
+		{
+			"id": 153,
+			"name": "Camp Dauncy: Second Prize",
+			"region": "Camp Dauncy",
+			"map": "Challenge09",
+			"code_name": "Repeater_Plant",
+			"category": "Pickup",
+			"groups": ["Camp Dauncy", "Proving Ground Prizes", "Proving Ground Second Prizes"]
+		},
+		{
+			"id": 154,
+			"name": "Camp Dauncy: First Prize",
+			"region": "Camp Dauncy",
+			"map": "Challenge09",
+			"code_name": "Spear_Spin",
+			"category": "Pickup",
+			"groups": ["Camp Dauncy", "Proving Ground Prizes", "Proving Ground First Prizes"]
+		},
+		{
+			"id": 155,
+			"name": "Trigger Hill: Third Prize",
+			"region": "Trigger Hill",
+			"map": "Challenge05",
+			"code_name": "Rifle_Plant",
+			"category": "Pickup",
+			"groups": ["Trigger Hill", "Proving Ground Prizes", "Proving Ground Third Prizes"]
+		},
+		{
+			"id": 156,
+			"name": "Trigger Hill: Second Prize",
+			"region": "Trigger Hill",
+			"map": "Challenge05",
+			"code_name": "Shotgun_Plant",
+			"category": "Pickup",
+			"groups": ["Trigger Hill", "Proving Ground Prizes", "Proving Ground Second Prizes"]
+		},
+		{
+			"id": 157,
+			"name": "Trigger Hill: First Prize",
+			"region": "Trigger Hill",
+			"map": "Challenge05",
+			"code_name": "Rifle_LaserShot",
+			"category": "Pickup",
+			"groups": ["Trigger Hill", "Proving Ground Prizes", "Proving Ground First Prizes"]
+		},
+		{
+			"id": 158,
+			"name": "Grady Incinerator: Third Prize",
+			"region": "Grady Incinerator",
+			"map": "Challenge08",
+			"code_name": "Flamethrower_Plant",
+			"category": "Pickup",
+			"groups": ["Grady Incinerator", "Proving Ground Prizes", "Proving Ground Third Prizes"]
+		},
+		{
+			"id": 159,
+			"name": "Grady Incinerator: Second Prize",
+			"region": "Grady Incinerator",
+			"map": "Challenge08",
+			"code_name": "Machete_Plant",
+			"category": "Pickup",
+			"groups": ["Grady Incinerator", "Proving Ground Prizes", "Proving Ground Second Prizes"]
+		},
+		{
+			"id": 160,
+			"name": "Grady Incinerator: First Prize",
+			"region": "Grady Incinerator",
+			"map": "Challenge08",
+			"code_name": "Flamethrower_Nova",
+			"category": "Pickup",
+			"groups": ["Grady Incinerator", "Proving Ground Prizes", "Proving Ground First Prizes"]
+		},
+		{
+			"id": 161,
+			"name": "Boundless Bay: Third Prize",
+			"region": "Boundless Bay",
+			"map": "Challenge11",
+			"code_name": "Mortar_Plant",
+			"category": "Pickup",
+			"groups": ["Boundless Bay", "Proving Ground Prizes", "Proving Ground Third Prizes"]
+		},
+		{
+			"id": 162,
+			"name": "Boundless Bay: Second Prize",
+			"region": "Boundless Bay",
+			"map": "Challenge11",
+			"code_name": "Hammer_Plant",
+			"category": "Pickup",
+			"groups": ["Boundless Bay", "Proving Ground Prizes", "Proving Ground Second Prizes"]
+		},
+		{
+			"id": 163,
+			"name": "Boundless Bay: First Prize",
+			"region": "Boundless Bay",
+			"map": "Challenge11",
+			"code_name": "Mortar_MultiShot",
+			"category": "Pickup",
+			"groups": ["Boundless Bay", "Proving Ground Prizes", "Proving Ground First Prizes"]
+		},
+		{
+			"id": 164,
+			"name": "Mancer Observatory: Third Prize",
+			"region": "Mancer Observatory",
+			"map": "Challenge12",
+			"code_name": "Cannon_Plant",
+			"category": "Pickup",
+			"groups": ["Mancer Observatory", "Proving Ground Prizes", "Proving Ground Third Prizes"]
+		},
+		{
+			"id": 165,
+			"name": "Mancer Observatory: Second Prize",
+			"region": "Mancer Observatory",
+			"map": "Challenge12",
+			"code_name": "Mortar_Plant",
+			"category": "Pickup",
+			"groups": ["Mancer Observatory", "Proving Ground Prizes", "Proving Ground Second Prizes"]
+		},
+		{
+			"id": 166,
+			"name": "Mancer Observatory: First Prize",
+			"region": "Mancer Observatory",
+			"map": "Challenge12",
+			"code_name": "Cannon_RocketStorm",
+			"category": "Pickup",
+			"groups": ["Mancer Observatory", "Proving Ground Prizes", "Proving Ground First Prizes"]
+		},
+		{
+			"id": 167,
+			"name": "The True Distillery: Upgrade Reward 1",
+			"region": "The True Distillery",
+			"map": "ProtoTown03",
+			"code_name": "UpgradeRack",
+			"category": "Upgrade",
+			"groups": ["Building Upgrade Rewards"]
+		},
+		{
+			"id": 168,
+			"name": "The True Distillery: Upgrade Reward 2",
+			"region": "The True Distillery",
+			"map": "ProtoTown03",
+			"code_name": "UpgradeRack",
+			"category": "Upgrade",
+			"groups": ["Building Upgrade Rewards"]
+		},
+		{
+			"id": 169,
+			"name": "The True Distillery: Upgrade Reward 3",
+			"region": "The True Distillery",
+			"map": "ProtoTown03",
+			"code_name": "UpgradeRack",
+			"category": "Upgrade",
+			"groups": ["Building Upgrade Rewards"]
+		},
+		{
+			"id": 170,
+			"name": "The True Distillery: Upgrade Reward 4",
+			"region": "The True Distillery",
+			"map": "ProtoTown03",
+			"code_name": "UpgradeRack",
+			"category": "Upgrade",
+			"groups": ["Building Upgrade Rewards"]
+		},
+		{
+			"id": 171,
+			"name": "The True Distillery: Upgrade Reward 5",
+			"region": "The True Distillery",
+			"map": "ProtoTown03",
+			"code_name": "UpgradeRack",
+			"category": "Upgrade",
+			"groups": ["Building Upgrade Rewards"]
+		},
+		{
+			"id": 172,
+			"name": "The True Shrine: Upgrade Reward 1",
+			"region": "The True Shrine",
+			"map": "ProtoTown03",
+			"code_name": "EnemyUpgradeStructure",
+			"category": "Upgrade",
+			"groups": ["Building Upgrade Rewards"]
+		},
+		{
+			"id": 173,
+			"name": "The True Shrine: Upgrade Reward 2",
+			"region": "The True Shrine",
+			"map": "ProtoTown03",
+			"code_name": "EnemyUpgradeStructure",
+			"category": "Upgrade",
+			"groups": ["Building Upgrade Rewards"]
+		},
+		{
+			"id": 174,
+			"name": "The True Shrine: Upgrade Reward 3",
+			"region": "The True Shrine",
+			"map": "ProtoTown03",
+			"code_name": "EnemyUpgradeStructure",
+			"category": "Upgrade",
+			"groups": ["Building Upgrade Rewards"]
+		},
+		{
+			"id": 175,
+			"name": "The True Shrine: Upgrade Reward 4",
+			"region": "The True Shrine",
+			"map": "ProtoTown03",
+			"code_name": "EnemyUpgradeStructure",
+			"category": "Upgrade",
+			"groups": ["Building Upgrade Rewards"]
+		},
+		{
+			"id": 176,
+			"name": "The True Shrine: Upgrade Reward 5",
+			"region": "The True Shrine",
+			"map": "ProtoTown03",
+			"code_name": "EnemyUpgradeStructure",
+			"category": "Upgrade",
+			"groups": ["Building Upgrade Rewards"]
+		},
+		{
+			"id": 177,
+			"name": "The True Arsenal: Upgrade Reward 1",
+			"region": "The True Arsenal",
+			"map": "ProtoTown03",
+			"code_name": "WeaponRack",
+			"category": "Upgrade",
+			"groups": ["Building Upgrade Rewards"]
+		},
+		{
+			"id": 178,
+			"name": "The True Arsenal: Upgrade Reward 2",
+			"region": "The True Arsenal",
+			"map": "ProtoTown03",
+			"code_name": "WeaponRack",
+			"category": "Upgrade",
+			"groups": ["Building Upgrade Rewards"]
+		},
+		{
+			"id": 179,
+			"name": "The True Arsenal: Upgrade Reward 3",
+			"region": "The True Arsenal",
+			"map": "ProtoTown03",
+			"code_name": "WeaponRack",
+			"category": "Upgrade",
+			"groups": ["Building Upgrade Rewards"]
+		},
+		{
+			"id": 180,
+			"name": "The True Arsenal: Upgrade Reward 4",
+			"region": "The True Arsenal",
+			"map": "ProtoTown03",
+			"code_name": "WeaponRack",
+			"category": "Upgrade",
+			"groups": ["Building Upgrade Rewards"]
+		},
+		{
+			"id": 181,
+			"name": "The True Arsenal: Upgrade Reward 5",
+			"region": "The True Arsenal",
+			"map": "ProtoTown03",
+			"code_name": "WeaponRack",
+			"category": "Upgrade",
+			"groups": ["Building Upgrade Rewards"]
+		},
+		{
+			"id": 182,
+			"name": "The Monument: 7 Cores Reward 1",
+			"region": "The Broken Monument",
+			"map": "ProtoTown03",
+			"code_name": "7",
+			"category": "Cores",
+			"groups": ["Monument Rewards"]
+		},
+		{
+			"id": 183,
+			"name": "The Monument: 7 Cores Reward 2",
+			"region": "The Broken Monument",
+			"map": "ProtoTown03",
+			"code_name": "7",
+			"category": "Cores",
+			"groups": ["Monument Rewards"]
+		},
+		{
+			"id": 184,
+			"name": "The Monument: 7 Cores Reward 3",
+			"region": "The Broken Monument",
+			"map": "ProtoTown03",
+			"code_name": "7",
+			"category": "Cores",
+			"groups": ["Monument Rewards"]
+		},
+		{
+			"id": 185,
+			"name": "The Monument: 7 Cores Reward 4",
+			"region": "The Broken Monument",
+			"map": "ProtoTown03",
+			"code_name": "7",
+			"category": "Cores",
+			"groups": ["Monument Rewards"]
+		},
+		{
+			"id": 186,
+			"name": "The Monument: 7 Cores Reward 5",
+			"region": "The Broken Monument",
+			"map": "ProtoTown03",
+			"code_name": "7",
+			"category": "Cores",
+			"groups": ["Monument Rewards"]
+		},
+		{
+			"id": 187,
+			"name": "Lost-and-Found: Purchase 1",
+			"region": "The Lost-and-Found",
+			"map": "ProtoTown03",
+			"code_name": "PlayerOnHitWeapon",
+			"category": "Shop",
+			"groups": ["Lost-and-Found Purchases"]
+		},
+		{
+			"id": 188,
+			"name": "Lost-and-Found: Purchase 2",
+			"region": "The Lost-and-Found",
+			"map": "ProtoTown03",
+			"code_name": "PlusCounterDamage",
+			"category": "Shop",
+			"groups": ["Lost-and-Found Purchases"]
+		},
+		{
+			"id": 189,
+			"name": "Lost-and-Found: Purchase 3",
+			"region": "The Lost-and-Found",
+			"map": "ProtoTown03",
+			"code_name": "PotionCapacityAndPotency",
+			"category": "Shop",
+			"groups": ["Lost-and-Found Purchases"]
+		},
+		{
+			"id": 190,
+			"name": "Lost-and-Found: Purchase 4",
+			"region": "The Lost-and-Found",
+			"map": "ProtoTown03",
+			"code_name": "SpecialWeaponDamage",
+			"category": "Shop",
+			"groups": ["Lost-and-Found Purchases"]
+		},
+		{
+			"id": 191,
+			"name": "Lost-and-Found: Purchase 5",
+			"region": "The Lost-and-Found",
+			"map": "ProtoTown03",
+			"code_name": "Machete_BladeStorm",
+			"category": "Shop",
+			"groups": ["Lost-and-Found Purchases"]
+		},
+		{
+			"id": 192,
+			"name": "Lost-and-Found: Purchase 6",
+			"region": "The Lost-and-Found",
+			"map": "ProtoTown03",
+			"code_name": "Shotgun_BulletRain",
+			"category": "Shop",
+			"groups": ["Lost-and-Found Purchases"]
+		},
+		{
+			"id": 193,
+			"name": "Lost-and-Found: Purchase 7",
+			"region": "The Lost-and-Found",
+			"map": "ProtoTown03",
+			"code_name": "Revolvers_MagnumShot",
+			"category": "Shop",
+			"groups": ["Lost-and-Found Purchases"]
+		},
+		{
+			"id": 194,
+			"name": "Lost-and-Found: Purchase 8",
+			"region": "The Lost-and-Found",
+			"map": "ProtoTown03",
+			"code_name": "Spear_Jump",
+			"category": "Shop",
+			"groups": ["Lost-and-Found Purchases"]
+		},
+		{
+			"id": 195,
+			"name": "Lost-and-Found: Purchase 9",
+			"region": "The Lost-and-Found",
+			"map": "ProtoTown03",
+			"code_name": "Hammer_Plant",
+			"category": "Shop",
+			"groups": ["Lost-and-Found Purchases"]
+		},
+		{
+			"id": 196,
+			"name": "Lost-and-Found: Purchase 10",
+			"region": "The Lost-and-Found",
+			"map": "ProtoTown03",
+			"code_name": "Longbow_Plant",
+			"category": "Shop",
+			"groups": ["Lost-and-Found Purchases"]
+		},
+		{
+			"id": 197,
+			"name": "Lost-and-Found: Purchase 11",
+			"region": "The Lost-and-Found",
+			"map": "ProtoTown03",
+			"code_name": "Repeater_Plant",
+			"category": "Shop",
+			"groups": ["Lost-and-Found Purchases"]
+		},
+		{
+			"id": 198,
+			"name": "Lost-and-Found: Purchase 12",
+			"region": "The Lost-and-Found",
+			"map": "ProtoTown03",
+			"code_name": "Machete_Plant",
+			"category": "Shop",
+			"groups": ["Lost-and-Found Purchases"]
+		},
+		{
+			"id": 199,
+			"name": "Lost-and-Found: Purchase 13",
+			"region": "The Lost-and-Found",
+			"map": "ProtoTown03",
+			"code_name": "Shotgun_Plant",
+			"category": "Shop",
+			"groups": ["Lost-and-Found Purchases"]
+		},
+		{
+			"id": 200,
+			"name": "Lost-and-Found: Purchase 14",
+			"region": "The Lost-and-Found",
+			"map": "ProtoTown03",
+			"code_name": "Enemy_Health",
+			"category": "Shop",
+			"groups": ["Lost-and-Found Purchases"]
+		},
+		{
+			"id": 201,
+			"name": "Lost-and-Found: Purchase 15",
+			"region": "The Lost-and-Found",
+			"map": "ProtoTown03",
+			"code_name": "Enemy_Damage",
+			"category": "Shop",
+			"groups": ["Lost-and-Found Purchases"]
+		},
+		{
+			"id": 202,
+			"name": "True Lost-and-Found: Purchase 1",
+			"region": "The True Lost-and-Found",
+			"map": "ProtoTown03",
+			"code_name": "PlusArmor",
+			"category": "Shop",
+			"groups": ["Lost-and-Found Purchases"]
+		},
+		{
+			"id": 203,
+			"name": "True Lost-and-Found: Purchase 2",
+			"region": "The True Lost-and-Found",
+			"map": "ProtoTown03",
+			"code_name": "CounterHeal",
+			"category": "Shop",
+			"groups": ["Lost-and-Found Purchases"]
+		},
+		{
+			"id": 204,
+			"name": "True Lost-and-Found: Purchase 3",
+			"region": "The True Lost-and-Found",
+			"map": "ProtoTown03",
+			"code_name": "OnKillBuff",
+			"category": "Shop",
+			"groups": ["Lost-and-Found Purchases"]
+		},
+		{
+			"id": 205,
+			"name": "True Lost-and-Found: Purchase 4",
+			"region": "The True Lost-and-Found",
+			"map": "ProtoTown03",
+			"code_name": "LifeSteal",
+			"category": "Shop",
+			"groups": ["Lost-and-Found Purchases"]
+		},
+		{
+			"id": 206,
+			"name": "True Lost-and-Found: Purchase 5",
+			"region": "The True Lost-and-Found",
+			"map": "ProtoTown03",
+			"code_name": "Rifle_StickyBomb",
+			"category": "Shop",
+			"groups": ["Lost-and-Found Purchases"]
+		},
+		{
+			"id": 207,
+			"name": "True Lost-and-Found: Purchase 6",
+			"region": "The True Lost-and-Found",
+			"map": "ProtoTown03",
+			"code_name": "Flamethrower_Whirlwind",
+			"category": "Shop",
+			"groups": ["Lost-and-Found Purchases"]
+		},
+		{
+			"id": 208,
+			"name": "True Lost-and-Found: Purchase 7",
+			"region": "The True Lost-and-Found",
+			"map": "ProtoTown03",
+			"code_name": "Mortar_SummonTurret",
+			"category": "Shop",
+			"groups": ["Lost-and-Found Purchases"]
+		},
+		{
+			"id": 209,
+			"name": "True Lost-and-Found: Purchase 8",
+			"region": "The True Lost-and-Found",
+			"map": "ProtoTown03",
+			"code_name": "Cannon_Bomblettes",
+			"category": "Shop",
+			"groups": ["Lost-and-Found Purchases"]
+		},
+		{
+			"id": 210,
+			"name": "True Lost-and-Found: Purchase 9",
+			"region": "The True Lost-and-Found",
+			"map": "ProtoTown03",
+			"code_name": "Revolvers_Plant",
+			"category": "Shop",
+			"groups": ["Lost-and-Found Purchases"]
+		},
+		{
+			"id": 211,
+			"name": "True Lost-and-Found: Purchase 10",
+			"region": "The True Lost-and-Found",
+			"map": "ProtoTown03",
+			"code_name": "Spear_Plant",
+			"category": "Shop",
+			"groups": ["Lost-and-Found Purchases"]
+		},
+		{
+			"id": 212,
+			"name": "True Lost-and-Found: Purchase 11",
+			"region": "The True Lost-and-Found",
+			"map": "ProtoTown03",
+			"code_name": "Rifle_Plant",
+			"category": "Shop",
+			"groups": ["Lost-and-Found Purchases"]
+		},
+		{
+			"id": 213,
+			"name": "True Lost-and-Found: Purchase 12",
+			"region": "The True Lost-and-Found",
+			"map": "ProtoTown03",
+			"code_name": "Flamethrower_Plant",
+			"category": "Shop",
+			"groups": ["Lost-and-Found Purchases"]
+		},
+		{
+			"id": 214,
+			"name": "True Lost-and-Found: Purchase 13",
+			"region": "The True Lost-and-Found",
+			"map": "ProtoTown03",
+			"code_name": "Mortar_Plant",
+			"category": "Shop",
+			"groups": ["Lost-and-Found Purchases"]
+		},
+		{
+			"id": 215,
+			"name": "True Lost-and-Found: Purchase 14",
+			"region": "The True Lost-and-Found",
+			"map": "ProtoTown03",
+			"code_name": "Cannon_Plant",
+			"category": "Shop",
+			"groups": ["Lost-and-Found Purchases"]
+		},
+		{
+			"id": 216,
+			"name": "True Lost-and-Found: Purchase 15",
+			"region": "The True Lost-and-Found",
+			"map": "ProtoTown03",
+			"code_name": "Enemy_TouchWeapon",
+			"category": "Shop",
+			"groups": ["Lost-and-Found Purchases"]
+		},
+		{
+			"id": 217,
+			"name": "True Lost-and-Found: Purchase 16",
+			"region": "The True Lost-and-Found",
+			"map": "ProtoTown03",
+			"code_name": "Enemy_Slow",
+			"category": "Shop",
+			"groups": ["Lost-and-Found Purchases"]
+		}
+	],
+	"entrances": [
+		{
+			"name": "Fly to Wharf District",
+			"source": "The Bastion",
+			"destination": "Wharf District",
+			"rules": [
+				{"rule": "Has", "args": {"item_name": "Wharf District"}},
+				{"rule": "HasGroup", "args": {"item_name_group": "Weapons"}}
+			]
+		},
+		{
+			"name": "Fly to Workmen Ward",
+			"source": "The Bastion",
+			"destination": "Workmen Ward",
+			"rules": [
+				{"rule": "Has", "args": {"item_name": "The Workmen Ward"}},
+				{"rule": "HasGroup", "args": {"item_name_group": "Weapons"}}
+			]
+		},
+		{
+			"name": "Fly to The Melting Pot",
+			"source": "The Bastion",
+			"destination": "The Melting Pot",
+			"rules": [
+				{"rule": "Has", "args": {"item_name": "The Melting Pot"}},
+				{"rule": "HasGroup", "args": {"item_name_group": "Weapons"}}
+			]
+		},
+		{
+			"name": "Fly to The Sundown Path",
+			"source": "The Bastion",
+			"destination": "The Sundown Path",
+			"rules": [
+				{"rule": "Has", "args": {"item_name": "The Sundown Path"}},
+				{"rule": "HasGroup", "args": {"item_name_group": "Weapons"}}
+			]
+		},
+		{
+			"name": "Fly to The Hanging Gardens",
+			"source": "The Bastion",
+			"destination": "The Hanging Gardens",
+			"rules": [
+				{"rule": "Has", "args": {"item_name": "The Hanging Gardens"}},
+				{"rule": "HasGroup", "args": {"item_name_group": "Weapons"}}
+			]
+		},
+		{
+			"name": "Fly to Pyth Orchard",
+			"source": "The Bastion",
+			"destination": "Pyth Orchard",
+			"rules": [
+				{"rule": "Has", "args": {"item_name": "Pyth Orchard"}},
+				{"rule": "HasGroup", "args": {"item_name_group": "Weapons"}}
+			]
+		},
+		{
+			"name": "Fly to Cinderbrick Fort",
+			"source": "The Bastion",
+			"destination": "Cinderbrick Fort",
+			"rules": [
+				{"rule": "Has", "args": {"item_name": "Cinderbrick Fort"}},
+				{"rule": "HasGroup", "args": {"item_name_group": "Weapons"}}
+			]
+		},
+		{
+			"name": "Fly to Langston River",
+			"source": "The Bastion",
+			"destination": "Langston River",
+			"rules": [
+				{"rule": "Has", "args": {"item_name": "Langston River"}},
+				{"rule": "HasGroup", "args": {"item_name_group": "Weapons"}}
+			]
+		},
+		{
+			"name": "Fly to Prosper Bluff",
+			"source": "The Bastion",
+			"destination": "Prosper Bluff",
+			"rules": [
+				{"rule": "Has", "args": {"item_name": "Prosper Bluff"}},
+				{"rule": "HasGroup", "args": {"item_name_group": "Weapons"}}
+			]
+		},
+		{
+			"name": "Fly to The Wild Outskirts",
+			"source": "The Bastion",
+			"destination": "The Wild Outskirts",
+			"rules": [
+				{"rule": "Has", "args": {"item_name": "The Wild Outskirts"}},
+				{"rule": "HasGroup", "args": {"item_name_group": "Weapons"}}
+			]
+		},
+		{
+			"name": "Fly to Jawson's Bog",
+			"source": "The Bastion",
+			"destination": "Jawson's Bog",
+			"rules": [
+				{"rule": "Has", "args": {"item_name": "Jawson's Bog"}},
+				{"rule": "HasGroup", "args": {"item_name_group": "Weapons"}}
+			]
+		},
+		{
+			"name": "Fly to Roathus Lagoon",
+			"source": "The Bastion",
+			"destination": "Roathus Lagoon",
+			"rules": [
+				{"rule": "Has", "args": {"item_name": "Roathus Lagoon"}},
+				{"rule": "HasGroup", "args": {"item_name_group": "Weapons"}}
+			]
+		},
+		{
+			"name": "Fly to Point Lemaign",
+			"source": "The Bastion",
+			"destination": "Point Lemaign",
+			"rules": [
+				{"rule": "Has", "args": {"item_name": "Point Lemaign"}},
+				{"rule": "HasGroup", "args": {"item_name_group": "Weapons"}}
+			]
+		},
+		{
+			"name": "Fly to Colford Cauldron",
+			"source": "The Bastion",
+			"destination": "Colford Cauldron",
+			"rules": [
+				{"rule": "Has", "args": {"item_name": "Colford Cauldron"}},
+				{"rule": "HasGroup", "args": {"item_name_group": "Weapons"}}
+			]
+		},
+		{
+			"name": "Fly to Mount Zand",
+			"source": "The Bastion",
+			"destination": "Mount Zand",
+			"rules": [
+				{"rule": "Has", "args": {"item_name": "Mount Zand"}},
+				{"rule": "HasGroup", "args": {"item_name_group": "Weapons"}}
+			]
+		},
+		{
+			"name": "Fly to Burstone Quarry",
+			"source": "The Bastion",
+			"destination": "Burstone Quarry",
+			"rules": [
+				{"rule": "Has", "args": {"item_name": "Burstone Quarry"}},
+				{"rule": "HasGroup", "args": {"item_name_group": "Weapons"}}
+			]
+		},
+		{
+			"name": "Fly to Urzendra Gate",
+			"source": "The Bastion",
+			"destination": "Urzendra Gate",
+			"rules": [
+				{"rule": "Has", "args": {"item_name": "Urzendra Gate"}},
+				{"rule": "HasGroup", "args": {"item_name_group": "Ranged Weapons"}}
+			]
+		},
+		{
+			"name": "Fly to Zulten's Hollow",
+			"source": "The Bastion",
+			"destination": "Zulten's Hollow",
+			"rules": [
+				{"rule": "Has", "args": {"item_name": "Zulten's Hollow"}},
+				{"rule": "HasGroup", "args": {"item_name_group": "Weapons"}}
+			]
+		},
+		{
+			"name": "Fly to The Tazal Terminals",
+			"source": "The Bastion",
+			"destination": "The Tazal Terminals",
+			"rules": [
+				{"rule": "Has", "args": {"item_name": "The Tazal Terminals"}},
+				{"rule": "HasGroup", "args": {"item_name_group": "Weapons"}}
+			]
+		},
+		{
+			"name": "Fly to Breaker Barracks",
+			"source": "The Bastion",
+			"destination": "Breaker Barracks",
+			"rules": [
+				{"rule": "Has", "args": {"item_name": "Breaker Barracks"}}
+			]
+		},
+		{
+			"name": "Fly to Windbag Ranch",
+			"source": "The Bastion",
+			"destination": "Windbag Ranch",
+			"rules": [
+				{"rule": "Has", "args": {"item_name": "Windbag Ranch"}}
+			]
+		},
+		{
+			"name": "Fly to Trapper Shingle",
+			"source": "The Bastion",
+			"destination": "Trapper Shingle",
+			"rules": [
+				{"rule": "Has", "args": {"item_name": "Trapper Shingle"}}
+			]
+		},
+		{
+			"name": "Fly to Bullhead Court",
+			"source": "The Bastion",
+			"destination": "Bullhead Court",
+			"rules": [
+				{"rule": "Has", "args": {"item_name": "Bullhead Court"}}
+			]
+		},
+		{
+			"name": "Fly to Zulwood Grove",
+			"source": "The Bastion",
+			"destination": "Zulwood Grove",
+			"rules": [
+				{"rule": "Has", "args": {"item_name": "Zulwood Grove"}}
+			]
+		},
+		{
+			"name": "Fly to The Scrap Yard",
+			"source": "The Bastion",
+			"destination": "The Scrap Yard",
+			"rules": [
+				{"rule": "Has", "args": {"item_name": "The Scrap Yard"}}
+			]
+		},
+		{
+			"name": "Fly to Slinger Range",
+			"source": "The Bastion",
+			"destination": "Slinger Range",
+			"rules": [
+				{"rule": "Has", "args": {"item_name": "Slinger Range"}}
+			]
+		},
+		{
+			"name": "Fly to Camp Dauncy",
+			"source": "The Bastion",
+			"destination": "Camp Dauncy",
+			"rules": [
+				{"rule": "Has", "args": {"item_name": "Camp Dauncy"}}
+			]
+		},
+		{
+			"name": "Fly to Trigger Hill",
+			"source": "The Bastion",
+			"destination": "Trigger Hill",
+			"rules": [
+				{"rule": "Has", "args": {"item_name": "Trigger Hill"}}
+			]
+		},
+		{
+			"name": "Fly to Grady Incinerator",
+			"source": "The Bastion",
+			"destination": "Grady Incinerator",
+			"rules": [
+				{"rule": "Has", "args": {"item_name": "Grady Incinerator"}}
+			]
+		},
+		{
+			"name": "Fly to Boundless Bay",
+			"source": "The Bastion",
+			"destination": "Boundless Bay",
+			"rules": [
+				{"rule": "Has", "args": {"item_name": "Boundless Bay"}}
+			]
+		},
+		{
+			"name": "Fly to Mancer Observatory",
+			"source": "The Bastion",
+			"destination": "Mancer Observatory",
+			"rules": [
+				{"rule": "Has", "args": {"item_name": "Mancer Observatory"}}
+			]
+		},
+		{
+			"name": "Enter The Kid's Dream",
+			"source": "The Bastion",
+			"destination": "The Kid's Dream",
+			"rules": [
+				{"rule": "Has", "args": {"item_name": "Zulf's Pipe"}}
+			]
+		},
+		{
+			"name": "Enter The Singer's Dream",
+			"source": "The Bastion",
+			"destination": "The Singer's Dream",
+			"rules": [
+				{"rule": "Has", "args": {"item_name": "Zia's Stockpot"}}
+			]
+		},
+		{
+			"name": "Enter The Survivor's Dream",
+			"source": "The Bastion",
+			"destination": "The Survivor's Dream",
+			"rules": [
+				{"rule": "Has", "args": {"item_name": "The Kid's Bedroll"}}
+			]
+		},
+		{
+			"name": "Enter The Stranger's Dream",
+			"source": "The Bastion",
+			"destination": "The Stranger's Dream",
+			"rules": [
+				{"rule": "Has", "args": {"item_name": "History Books"}}
+			]
+		},
+		{
+			"name": "Build the Lost-and-Found",
+			"source": "The Bastion",
+			"destination": "The Lost-and-Found",
+			"rules": [
+				{"rule": "Has", "args": {"item_name": "The Lost-and-Found"}},
+				{"rule": "Has", "args": {"item_name": "Monument Core", "count": 6}}
+			]
+		},
+		{
+			"name": "Upgrade the Lost-and-Found",
+			"source": "The Lost-and-Found",
+			"destination": "The True Lost-and-Found",
+			"rules": [
+				{"rule": "Has", "args": {"item_name": "Monument Shard", "count": 6}}
+			]
+		},
+		{
+			"name": "Upgrade the Distillery",
+			"source": "The Bastion",
+			"destination": "The True Distillery",
+			"rules": [
+				{"rule": "Has", "args": {"item_name": "The Distillery"}},
+				{"rule": "Has", "args": {"item_name": "Monument Core", "count": 6}},
+				{"rule": "Has", "args": {"item_name": "Monument Shard", "count": 6}}
+			]
+		},
+		{
+			"name": "Upgrade the Shrine",
+			"source": "The Bastion",
+			"destination": "The True Shrine",
+			"rules": [
+				{"rule": "Has", "args": {"item_name": "The Shrine"}},
+				{"rule": "Has", "args": {"item_name": "Monument Core", "count": 6}},
+				{"rule": "Has", "args": {"item_name": "Monument Shard", "count": 6}}
+			]
+		},
+		{
+			"name": "Upgrade the Arsenal",
+			"source": "The Bastion",
+			"destination": "The True Arsenal",
+			"rules": [
+				{"rule": "Has", "args": {"item_name": "The Arsenal"}},
+				{"rule": "Has", "args": {"item_name": "Monument Core", "count": 6}},
+				{"rule": "Has", "args": {"item_name": "Monument Shard", "count": 6}}
+			]
+		},
+		{
+			"name": "Break the Monument",
+			"source": "The Bastion",
+			"destination": "The Broken Monument",
+			"rules": [
+				{"rule": "Has", "args": {"item_name": "Monument Core", "count": 7}}
+			]
+		},
+		{
+			"name": "Complete the Monument",
+			"source": "The Bastion",
+			"destination": "The Monument",
+			"rules": [
+				{"rule": "Has", "args": {"item_name": "Monument Core", "count": 7}},
+				{"rule": "Has", "args": {"item_name": "Monument Shard", "count": 7}},
+				{"rule": "HasGroupUnique", "args": {"item_name_group": "Buildings", "count": 6}}
+			]
+		}
+	],
+	"rules": [
+		{
+			"locations": ["The Bastion: Fractured Monument"],
+			"rules": [
+				{"rule": "CanReachRegion", "args": {"region_name": "The Wild Outskirts"}}
+			]
+		},
+		{
+			"locations": ["Lost-and-Found: Purchase 1", "Lost-and-Found: Purchase 2"],
+			"rules": [
+				{"rule": "HasGroup", "args": {"item_name_group": "Weapons"}},
+				{"rule": "HasGroupUnique", "args": {"item_name_group": "Story Levels", "count": 1}}
+			]
+		},
+		{
+			"locations": ["Lost-and-Found: Purchase 3", "Lost-and-Found: Purchase 4"],
+			"rules": [
+				{"rule": "HasGroup", "args": {"item_name_group": "Weapons"}},
+				{"rule": "HasGroupUnique", "args": {"item_name_group": "Story Levels", "count": 2}}
+			]
+		},
+		{
+			"locations": ["Lost-and-Found: Purchase 5", "Lost-and-Found: Purchase 6"],
+			"rules": [
+				{"rule": "HasGroup", "args": {"item_name_group": "Weapons"}},
+				{"rule": "HasGroupUnique", "args": {"item_name_group": "Story Levels", "count": 3}}
+			]
+		},
+		{
+			"locations": ["Lost-and-Found: Purchase 7", "Lost-and-Found: Purchase 8"],
+			"rules": [
+				{"rule": "HasGroup", "args": {"item_name_group": "Weapons"}},
+				{"rule": "HasGroupUnique", "args": {"item_name_group": "Story Levels", "count": 4}}
+			]
+		},
+		{
+			"locations": ["Lost-and-Found: Purchase 9", "Lost-and-Found: Purchase 10"],
+			"rules": [
+				{"rule": "HasGroup", "args": {"item_name_group": "Weapons"}},
+				{"rule": "HasGroupUnique", "args": {"item_name_group": "Story Levels", "count": 5}}
+			]
+		},
+		{
+			"locations": ["Lost-and-Found: Purchase 11", "Lost-and-Found: Purchase 12"],
+			"rules": [
+				{"rule": "HasGroup", "args": {"item_name_group": "Weapons"}},
+				{"rule": "HasGroupUnique", "args": {"item_name_group": "Story Levels", "count": 6}}
+			]
+		},
+		{
+			"locations": ["Lost-and-Found: Purchase 13", "Lost-and-Found: Purchase 14"],
+			"rules": [
+				{"rule": "HasGroup", "args": {"item_name_group": "Weapons"}},
+				{"rule": "HasGroupUnique", "args": {"item_name_group": "Story Levels", "count": 7}}
+			]
+		},
+		{
+			"locations": ["Lost-and-Found: Purchase 15", "True Lost-and-Found: Purchase 1"],
+			"rules": [
+				{"rule": "HasGroup", "args": {"item_name_group": "Weapons"}},
+				{"rule": "HasGroupUnique", "args": {"item_name_group": "Story Levels", "count": 8}}
+			]
+		},
+		{
+			"locations": ["True Lost-and-Found: Purchase 2", "True Lost-and-Found: Purchase 3"],
+			"rules": [
+				{"rule": "HasGroup", "args": {"item_name_group": "Weapons"}},
+				{"rule": "HasGroupUnique", "args": {"item_name_group": "Story Levels", "count": 9}}
+			]
+		},
+		{
+			"locations": ["True Lost-and-Found: Purchase 4", "True Lost-and-Found: Purchase 5"],
+			"rules": [
+				{"rule": "HasGroup", "args": {"item_name_group": "Weapons"}},
+				{"rule": "HasGroupUnique", "args": {"item_name_group": "Story Levels", "count": 10}}
+			]
+		},
+		{
+			"locations": ["True Lost-and-Found: Purchase 6", "True Lost-and-Found: Purchase 7"],
+			"rules": [
+				{"rule": "HasGroup", "args": {"item_name_group": "Weapons"}},
+				{"rule": "HasGroupUnique", "args": {"item_name_group": "Story Levels", "count": 11}}
+			]
+		},
+		{
+			"locations": ["True Lost-and-Found: Purchase 8", "True Lost-and-Found: Purchase 9"],
+			"rules": [
+				{"rule": "HasGroup", "args": {"item_name_group": "Weapons"}},
+				{"rule": "HasGroupUnique", "args": {"item_name_group": "Story Levels", "count": 12}}
+			]
+		},
+		{
+			"locations": ["True Lost-and-Found: Purchase 10", "True Lost-and-Found: Purchase 11"],
+			"rules": [
+				{"rule": "HasGroup", "args": {"item_name_group": "Weapons"}},
+				{"rule": "HasGroupUnique", "args": {"item_name_group": "Story Levels", "count": 13}}
+			]
+		},
+		{
+			"locations": ["True Lost-and-Found: Purchase 12", "True Lost-and-Found: Purchase 13"],
+			"rules": [
+				{"rule": "HasGroup", "args": {"item_name_group": "Weapons"}},
+				{"rule": "HasGroupUnique", "args": {"item_name_group": "Story Levels", "count": 14}}
+			]
+		},
+		{
+			"locations": ["True Lost-and-Found: Purchase 14", "True Lost-and-Found: Purchase 15"],
+			"rules": [
+				{"rule": "HasGroup", "args": {"item_name_group": "Weapons"}},
+				{"rule": "HasGroupUnique", "args": {"item_name_group": "Story Levels", "count": 15}}
+			]
+		},
+		{
+			"locations": ["True Lost-and-Found: Purchase 16"],
+			"rules": [
+				{"rule": "HasGroup", "args": {"item_name_group": "Weapons"}},
+				{"rule": "HasGroupUnique", "args": {"item_name_group": "Story Levels", "count": 16}}
+			]
+		}
+	]
+}

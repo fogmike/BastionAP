@@ -1,0 +1,6 @@
+/BastionData/
+/ModCode/bin/
+/ModCode/obj/
+/ModCode/Releases/
+*.apworld
+__pycache__/

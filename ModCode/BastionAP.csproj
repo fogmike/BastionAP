@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Lib.Harmony" Version="2.*" />
+    <PackageReference Include="Archipelago.MultiClient.Net" Version="6.7.0" />
+	<None Include="..\APWorld\bastion\apdata.json" Link="apdata.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
