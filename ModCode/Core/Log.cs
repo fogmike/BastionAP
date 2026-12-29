@@ -8,7 +8,7 @@ namespace BastionAP
 	internal static class Log
 	{
 		private static readonly object Gate = new object();
-		private static readonly string LogPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "BastionAP.log");
+		private static readonly string LogPath = Path.Combine(Paths.ModFolder, "BastionAP.log");
 
 		// The last error from each guarded task, so a repeating one is written once.
 		private static readonly Dictionary<string, string> Failures = new Dictionary<string, string>();

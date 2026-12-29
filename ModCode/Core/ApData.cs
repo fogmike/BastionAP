@@ -121,10 +121,10 @@ namespace BastionAP
 			}
 		}
 
-		// Actual method to read the file. Assumes the apdata.json is in the same folder as BastionAP.exe. 
+		// Actual method to read the file. Assumes the apdata.json is in the BastionAP folder. 
 		public static void Load()
 		{
-			string path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "apdata.json");
+			string path = Path.Combine(Paths.ModFolder, "apdata.json");
 			JObject root = JObject.Parse(File.ReadAllText(path));
 			Hash = Fingerprint(File.ReadAllBytes(path));
 

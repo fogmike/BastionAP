@@ -353,7 +353,7 @@ namespace BastionAP
 
 		private static string FileFor(string run)
 		{
-			return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "BastionAP.saves", run + ".json");
+			return Path.Combine(Paths.ModFolder, "BastionAP.saves", run + ".json");
 		}
 
 		// Call only while holding Gate.
@@ -414,7 +414,7 @@ namespace BastionAP
 
 		private static Dictionary<string, string> LoadSettings()
 		{
-			string path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "BastionAP.cfg");
+			string path = Path.Combine(Paths.ModFolder, "BastionAP.cfg");
 			if (!File.Exists(path))
 			{
 				File.WriteAllLines(path, new[]

@@ -1,22 +1,39 @@
 using System;
 using System.IO;
 using System.Reflection;
+using System.Runtime.CompilerServices;
 
 namespace BastionAP
 {
 	internal static class Program
 	{
 		// This launcher must sit in the Bastion install folder, next to Bastion.exe, so that the game finds its DLLs and Content folder as usual.
+		// The mod's own DLLs are in the BastionAP folder, so we have to say where to find them before anything uses them.
 		[STAThread]
 		private static void Main(string[] args)
 		{
+			AppDomain.CurrentDomain.AssemblyResolve += FindModAssembly;
+			Run(args);
+		}
+
+		// Called by .NET when it cannot find a DLL itself. Returning null means "not one of ours".
+		private static Assembly FindModAssembly(object sender, ResolveEventArgs missing)
+		{
+			string file = Path.Combine(Paths.ModFolder, new AssemblyName(missing.Name).Name + ".dll");
+			return File.Exists(file) ? Assembly.LoadFrom(file) : null;
+		}
+
+		// Kept separate from Main, and never merged into it, so that no DLL is needed before the line above has run.
+		[MethodImpl(MethodImplOptions.NoInlining)]
+		private static void Run(string[] args)
+		{
 			try
 			{
-				string folder = AppDomain.CurrentDomain.BaseDirectory;
+				string folder = Paths.GameFolder;
 				Directory.SetCurrentDirectory(folder);
-				// Tells Steam which game this is, as we aren't launched from the Steam library.
-				string appIdFile = Path.Combine(folder, "steam_appid.txt");
-				if (!File.Exists(appIdFile)) File.WriteAllText(appIdFile, "107100");
+				// Tells Steam which game this is (107100 is Bastion), as we aren't launched from the Steam library.
+				Environment.SetEnvironmentVariable("SteamAppId", "107100");
+				Directory.CreateDirectory(Paths.ModFolder);
 				// Wipe the old log whenever the game is freshly started.
 				Log.Clear();
 	
@@ -39,8 +56,9 @@ namespace BastionAP
 			catch (Exception ex)
 			{
 				Console.WriteLine(ex);
+				Directory.CreateDirectory(Paths.ModFolder);
 				File.WriteAllText(
-					Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "BastionAP-error.log"),
+					Path.Combine(Paths.ModFolder, "BastionAP-error.log"),
 					ex.ToString());
 			}
 

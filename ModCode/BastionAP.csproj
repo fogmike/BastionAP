@@ -9,4 +9,13 @@
     <PackageReference Include="Archipelago.MultiClient.Net" Version="6.7.0" />
 	<None Include="..\APWorld\bastion\apdata.json" Link="apdata.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
+
+  <!-- After each build, lays out the files as a player needs them, in Releases\Game. -->
+  <Target Name="LayOutRelease" AfterTargets="Build">
+    <ItemGroup>
+      <ModFiles Include="$(OutDir)*.dll;$(OutDir)apdata.json" />
+    </ItemGroup>
+    <Copy SourceFiles="$(OutDir)BastionAP.exe" DestinationFolder="Releases\Game" />
+    <Copy SourceFiles="@(ModFiles)" DestinationFolder="Releases\Game\BastionAP" />
+  </Target>
 </Project>
