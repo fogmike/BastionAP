@@ -25,8 +25,9 @@ namespace BastionAP
 		private const string NarrationBank = "Content\\Audio\\ProtoIntro01WaveBank.xwb";
 
 		// The parts of the game's data and sound systems that it keeps private.
-		private static FieldInfo conversations, texts, audioManager, audioEngine;
+		private static FieldInfo conversations, texts, audioManager, audioEngine, waveBanks;
 		private static AudioEngine loadedFor;
+		private static WaveBank narration;
 
 		public static void Apply()
 		{
@@ -34,6 +35,11 @@ namespace BastionAP
 			texts = Game.Field(typeof(GameDataManager), "m_textData");
 			audioManager = Game.Field(typeof(AudioManager), "audioManager");
 			audioEngine = Game.Field(typeof(AudioManager), "audioEngine");
+			waveBanks = Game.Field(typeof(AudioEngine), "Wavebanks");
+
+			// The game releases its own sounds when the sound system shuts down, so release ours just before.
+			Game.Patch(Game.Method(typeof(AudioManager), "Dispose", new[] { typeof(bool) }), typeof(StartingItems),
+				prefix: nameof(BeforeSoundShutdown));
 
 			// Patch methods the game calls when loading conversation topics, to run some extra code of our own beforehand to inject the bonus topic.
 			Game.Patch(Game.Method(typeof(Interact), nameof(Interact.checkNextConversation)), typeof(StartingItems),
@@ -106,7 +112,7 @@ namespace BastionAP
 				loadedFor = engine;
 
 				// The bank adds itself to the engine and loads in the background.
-				new WaveBank(engine, NarrationBank);
+				narration = new WaveBank(engine, NarrationBank);
 				Log.Write("Loaded the narration for the starting items.");
 			}
 			catch (Exception ex)
@@ -114,6 +120,22 @@ namespace BastionAP
 				// The topic still works, without its line.
 				Log.Write("Starting items narration FAILED: " + ex);
 			}
+		}
+
+		// The game crashes on exit if a sound bank it does not know about is still loaded at this point.
+		private static void BeforeSoundShutdown()
+		{
+			if (narration == null) return;
+
+			WaveBank bank = narration;
+			AudioEngine engine = loadedFor;
+			narration = null;
+			loadedFor = null;
+
+			// Releasing it can fail if it had not finished loading.
+			Log.Guard("Releasing the narration", bank.Dispose);
+			// Make sure it is off the list either way, as that is what causes the crash.
+			Log.Guard("Removing the narration", () => ((List<WaveBank>)waveBanks.GetValue(engine)).Remove(bank));
 		}
 	}
 }
