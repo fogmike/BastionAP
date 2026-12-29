@@ -78,8 +78,8 @@ namespace BastionAP
 				if (map == "Scenes02" && !Game.HasFlag("GLOBAL_SCRIPTS", "FlagGlobalCompleteScenes02")) return;
 
 				Log.Write("Level completed: " + map + " (IDs: " + string.Join(", ", ids) + ")");
-				// Record the locations as having been checked. 
-				foreach (long id in ids) ApClient.Check(id);
+				// Record the locations as done. 
+				foreach (long id in ids) ApClient.SendLocation(id);
 			});
 		}
 	}

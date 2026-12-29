@@ -80,7 +80,7 @@ namespace BastionAP
 			// Challenges lend a set loadout, so leave it alone until the player is out. Still check the Milestones anyway during this part.
 			if (Maps.Current.StartsWith("Challenge"))
 			{
-				Log.Guard("Checking milestones", Milestones.Check);
+				Log.Guard("Checking milestones", Milestones.Update);
 				return;
 			}
 	
@@ -90,7 +90,7 @@ namespace BastionAP
 
 			Log.Guard("Linking the save", ApClient.SyncSave);
 			// Parse the save data and look for any reached Milestones (sending locations if they've been cleared). 
-			Log.Guard("Checking milestones", Milestones.Check);
+			Log.Guard("Checking milestones", Milestones.Update);
 			// Get a copy of the list of received AP Items, maintained by the ApClient code. 
 			long[] received = ApClient.ReceivedItems();
 

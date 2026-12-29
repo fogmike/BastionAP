@@ -15,8 +15,8 @@ namespace BastionAP
 		{
 			ApClient.ReadSaveRun = () => Flags(RunPrefix).FirstOrDefault();
 			ApClient.WriteSaveRun = run => Game.SetFlag(FlagSet, RunPrefix + run);
-			ApClient.ReadSaveChecks = () => Flags(LocationPrefix).Select(long.Parse).ToArray();
-			ApClient.WriteSaveCheck = id => Game.SetFlag(FlagSet, LocationPrefix + id);
+			ApClient.ReadSaveLocations = () => Flags(LocationPrefix).Select(long.Parse).ToArray();
+			ApClient.WriteSaveLocation = id => Game.SetFlag(FlagSet, LocationPrefix + id);
 		}
 
 		// The rest of each flag starting with the prefix.

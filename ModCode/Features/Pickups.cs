@@ -36,8 +36,8 @@ namespace BastionAP
 				if (!ApData.TryGetPickup(Maps.Current, name, out id)) return;
 
 				Log.Write("Location found: " + Maps.Current + "/" + name + " (ID: " + id + ")");
-				// Record the location as having been checked. 
-				ApClient.Check(id);
+				// Record the location as done. 
+				ApClient.SendLocation(id);
 				// Now that the pickup did what we want, interfere with the game's default pickup behaviour, to prevent getting the vanilla item as well. 
 				// The BlockReward method will render the game's normal onUsed mechanically impotent. It will still fire, giving us the usual animations/sounds/etc. 
 				// After the below BlockReward call, BeforeUsed exits, so the game's onUsed happens next. 
@@ -45,7 +45,7 @@ namespace BastionAP
 			}
 			catch (Exception ex)
 			{
-				Log.Write("Check detection FAILED: " + ex);
+				Log.Write("Location detection FAILED: " + ex);
 			}
 		}
 

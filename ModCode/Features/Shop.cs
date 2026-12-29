@@ -56,7 +56,7 @@ namespace BastionAP
 					if (slot.Region == UpgradedRegion && !upgraded) continue;
 
 					// Don't show slots that the server or our internal AP state has marked as completed, to avoid e.g. wasting money on !collected locations.
-					if (ApClient.IsChecked(slot.Id)) continue;
+					if (ApClient.IsLocationDone(slot.Id)) continue;
 
 					// Hidden until logic expects the player to be able to buy it; increment a counter just for logging.
 					if (!ApData.IsOpen(slot, received))
@@ -153,7 +153,7 @@ namespace BastionAP
 			if (!ApData.ShopSlots.TryGetValue(__0, out slot)) return true;
 
 			Log.Write("Location bought: " + slot.Name + " (" + slot.Id + ")");
-			ApClient.Check(slot.Id);
+			ApClient.SendLocation(slot.Id);
 			__result = 0;
 			// Block the game's own code for buying the item from running (i.e. don't award the vanilla item).
 			return false;

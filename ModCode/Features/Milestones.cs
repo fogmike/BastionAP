@@ -8,7 +8,7 @@ namespace BastionAP
 	internal static class Milestones
 	{
 		// When called (mainly by Mod.EverySecond), enumerate various save information based on the location info compiled from apdata.json, and pass to SendEarned. Note that what's passed here is 'all possible matching locations' and 'the condition for telling if they've been earned'. 
-		public static void Check()
+		public static void Update()
 		{
 			// Locations with Category:Flag, such as the breakable prizes in Bullhead Court. Looks for the location's code_name Flag in the save's bank of script flags fired. 
 			SendEarned(ApData.FlagLocations, "Script flag",
@@ -25,16 +25,16 @@ namespace BastionAP
 				building => Game.Counter("STRUCTURE_RANKS", building) >= 2);
 		}
 
-		// Evaluate a passed list of locations to check and the evaluation condition for them, verify against already-checked locations, and send the ones that need sending. 
+		// Evaluate a passed list of locations to check and the evaluation condition for them, verify against already-completed locations, and send the ones that need sending. 
 		// T is whatever type is applicable to that kind of location: a string name for most, a number for Cores.
 		private static void SendEarned<T>(Dictionary<long, T> locations, string what, Func<T, bool> earned)
 		{
 			foreach (KeyValuePair<long, T> location in locations)
 			{
-				if (!earned(location.Value) || ApClient.IsChecked(location.Key)) continue;
+				if (!earned(location.Value) || ApClient.IsLocationDone(location.Key)) continue;
 
 				Log.Write(what + ": " + location.Value + ", sending location (ID: " + location.Key + ")");
-				ApClient.Check(location.Key);
+				ApClient.SendLocation(location.Key);
 			}
 		}
 	}

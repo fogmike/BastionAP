@@ -13,7 +13,7 @@ namespace BastionAP
 {
 	// Everything that talks to the Archipelago server. Knows nothing about Bastion's code.
 	//
-	// A "run" is one seed and slot. For each one, the items received and the locations checked are kept on disk, so the game carries on without a connection and anything the server has not heard about is sent later.
+	// A "run" is one seed and slot. For each one, the items received and the locations completed are kept on disk, so the game carries on without a connection and anything the server has not heard about is sent later.
 	internal static class ApClient
 	{
 		// Class to hold data for a given run. 
@@ -23,7 +23,7 @@ namespace BastionAP
 			// What Items have been received. 
 			public List<long> Items = new List<long>();
 			// What Locations have been completed. 
-			public HashSet<long> Checks = new HashSet<long>();
+			public HashSet<long> Locations = new HashSet<long>();
 			// Whether we have goaled our game.
 			public bool Goal;
 		}
@@ -31,8 +31,8 @@ namespace BastionAP
 		// Supplied by the game side, so that the run is remembered inside each save.
 		public static Func<string> ReadSaveRun;          // null if the save has none yet
 		public static Action<string> WriteSaveRun;
-		public static Func<long[]> ReadSaveChecks;       // locations made before it had a run
-		public static Action<long> WriteSaveCheck;
+		public static Func<long[]> ReadSaveLocations;       // locations made before it had a run
+		public static Action<long> WriteSaveLocation;
 
 		// The APWorld versions this build works with. Any with this major.minor version is compatible (e.g. 0.1.2, 0.1.3, 0.1.4 all match against "0.1").
 		// Later, when connecting, a mismatched version will cause a connection to be refused.
@@ -93,42 +93,42 @@ namespace BastionAP
 		}
 
 		// True if this location is already recorded for the current save's run.
-		public static bool IsChecked(long locationId)
+		public static bool IsLocationDone(long locationId)
 		{
 			string run = SavedRun() ?? liveRun;
-			if (run == null) return SaveChecks().Contains(locationId);
+			if (run == null) return SaveLocations().Contains(locationId);
 
 			lock (Gate)
-				if (Load(run).Checks.Contains(locationId)) return true;
+				if (Load(run).Locations.Contains(locationId)) return true;
 
 			ArchipelagoSession current = session;
 			return current != null && run == liveRun
 				&& current.Locations.AllLocationsChecked.Contains(locationId);
 		}
 
-		public static void Check(long locationId)
+		public static void SendLocation(long locationId)
 		{
 			string run = SavedRun();
 			if (run == null && liveRun != null) run = Bind(liveRun);
 
 			if (run == null)
 			{
-				// No server yet for this save, so the check travels in the save itself.
-				if (WriteSaveCheck != null) WriteSaveCheck(locationId);
-				Log.Write("Not connected: check kept in the save.");
+				// No server yet for this save, so the location travels in the save itself.
+				if (WriteSaveLocation != null) WriteSaveLocation(locationId);
+				Log.Write("Not connected: location kept in the save.");
 				return;
 			}
 
 			lock (Gate)
 			{
 				Run record = Load(run);
-				if (record.Checks.Add(locationId)) Save(run, record);
+				if (record.Locations.Add(locationId)) Save(run, record);
 			}
-			if (session == null) Log.Write("Not connected: check will be sent once connected.");
+			if (session == null) Log.Write("Not connected: location will be sent once connected.");
 			Wake.Set();
 		}
 
-		// Kept on disk like a check, so it still reaches the server if finished offline.
+		// Kept on disk like a location, so it still reaches the server if finished offline.
 		public static void ReachGoal()
 		{
 			string run = SavedRun();
@@ -156,20 +156,20 @@ namespace BastionAP
 			return ReadSaveRun == null ? null : ReadSaveRun();
 		}
 
-		private static long[] SaveChecks()
+		private static long[] SaveLocations()
 		{
-			return ReadSaveChecks == null ? new long[0] : ReadSaveChecks();
+			return ReadSaveLocations == null ? new long[0] : ReadSaveLocations();
 		}
 
 		private static string Bind(string run)
 		{
 			if (WriteSaveRun == null) return null;
 			WriteSaveRun(run);
-			long[] carried = SaveChecks();
+			long[] carried = SaveLocations();
 			lock (Gate)
 			{
 				Run record = Load(run);
-				foreach (long id in carried) record.Checks.Add(id);
+				foreach (long id in carried) record.Locations.Add(id);
 				Save(run, record);
 			}
 			Log.Write("This save now belongs to " + run);
@@ -215,7 +215,7 @@ namespace BastionAP
 					if (current != null && run != null)
 					{
 						CopyItems(run);
-						SendChecks(current, run, sent);
+						SendPendingLocations(current, run, sent);
 						if (!goalSent) goalSent = SendGoal(current, run);
 					}
 				}
@@ -318,10 +318,10 @@ namespace BastionAP
 			}
 		}
 
-		private static void SendChecks(ArchipelagoSession current, string run, HashSet<long> sent)
+		private static void SendPendingLocations(ArchipelagoSession current, string run, HashSet<long> sent)
 		{
 			long[] ids;
-			lock (Gate) ids = Load(run).Checks.ToArray();
+			lock (Gate) ids = Load(run).Locations.ToArray();
 			ids = ids.Where(id => !sent.Contains(id) && !current.Locations.AllLocationsChecked.Contains(id))
 				.ToArray();
 			if (ids.Length == 0) return;
@@ -329,7 +329,7 @@ namespace BastionAP
 			// Not the blocking form: that never returns if the connection has dropped.
 			current.Locations.CompleteLocationChecksAsync(ids);
 			foreach (long id in ids) sent.Add(id);
-			Log.Write("Sent checks: " + string.Join(", ", ids));
+			Log.Write("Sent locations: " + string.Join(", ", ids));
 		}
 
 		// True once the goal has been sent. Sending it again after reconnecting is harmless.
@@ -370,7 +370,7 @@ namespace BastionAP
 				{
 					JObject root = JObject.Parse(File.ReadAllText(path));
 					record.Items = root["items"].Select(id => (long)id).ToList();
-					record.Checks = new HashSet<long>(root["checks"].Select(id => (long)id));
+					record.Locations = new HashSet<long>(root["locations"].Select(id => (long)id));
 					record.Goal = (bool?)root["goal"] ?? false;
 				}
 			}
@@ -393,7 +393,7 @@ namespace BastionAP
 				var root = new JObject
 				{
 					{ "items", new JArray(record.Items.Cast<object>().ToArray()) },
-					{ "checks", new JArray(record.Checks.Cast<object>().ToArray()) },
+					{ "locations", new JArray(record.Locations.Cast<object>().ToArray()) },
 					{ "goal", record.Goal },
 				};
 				File.WriteAllText(path + ".new", root.ToString());
