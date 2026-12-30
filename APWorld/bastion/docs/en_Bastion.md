@@ -70,7 +70,7 @@ Some mod data is stored in Bastion's own save files. The expectation is that pla
 
 ## Problems? 
 
-I'm sure there's issues hiding just out of sight, like Windbags lurking around the corner. Please reach out on our channel in the Archipelago Discord (link TBD) if you have any issues or feedback! 
+I'm sure there's issues hiding just out of sight, like Windbags lurking around the corner. Please reach out on our channel in the [Archipelago Discord](https://discord.com/channels/731205301247803413/1587954928931049513) if you have any issues or feedback! 
 
 ## Contributors
 
