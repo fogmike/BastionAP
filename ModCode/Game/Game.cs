@@ -51,13 +51,15 @@ namespace BastionAP
 		// Prefix code runs before the base game method. If it returns false, the game code is not run. 
 		// Postfix code runs after, if the base game method itself ran fine, or if the prefix returns false.  
 		// Finalizer code runs after everything else, regardless of the prefix or base game method's return values or success. 
+		// A transpiler runs once, at launch, and rewrites the game method's own instructions.
 		public static void Patch(MethodBase target, Type owner,
-			string prefix = null, string postfix = null, string finalizer = null)
+			string prefix = null, string postfix = null, string finalizer = null, string transpiler = null)
 		{
 			Patcher.Patch(target,
 				prefix: prefix == null ? null : new HarmonyMethod(owner, prefix),
 				postfix: postfix == null ? null : new HarmonyMethod(owner, postfix),
-				finalizer: finalizer == null ? null : new HarmonyMethod(owner, finalizer));
+				finalizer: finalizer == null ? null : new HarmonyMethod(owner, finalizer),
+				transpiler: transpiler == null ? null : new HarmonyMethod(owner, transpiler));
 		}
 
 		// The game's own list for a set, or null if it has none yet. A FlagSet is a list of names that are either present or not.

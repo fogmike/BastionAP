@@ -50,6 +50,7 @@ namespace BastionAP
 				// Clear the Skipped list in Items, for a one-off(-per-map) reattempt for robustness. 
 				Items.RetryFailed();
 				Loadout.OnMapBegin(Current);
+				TazalTerminals.OnMapBegin(__instance);
 			});
 		}
 		

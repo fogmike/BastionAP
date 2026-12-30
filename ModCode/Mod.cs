@@ -29,6 +29,8 @@ namespace BastionAP
 			Maps.Apply();
 			// Hijack the Skyway overworld map creation, to ensure levels are reachable based on AP items only, and repeatable.
 			LevelAccess.Apply();
+			// Hijack various scripts or behaviours about the Tazal Terminals, to make it behave like any other level.
+			TazalTerminals.Apply();
 			// Hijack new game behaviour to start in the Bastion, not the tutorial.
 			BastionStart.Apply();
 			// Hijack game handling that normally awards two skills whenever the Arsenal is opened, and hijack any behaviour that would allow you to Roll before receiving the relevant item.
@@ -89,8 +91,8 @@ namespace BastionAP
 			// Give a new map a few seconds to settle before changing anything.
 			if (!Maps.Settled) return;
 
-			// Challenges lend a set loadout, so leave it alone until the player is out. Still check the Milestones anyway during this part.
-			if (Maps.Current.StartsWith("Challenge"))
+			// Proving Grounds and the Tazal Terminals lend a loadout, so leave it alone until the player is out. Items received meanwhile are given afterwards. Still check the Milestones anyway during this part.
+			if (Loadout.Lends(Maps.Current))
 			{
 				Log.Guard("Checking milestones", Milestones.Update);
 				return;
