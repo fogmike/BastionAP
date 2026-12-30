@@ -23,6 +23,8 @@ namespace BastionAP
 			
 			// Hijack game handling of item pickups to send AP locations instead of receiving vanilla items. 
 			Pickups.Apply();
+			// Hijack game display of pickups that are AP locations to show an AP icon, and drop the game's own pickup pop-up.
+			PickupLooks.Apply();
 			// Hijack map handling on load and completion, to expose the current map to other classes, and send level completion AP locations. 
 			Maps.Apply();
 			// Hijack the Skyway overworld map creation, to ensure levels are reachable based on AP items only, and repeatable.
