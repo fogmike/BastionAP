@@ -20,7 +20,9 @@ namespace BastionAP
 		private static Assembly FindModAssembly(object sender, ResolveEventArgs missing)
 		{
 			string file = Path.Combine(Paths.ModFolder, new AssemblyName(missing.Name).Name + ".dll");
-			return File.Exists(file) ? Assembly.LoadFrom(file) : null;
+			// Windows marks downloaded files as coming from the internet, which plain LoadFrom refuses to load. "Unsafe" here means
+			// "load it anyway", and applies only to the DLLs in our own folder.
+			return File.Exists(file) ? Assembly.UnsafeLoadFrom(file) : null;
 		}
 
 		// Kept separate from Main, and never merged into it, so that no DLL is needed before the line above has run.

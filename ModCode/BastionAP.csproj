@@ -39,8 +39,7 @@
     <ItemGroup>
       <ModFiles Include="$(OutDir)*.dll;$(OutDir)apdata.json;$(OutDir)ap_*" />
     </ItemGroup>
-    <!-- The .config has to be next to the .exe: without it, a downloaded copy of the mod cannot load its DLLs. -->
-    <Copy SourceFiles="$(OutDir)BastionAP.exe;$(OutDir)BastionAP.exe.config" DestinationFolder="Releases\Game" />
+    <Copy SourceFiles="$(OutDir)BastionAP.exe" DestinationFolder="Releases\Game" />
     <Copy SourceFiles="@(ModFiles)" DestinationFolder="Releases\Game\BastionAP" />
   </Target>
 </Project>
