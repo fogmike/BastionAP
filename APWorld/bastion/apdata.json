@@ -38,7 +38,7 @@
 			"default_classification": "progression",
 			"code_name": "Machete",
 			"category": "Weapon",
-			"groups": ["Weapons", "Melee Weapons"]
+			"groups": ["Weapons", "Melee Weapons", "Ranged Weapons"]
 		},
 		{
 			"id": 6,
