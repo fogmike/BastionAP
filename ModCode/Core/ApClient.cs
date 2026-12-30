@@ -65,7 +65,7 @@ namespace BastionAP
 		// Later, when connecting, a mismatched version will cause a connection to be refused.
 		private const string ApWorldVersion = "0.1";
 
-		private const int PingSeconds = 10, PingTimeoutSeconds = 5, ScoutTimeoutSeconds = 5;
+		private const int ScoutTimeoutSeconds = 5;
 		// Longer than the library's own limits, so those normally apply first.
 		private const int AttemptSeconds = 12;
 
@@ -297,7 +297,6 @@ namespace BastionAP
 		{
 			var sent = new HashSet<long>();   // sent on the present connection
 			bool goalSent = false;
-			DateTime nextPing = DateTime.MinValue;
 			while (true)
 			{
 				try
@@ -324,21 +323,13 @@ namespace BastionAP
 					{
 						sent.Clear();
 						goalSent = false;
-						nextPing = DateTime.MinValue;
 						TryConnect(connectTo);
 					}
 
 					ArchipelagoSession current = session;
 					if (current != null)
 					{
-						bool lost = !current.Socket.Connected;
-						if (!lost && DateTime.UtcNow >= nextPing)
-						{
-							nextPing = DateTime.UtcNow.AddSeconds(PingSeconds);
-							lost = !Answers(current);
-						}
-
-						if (lost)
+						if (!current.Socket.Connected)
 						{
 							Close();
 							Fail(ConnectionLost);
@@ -520,22 +511,6 @@ namespace BastionAP
 			object value;
 			return slotData != null && slotData.TryGetValue(key, out value) && value != null
 				? value.ToString() : null;
-		}
-
-		// The library can go on reporting a dead connection as open, so send something
-		// small and check that it goes. It is a message addressed to this slot alone.
-		private static bool Answers(ArchipelagoSession current)
-		{
-			try
-			{
-				Task ping = current.Socket.SendPacketAsync(
-					new BouncePacket { Slots = new List<int> { current.ConnectionInfo.Slot } });
-				return ping.Wait(TimeSpan.FromSeconds(PingTimeoutSeconds));
-			}
-			catch (Exception)
-			{
-				return false;
-			}
 		}
 
 		// Keeps the copy on disk up to date. The server's list only ever grows.
