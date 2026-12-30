@@ -58,7 +58,15 @@ Currently, only the Steam version of the game is confirmed to work.
 
 ## Under the hood
 
-(To be added.)
+At a high level, the player runs BastionAP.exe, which loads your own copy of Bastion.exe. There are two threads we use - the game's own, and a separate new networking thread. 
+
+The first thread is Bastion's own game thread, with the code modified by us, using the Harmony library. We modify, extend, or overwrite several pieces of vanilla game code or data, at runtime. No on-disk files for the vanilla game are modified. 
+
+This thread handles things like locally reporting Archipelago Locations being completed, while blocking vanilla behaviour at those locations, or what the game should do when an Archipelago Item is received. 
+
+The second thread is the network thread, built on top of the Archipelago.MultiClient.Net library. This handles actual network communication with an AP server. It hands off the communicated data, like 'hey you got a new Item', to the game thread. 
+
+Some mod data is stored in Bastion's own save files. The expectation is that players will not attempt to use vanilla saves in a modded game or vice versa, and this is not supported. Back up your vanilla saves first if you care about them! 
 
 ## Problems? 
 

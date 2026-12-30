@@ -22,6 +22,7 @@ This page details the installation and play instructions. For a more general ove
 - Find your local Bastion install folder - that's the one under something like ...Program Files (x86)/Steam/steamapps/common/Bastion. It should contain Bastion.exe.
 - Extract the contents of BastionAP_Mod.zip into this directory. That should be a single BastionAP.exe program that lives in the same folder as your Bastion.exe, and a folder called BastionAP containing various DLLs, icons, or data files.
 - To launch the modded version of Bastion, run BastionAP.exe. To launch an unmodded version of Bastion, just launch through Steam as usual.
+- Some mod data is stored in Bastion's own save files. The expectation is that players will not attempt to use vanilla saves in a modded game or vice versa, and this is not supported. Back up your vanilla saves first if you care about them! 
 
 ## How to setup the initial Archipelago room
 
