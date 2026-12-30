@@ -7,7 +7,6 @@ using System.Threading.Tasks;
 using Archipelago.MultiClient.Net;
 using Archipelago.MultiClient.Net.Enums;
 using Archipelago.MultiClient.Net.Models;
-using Archipelago.MultiClient.Net.Packets;
 using Newtonsoft.Json.Linq;
 
 namespace BastionAP
@@ -295,7 +294,6 @@ namespace BastionAP
 		// The connection thread: connects and disconnects when asked, and sends what the server is missing.
 		private static void Work()
 		{
-			var sent = new HashSet<long>();   // sent on the present connection
 			bool goalSent = false;
 			while (true)
 			{
@@ -314,14 +312,13 @@ namespace BastionAP
 					if (disconnect && session != null)
 					{
 						// Send anything still waiting before closing.
-						SendPendingLocations(session, liveRun, sent);
+						SendPendingLocations(session, liveRun);
 						Close();
 						Log.Write("Disconnected.");
 					}
 
 					if (connectTo != null)
 					{
-						sent.Clear();
 						goalSent = false;
 						TryConnect(connectTo);
 					}
@@ -337,7 +334,7 @@ namespace BastionAP
 						else
 						{
 							CopyItems(liveRun);
-							SendPendingLocations(current, liveRun, sent);
+							SendPendingLocations(current, liveRun);
 							if (!goalSent) goalSent = SendGoal(current, liveRun);
 						}
 					}
@@ -513,20 +510,26 @@ namespace BastionAP
 				? value.ToString() : null;
 		}
 
-		// Keeps the copy on disk up to date. The server's list only ever grows.
+		// Keeps the copy on disk the same as the server's list, which MultiClient holds while connected. The server's list can
+		// get shorter or change, for instance if the server loses progress.
 		private static void CopyItems(string run)
 		{
 			ArchipelagoSession current = session;
 			if (current == null || run != liveRun) return;
 
 			ItemInfo[] items = current.Items.AllItemsReceived.ToArray();
+			List<long> ids = items.Select(item => (long)item.ItemId).ToList();
 			int me = current.ConnectionInfo.Slot;
 			lock (Gate)
 			{
 				Run record = Load(run);
-				if (items.Length <= record.Items.Count) return;
+				if (ids.SequenceEqual(record.Items)) return;
 
-				foreach (ItemInfo item in items.Skip(record.Items.Count))
+				// Only what follows the first difference is new, so only that is announced.
+				int known = 0;
+				while (known < ids.Count && known < record.Items.Count && ids[known] == record.Items[known]) known++;
+
+				foreach (ItemInfo item in items.Skip(known))
 				{
 					// Our own item from our own location was announced when the location was completed.
 					int sender = item.Player.Slot;
@@ -537,7 +540,7 @@ namespace BastionAP
 					string from = sender == 0 ? "Server" : sender == me ? null : item.Player.Alias ?? item.Player.Name;
 					record.Notices.Add(new Notice(NoticeKind.Received, item.ItemDisplayName, item.Flags, from));
 				}
-				record.Items = items.Select(item => (long)item.ItemId).ToList();
+				record.Items = ids;
 				Save(run, record);
 			}
 		}
@@ -575,17 +578,17 @@ namespace BastionAP
 			}
 		}
 
-		private static void SendPendingLocations(ArchipelagoSession current, string run, HashSet<long> sent)
+		// MultiClient counts a location as checked as soon as we send it, so it is not sent twice.
+		private static void SendPendingLocations(ArchipelagoSession current, string run)
 		{
 			long[] ids;
 			lock (Gate) ids = Load(run).Locations.ToArray();
-			ids = ids.Where(id => !sent.Contains(id) && !current.Locations.AllLocationsChecked.Contains(id))
+			ids = ids.Where(id => !current.Locations.AllLocationsChecked.Contains(id))
 				.ToArray();
 			if (ids.Length == 0) return;
 
 			// Not the blocking form: that never returns if the connection has dropped.
 			current.Locations.CompleteLocationChecksAsync(ids);
-			foreach (long id in ids) sent.Add(id);
 			Log.Write("Sent locations: " + string.Join(", ", ids));
 		}
 
@@ -595,8 +598,8 @@ namespace BastionAP
 			lock (Gate)
 				if (!Load(run).Goal) return false;
 
-			current.Socket.SendPacketAsync(
-				new StatusUpdatePacket { Status = ArchipelagoClientState.ClientGoal });
+			// MultiClient's call waits for the send, and could wait for ever on a dropped connection, so it gets its own thread.
+			Task.Run(current.SetGoalAchieved);
 			Log.Write("Sent goal.");
 			return true;
 		}
