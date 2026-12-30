@@ -4,4 +4,6 @@ These are based on the Archipelago logo, (c) 2022 by Krista Corkos and Christoph
 Creative Commons Attribution-NonCommercial 4.0 International:
 http://creativecommons.org/licenses/by-nc/4.0/
 
-The logo has been modified for this mod. The modified icons are shared under the same licence.
+Changes made for this mod: all four are resized and given a black outline. ap_progression.png is made from the
+colour icon; the other three are made from the white icon, recoloured blue, cyan and salmon.
+The modified icons are shared under the same licence.
