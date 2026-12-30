@@ -135,7 +135,7 @@ namespace BastionAP
 			{
 				string text = "Connected to " + ApClient.LiveRun;
 				if (ApClient.SaveIsForAnotherRun)
-					text += "\nThe loaded save belongs to a different run, so nothing is exchanged while playing it.";
+					text += "\nThe loaded save belongs to a different run. Disconnect and connect to the right one, or start a New AP Run.";
 				return text;
 			}
 
