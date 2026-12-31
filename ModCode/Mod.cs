@@ -31,6 +31,8 @@ namespace BastionAP
 			LevelAccess.Apply();
 			// Hijack various scripts or behaviours about the Tazal Terminals, to make it behave like any other level.
 			TazalTerminals.Apply();
+			// Hijack level-completion behaviour of Langston River to return to the Bastion instead of going straight to Prosper's Bluff. 
+			LangstonRiver.Apply();
 			// Hijack new game behaviour to start in the Bastion, not the tutorial.
 			BastionStart.Apply();
 			// Hijack game handling that normally awards two skills whenever the Arsenal is opened, and hijack any behaviour that would allow you to Roll before receiving the relevant item.
