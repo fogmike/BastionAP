@@ -35,6 +35,20 @@ namespace BastionAP
 			"IncrementCounter STORE_UPGRADES Enemy_",
 			// The Dream mementos (Pipe and Stockpot are the two handled by this script), as these are instead now Archipelago items. 
 			"LootSeed Onslaught",
+			// Don't show various tutorial-esque hints.
+			"Hint_NewTonics",
+			"Hint_NewUpgrades",
+			"Hint_NewItems",
+			"Hint_NewIdols",
+			"Hint_NewVigils",
+			"Hint_ArsenalUpgrade",
+			"Hint_MirrorShield",
+			"Hint_UseForgeForWeapons",
+			"NumGlobalSkywayHint",
+			"NumGlobalSkywayStructureHint",
+			"NumGlobalSkywayShardsHint",
+			"Hint_ArsenalReminder",
+			"Hint_UpgradeStructures",
 		};
 
 		// List the things we want to add to the script. 
