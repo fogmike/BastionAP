@@ -39,6 +39,8 @@ namespace BastionAP
 			WeaponRules.Apply();
 			// Hijack the level scripts for the Bastion level, to ensure the Skyway is always available, the Dream portals spawn if you have the relevant memento, and that certain vanilla rewards are skipped. 
 			BastionScripts.Apply();
+			// Disable various tutorial-esque notifications and warnings to help speed up the game. 
+			DisableTutorials.Apply();
 			// Hijack game handling that normally unlocks Buildings, and ensure it only happens on receipt of relevant AP items. 
 			Buildings.Apply();
 			// Hijack game handling that normally unlocks Upgrades (Spirits and Idols), and ensure it only happens on receipt of relevant AP items. 
