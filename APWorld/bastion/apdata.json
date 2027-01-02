@@ -491,7 +491,7 @@
 		{
 			"id": 62,
 			"name": "Something Heavy",
-			"default_classification": "useful",
+			"default_classification": "progression",
 			"code_name": "Hammer_Plant",
 			"category": "Upgrade Component",
 			"groups": ["Upgrade Components"]
@@ -499,7 +499,7 @@
 		{
 			"id": 63,
 			"name": "Something Nasty",
-			"default_classification": "useful",
+			"default_classification": "progression",
 			"code_name": "Repeater_Plant",
 			"category": "Upgrade Component",
 			"groups": ["Upgrade Components"]
@@ -515,7 +515,7 @@
 		{
 			"id": 65,
 			"name": "Something Sharp",
-			"default_classification": "useful",
+			"default_classification": "progression",
 			"code_name": "Machete_Plant",
 			"category": "Upgrade Component",
 			"groups": ["Upgrade Components"]
@@ -531,7 +531,7 @@
 		{
 			"id": 67,
 			"name": "Something Greasy",
-			"default_classification": "useful",
+			"default_classification": "progression",
 			"code_name": "Revolvers_Plant",
 			"category": "Upgrade Component",
 			"groups": ["Upgrade Components"]
@@ -539,7 +539,7 @@
 		{
 			"id": 68,
 			"name": "Something Pointy",
-			"default_classification": "useful",
+			"default_classification": "progression",
 			"code_name": "Spear_Plant",
 			"category": "Upgrade Component",
 			"groups": ["Upgrade Components"]
@@ -555,7 +555,7 @@
 		{
 			"id": 70,
 			"name": "Something Foul",
-			"default_classification": "useful",
+			"default_classification": "progression",
 			"code_name": "Flamethrower_Plant",
 			"category": "Upgrade Component",
 			"groups": ["Upgrade Components"]
@@ -571,7 +571,7 @@
 		{
 			"id": 72,
 			"name": "Something Wrong",
-			"default_classification": "useful",
+			"default_classification": "progression",
 			"code_name": "Cannon_Plant",
 			"category": "Upgrade Component",
 			"groups": ["Upgrade Components"]
@@ -3739,6 +3739,63 @@
 			"rules": [
 				{"rule": "HasGroup", "args": {"item_name_group": "Weapons"}},
 				{"rule": "HasGroupUnique", "args": {"item_name_group": "Story Levels", "count": 16}}
+			]
+		},
+		{
+			"locations": ["Windbag Ranch: First Prize", "Trapper Shingle: First Prize", "The Scrap Yard: First Prize", "Slinger Range: First Prize", "Camp Dauncy: First Prize", "Grady Incinerator: First Prize", "Mancer Observatory: First Prize"],
+			"rules": [
+				{"rule": "Has", "args": {"item_name": "The Forge"}},
+				{"rule": "Has", "args": {"item_name": "Monument Core", "count": 6}}
+				
+			]
+		},
+		{
+			"locations": ["Windbag Ranch: First Prize"],
+			"rules": [
+				{"rule": "Has", "args": {"item_name": "Something Sharp", "count": 2}},
+				{"rule": "Has", "args": {"item_name": "War Machete"}}				
+			]
+		},
+		{
+			"locations": ["Trapper Shingle: First Prize"],
+			"rules": [
+				{"rule": "Has", "args": {"item_name": "Something Nasty", "count": 2}},
+				{"rule": "Has", "args": {"item_name": "Fang Repeater"}}		
+			]
+		},
+		{
+			"locations": ["The Scrap Yard: First Prize"],
+			"rules": [
+				{"rule": "Has", "args": {"item_name": "Something Heavy", "count": 1}},
+				{"rule": "Has", "args": {"item_name": "Cael Hammer"}}		
+			]
+		},
+		{
+			"locations": ["Slinger Range: First Prize"],
+			"rules": [
+				{"rule": "Has", "args": {"item_name": "Something Greasy", "count": 2}},
+				{"rule": "Has", "args": {"item_name": "Dueling Pistols"}}		
+			]
+		},
+		{
+			"locations": ["Camp Dauncy: First Prize"],
+			"rules": [
+				{"rule": "Has", "args": {"item_name": "Something Pointy", "count": 2}},
+				{"rule": "Has", "args": {"item_name": "Brusher's Pike"}}		
+			]
+		},
+		{
+			"locations": ["Grady Incinerator: First Prize"],
+			"rules": [
+				{"rule": "Has", "args": {"item_name": "Something Foul", "count": 2}},
+				{"rule": "Has", "args": {"item_name": "Flame Bellows"}}		
+			]
+		},
+		{
+			"locations": ["Mancer Observatory: First Prize"],
+			"rules": [
+				{"rule": "Has", "args": {"item_name": "Something Wrong", "count": 1}},
+				{"rule": "Has", "args": {"item_name": "Calamity Cannon"}}		
 			]
 		}
 	]
