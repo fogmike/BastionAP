@@ -18,6 +18,9 @@ namespace BastionAP
 			Game.Patch(Game.Constructor(typeof(MapLayoutScreen)), typeof(LevelAccess), prefix: nameof(BeforeMapScreen), finalizer: nameof(AfterMapScreen));
 			// When the game would normally send missed pickup items from in-level to the Lost-and-Found, don't do that. (Not needed as we allow level repeats.)
 			Game.Patch(Game.Method(typeof(Map), nameof(Map.sendItemsToStore)), typeof(LevelAccess), prefix: nameof(SkipStore));
+			// When the game would normally load the title/description of a map node, hijack it to show the correct one - necessary for the Wharf District.
+			Game.Patch(Game.Method(typeof(GUIComponentMapNode), nameof(GUIComponentMapNode.getDisplayName)), typeof(LevelAccess), postfix: nameof(UpdateTutorialMapTitle));
+			Game.Patch(Game.Method(typeof(GUIComponentMapNode), nameof(GUIComponentMapNode.getDescription)), typeof(LevelAccess), postfix: nameof(UpdateTutorialMapDescription));
 		}
 
 		// Missed items stay in their levels, which can be replayed, so none go to the shop. Returning false prevents the game's regular method from firing. 
@@ -43,6 +46,7 @@ namespace BastionAP
 					string name = node.m_name;
 
 					// The default map layout only offers the Wharf's last section (i.e. the Wharf itself rather than the Rippling Walls), so override it to point at the first section instead.
+					// We then override the title/desc back to the last section in UpdateTutorialMapTitle/Description.
 					if (name == "ProtoIntro01b")
 					{
 						name = "ProtoIntro01";
@@ -81,6 +85,24 @@ namespace BastionAP
 			if (__state == null) return;
 			foreach (string name in __state)
 				ProgressManager.setFlag(FlagSet.MAPS_COMPLETE, name);
+		}
+		
+		// If the level is the tutorial, show the title for The Wharf District instead of The Rippling Walls.
+		private static void UpdateTutorialMapTitle(GUIComponentMapNode __instance, ref string __result)
+		{
+			if (__instance.getMapName() == "ProtoIntro01")
+			{
+				__result = GameDataManager.getDisplayName("ProtoIntro01b");
+			}
+		}
+		
+		// And again for the description.
+		private static void UpdateTutorialMapDescription(GUIComponentMapNode __instance, ref string __result)
+		{
+			if (__instance.getMapName() == "ProtoIntro01")
+			{
+				__result = GameDataManager.getDescription("ProtoIntro01b");
+			}
 		}
 	}
 }
